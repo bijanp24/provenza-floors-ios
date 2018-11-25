@@ -1,0 +1,128 @@
+//
+//  SplashPresenter.swift
+//  ProvenzaFloors
+//
+//  Created by saeed pourazari on 11/24/18.
+//  Copyright © 2018 Codelikely. All rights reserved.
+//
+
+import Foundation
+
+class SplashPresenter : SplashActions {
+    
+    var mView: SplashView?
+    var mConfigRepository: ConfigRepository?
+    var mDealerRepository: DealerRepository?
+    var mImagesRepository: ImageRepository?
+    var mCollectionsRepository: CollectionsRepository?
+    
+    init(view: SplashView) {
+        mView = view
+        mConfigRepository = ConfigRepository()
+        mDealerRepository = DealerRepository()
+        mImagesRepository = ImageRepository()
+        mCollectionsRepository = CollectionsRepository()
+    }
+    
+    func initData() {
+        print("initData")
+        AuthManager.getInstance()?.login(onSuccess: {
+            self.mConfigRepository?.getConfigFromServer(onSuccess: { (configOptional) in
+                if let config = configOptional {
+                    self.loadAppUsingConfig(config: config)
+                }
+            }, onError: {
+                print("Failed to get config from server!")
+            })
+        }, onFailure: {
+            print("Failed to login!")
+        })
+    }
+    
+    func loadAppUsingConfig(config: Config) {
+        print("loadAppUsingConfig!")
+        guard let dealersVersion = config.mDealerVersion else {
+            return
+        }
+        
+        loadDealers(version: dealersVersion, onLoaded: { () in
+            guard let imagesVersion = config.mImagesVersion else {
+                return
+            }
+            
+            self.loadImages(version: imagesVersion, onLoaded: { () in
+                guard let collectionsVersion = config.mCollectionsVersion else {
+                    return
+                }
+                
+                self.loadCollections(version: collectionsVersion)
+            })
+        })
+    }
+    
+    func loadImages(version: String, onLoaded: @escaping () -> Void) {
+        print("loadImages with version \(version)")
+        let savedImagesVersionOptional = CacheManager.getSavedImagesVersion()
+        if let savedImagesVersion = savedImagesVersionOptional, savedImagesVersion == version {
+            print("We already have this saved images version SAVED = \(savedImagesVersion) SERVER CONFIG = \(version)")
+            onLoaded()
+            return
+        }
+        
+        let imagesPath = ServerMappingUtil.getImagesServerPath(versionNumber: version)
+        mImagesRepository?.downloadAndSaveZippedImages(filePath: imagesPath, onResult: { (downloadAndSaveResult) in
+            guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
+                print("DownloadAndSaveZippedImages failed!")
+                return
+            }
+            
+            self.mImagesRepository?.processDownloadedImages(onResult: { (processImagesResult) in
+                if let isSuccess = processImagesResult.mIsSuccess, isSuccess == true {
+                    CacheManager.setSavedImagesVersion(version: version)
+                }
+            })
+            
+            onLoaded()
+        })
+    }
+    
+    func loadDealers(version: String, onLoaded: @escaping () -> Void) {
+        print("loadDealers with version \(version)")
+        let savedDealersVersionOptional = CacheManager.getSavedDealersVersion()
+        if let savedDealersVersion = savedDealersVersionOptional, savedDealersVersion == version {
+            print("We already have this saved dealer version SAVED = \(savedDealersVersion) SERVER CONFIG = \(version)")
+            onLoaded()
+            return
+        }
+        
+        let dealersPath = ServerMappingUtil.getDealersServerPath(versionNumber: version)
+        mDealerRepository?.getDealersFromServer(filePath: dealersPath, onResult: { (result) in
+            guard let resultSuccess = result.mIsSuccess, let resultData = result.mData else {
+                return
+            }
+            
+            CacheManager.setSavedDealersVersion(version: version)
+            DealerManager.getInstance()?.setDealers(dealers: resultData.mDealers)
+            onLoaded()
+        })
+    }
+    
+    func loadCollections(version: String) {
+        let savedCollectionsVersionOptional = CacheManager.getSavedCollectionsVersion()
+        if let savedCollectionsVersion = savedCollectionsVersionOptional, savedCollectionsVersion == version {
+            print("We already have this saved collections version SAVED = \(savedCollectionsVersion) SERVER CONFIG = \(version)")
+            return
+        }
+        
+        let collectionsPath = ServerMappingUtil.getCollectionsServerPath(versionNumber: version)
+        mCollectionsRepository?.getCollectionsFromServer(filePath: collectionsPath, onResult: { (getCollectionsResult) in
+            guard let isSuccessful = getCollectionsResult.mIsSuccess, isSuccessful == true else{
+                print("Get collections from server failed")
+                return
+            }
+            
+            
+        })
+    }
+    
+}

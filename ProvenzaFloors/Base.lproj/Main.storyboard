@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="dYR-fV-DF8">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Dealers-->
+        <scene sceneID="Y9z-1j-4wU">
+            <objects>
+                <viewController id="YWa-pP-nJt" customClass="DealerViewController" customModule="ProvenzaFloors" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="erP-0i-UjD">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Dealer Page" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gbf-Kb-CbS">
+                                <rect key="frame" x="116" y="108" width="93" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <viewLayoutGuide key="safeArea" id="vOC-ac-UKO"/>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Dealers" id="m0w-sm-zz3"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7hR-3G-Sso" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="173.59999999999999" y="-393.55322338830587"/>
+        </scene>
+        <!--Collections-->
+        <scene sceneID="sA8-GN-5pz">
+            <objects>
+                <viewController id="rge-Yp-GKx" customClass="CollectionViewController" customModule="ProvenzaFloors" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="yzd-UE-rBK">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <viewLayoutGuide key="safeArea" id="eUv-Wf-LQn"/>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Collections" id="vVR-3U-NtC"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8wN-91-mOe" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-978.39999999999998" y="411.544227886057"/>
+        </scene>
+        <!--Splash View Controller-->
+        <scene sceneID="cI8-Yt-wHA">
+            <objects>
+                <viewController id="dYR-fV-DF8" customClass="SplashViewController" customModule="ProvenzaFloors" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="KSG-W5-dk7">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Splash Page" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8mI-UF-D6L">
+                                <rect key="frame" x="132" y="323" width="95" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="8mI-UF-D6L" firstAttribute="centerX" secondItem="6hg-5Y-2eY" secondAttribute="centerX" id="IZf-K8-nGB"/>
+                            <constraint firstItem="8mI-UF-D6L" firstAttribute="centerY" secondItem="6hg-5Y-2eY" secondAttribute="centerY" id="eK5-dy-h3i"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="6hg-5Y-2eY"/>
+                    </view>
+                    <connections>
+                        <segue destination="dUE-Ig-DcC" kind="show" identifier="showHomeController" id="Si3-Hr-JNc"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iyd-jt-F3f" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-2121" y="-394"/>
+        </scene>
+        <!--Tab Bar Controller-->
+        <scene sceneID="M7g-hd-oSv">
+            <objects>
+                <tabBarController id="dUE-Ig-DcC" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="iPk-9K-zdy">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="rge-Yp-GKx" kind="relationship" relationship="viewControllers" id="e94-NL-IKh"/>
+                        <segue destination="YWa-pP-nJt" kind="relationship" relationship="viewControllers" id="Mhv-E1-WlV"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="563-GR-RPD" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-977" y="-392"/>
+        </scene>
+    </scenes>
+</document>
