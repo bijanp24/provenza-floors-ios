@@ -1,0 +1,42 @@
+//
+//  HomepageViewController.swift
+//  ProvenzaFloors
+//
+//  Created by saeed pourazari on 11/25/18.
+//  Copyright © 2018 Codelikely. All rights reserved.
+//
+
+import Foundation
+import UIKit
+import ImageSlideshow
+
+class HomepageViewController : UIViewController, HomepageView {
+    
+    @IBOutlet weak var mSlider: ImageSlideshow!
+    
+    var mPresenter: HomepageActions?
+    
+    override func viewDidLoad() {
+        initPresenter()
+        initSlider()
+    }
+    
+    func initPresenter() {
+        mPresenter = HomepagePresenter(view: self)
+    }
+    
+    func initSlider() {
+        mSlider.slideshowInterval = 5.0
+        mPresenter?.loadHomepage()
+    }
+    
+    func onSliderImagesLoaded(images: [InputSource]?) {
+        guard let sliderImages = images else {
+            print("Unable to unwrap slider image sources")
+            return
+        }
+        
+        mSlider.setImageInputs(sliderImages)
+    }
+    
+}

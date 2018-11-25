@@ -36,6 +36,9 @@
 		30E1F03A21AB49C700F6D9C8 /* HomepageRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03921AB49C700F6D9C8 /* HomepageRepository.swift */; };
 		30E1F03C21AB4C1000F6D9C8 /* Homepage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03B21AB4C1000F6D9C8 /* Homepage.swift */; };
 		30E1F03E21AB516D00F6D9C8 /* HomepageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03D21AB516D00F6D9C8 /* HomepageManager.swift */; };
+		30E1F04121AB530200F6D9C8 /* HomepagePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F04021AB530200F6D9C8 /* HomepagePresenter.swift */; };
+		30E1F04321AB531C00F6D9C8 /* HomepageContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F04221AB531C00F6D9C8 /* HomepageContract.swift */; };
+		30E1F04521AB532600F6D9C8 /* HomepageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F04421AB532600F6D9C8 /* HomepageViewController.swift */; };
 		B26066FEB672B34D54AF7071 /* Pods_ProvenzaFloors.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C11E696003553C3809AD86AE /* Pods_ProvenzaFloors.framework */; };
 /* End PBXBuildFile section */
 
@@ -71,6 +74,9 @@
 		30E1F03921AB49C700F6D9C8 /* HomepageRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepageRepository.swift; sourceTree = "<group>"; };
 		30E1F03B21AB4C1000F6D9C8 /* Homepage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Homepage.swift; sourceTree = "<group>"; };
 		30E1F03D21AB516D00F6D9C8 /* HomepageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepageManager.swift; sourceTree = "<group>"; };
+		30E1F04021AB530200F6D9C8 /* HomepagePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepagePresenter.swift; sourceTree = "<group>"; };
+		30E1F04221AB531C00F6D9C8 /* HomepageContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepageContract.swift; sourceTree = "<group>"; };
+		30E1F04421AB532600F6D9C8 /* HomepageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepageViewController.swift; sourceTree = "<group>"; };
 		599AF209E944670AE581B95C /* Pods-ProvenzaFloors.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ProvenzaFloors.release.xcconfig"; path = "Pods/Target Support Files/Pods-ProvenzaFloors/Pods-ProvenzaFloors.release.xcconfig"; sourceTree = "<group>"; };
 		AC424A102771ABFA1CB9D012 /* Pods-ProvenzaFloors.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ProvenzaFloors.debug.xcconfig"; path = "Pods/Target Support Files/Pods-ProvenzaFloors/Pods-ProvenzaFloors.debug.xcconfig"; sourceTree = "<group>"; };
 		C11E696003553C3809AD86AE /* Pods_ProvenzaFloors.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ProvenzaFloors.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -133,6 +139,7 @@
 		304FBA6521A9F83300E36501 /* Pages */ = {
 			isa = PBXGroup;
 			children = (
+				30E1F03F21AB52EC00F6D9C8 /* Homepage */,
 				30E1F01A21AA0F7D00F6D9C8 /* Splash */,
 				304FBA6921A9F85C00E36501 /* Dealers */,
 				304FBA6821A9F85600E36501 /* Collection */,
@@ -224,6 +231,16 @@
 			path = Repository;
 			sourceTree = "<group>";
 		};
+		30E1F03F21AB52EC00F6D9C8 /* Homepage */ = {
+			isa = PBXGroup;
+			children = (
+				30E1F04021AB530200F6D9C8 /* HomepagePresenter.swift */,
+				30E1F04221AB531C00F6D9C8 /* HomepageContract.swift */,
+				30E1F04421AB532600F6D9C8 /* HomepageViewController.swift */,
+			);
+			path = Homepage;
+			sourceTree = "<group>";
+		};
 		7C5BD2BD9C964D721E20ED6B /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -313,6 +330,7 @@
 				"${SRCROOT}/Pods/Target Support Files/Pods-ProvenzaFloors/Pods-ProvenzaFloors-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/GTMSessionFetcher/GTMSessionFetcher.framework",
 				"${BUILT_PRODUCTS_DIR}/GoogleUtilities/GoogleUtilities.framework",
+				"${BUILT_PRODUCTS_DIR}/ImageSlideshow/ImageSlideshow.framework",
 				"${BUILT_PRODUCTS_DIR}/Zip/Zip.framework",
 				"${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework",
 			);
@@ -322,6 +340,7 @@
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GTMSessionFetcher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleUtilities.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ImageSlideshow.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Zip.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nanopb.framework",
 			);
@@ -376,11 +395,14 @@
 				30E1F01621AA0AB500F6D9C8 /* Config.swift in Sources */,
 				30E1F03C21AB4C1000F6D9C8 /* Homepage.swift in Sources */,
 				30E1F02A21AA20C300F6D9C8 /* DealerResponse.swift in Sources */,
+				30E1F04321AB531C00F6D9C8 /* HomepageContract.swift in Sources */,
 				30E1F03621AA63BA00F6D9C8 /* CollectionsRepository.swift in Sources */,
 				30E1F00F21A9FFF100F6D9C8 /* AuthManager.swift in Sources */,
 				30E1F03421AA56D500F6D9C8 /* CacheManager.swift in Sources */,
 				30E1F03E21AB516D00F6D9C8 /* HomepageManager.swift in Sources */,
 				30E1F03A21AB49C700F6D9C8 /* HomepageRepository.swift in Sources */,
+				30E1F04121AB530200F6D9C8 /* HomepagePresenter.swift in Sources */,
+				30E1F04521AB532600F6D9C8 /* HomepageViewController.swift in Sources */,
 				30E1F01921AA0C6500F6D9C8 /* JsonUtil.swift in Sources */,
 				30E1F01121AA069A00F6D9C8 /* ConfigRepository.swift in Sources */,
 				30E1F01C21AA0FA000F6D9C8 /* SplashViewController.swift in Sources */,
