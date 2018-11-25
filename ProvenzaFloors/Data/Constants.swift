@@ -18,11 +18,17 @@ class Constants {
     static let IMAGES_ROOT_REMOTE_PATH = "Images/"
     static let IMAGES_FILE_PREFIX = "Images_"
     static let LOCAL_ZIP_IMAGES_FILE_NAME = "tempZippedImages.zip"
+    static let LOCAL_ZIP_HOMEPAGE_IMAGES_FILE_NAME = "tempZippedHomepageImages.zip"
     static let LOCAL_DOCUMENTS_IMAGES_FOLDER = "Images"
     
     static let COLLECTIONS_ROOT_REMOTE_PATH = "Collections/"
     static let COLLECTIONS_FILE_PREFIX = "Collections_"
     static let PRODUCTS_FILE_PREFIX = "Products_"
+    
+    static let HOMEPAGE_ROOT_REMOTE_PATH = "Homepage/"
+    static let HOMEPAGE_IMAGES_ROOT_REMOTE_PATH = HOMEPAGE_ROOT_REMOTE_PATH + "Images/"
+    static let HOMEPAGE_FILE_PREFIX = "Homepage_"
+    static let HOMEPAGE_IMAGES_FILE_PREFIX = "HomepageImages_"
     
     static let JSON_POSTFIX = ".json"
     static let ZIP_POSTFIX = ".zip"

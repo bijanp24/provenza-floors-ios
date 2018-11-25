@@ -15,6 +15,7 @@ class SplashPresenter : SplashActions {
     var mDealerRepository: DealerRepository?
     var mImagesRepository: ImageRepository?
     var mCollectionsRepository: CollectionsRepository?
+    var mHomepageRepository: HomepageRepository?
     
     init(view: SplashView) {
         mView = view
@@ -22,6 +23,7 @@ class SplashPresenter : SplashActions {
         mDealerRepository = DealerRepository()
         mImagesRepository = ImageRepository()
         mCollectionsRepository = CollectionsRepository()
+        mHomepageRepository = HomepageRepository()
     }
     
     func initData() {
@@ -41,11 +43,23 @@ class SplashPresenter : SplashActions {
     
     func loadAppUsingConfig(config: Config) {
         print("loadAppUsingConfig!")
-        guard let dealersVersion = config.mDealerVersion else {
+        guard let homePageImagesVersion = config.mHomePageImagesVersion else {
             return
         }
         
-        loadDealers(version: dealersVersion, onLoaded: { () in
+        loadHomePageImages(version: homePageImagesVersion, onLoaded: {() in
+            guard let homePageVersion = config.mHomePageVersion else {
+                return
+            }
+            
+            self.loadHomepage(version: homePageVersion, onLoaded: {() in
+                DebugUtil.printImagesDirectory()
+                self.mView?.onDataLoaded()
+            })
+        })
+        
+        
+        /*loadDealers(version: dealersVersion, onLoaded: { () in
             guard let imagesVersion = config.mImagesVersion else {
                 return
             }
@@ -57,7 +71,45 @@ class SplashPresenter : SplashActions {
                 
                 self.loadCollections(version: collectionsVersion)
             })
+        })*/
+    }
+    
+    func loadHomePageImages(version: String, onLoaded: @escaping () -> Void) {
+        print("loadHomepageImages with version \(version)")
+        let savedHomepageImagesVersionOptional = CacheManager.getSavedHomepageImagesVersion()
+        if let savedHomepageImagesVersion = savedHomepageImagesVersionOptional, savedHomepageImagesVersion == version {
+            print("We already have this saved homepage images version SAVED = \(savedHomepageImagesVersion) SERVER CONFIG = \(version)")
+            onLoaded()
+            return
+        }
+        
+        let homePageImagesPath = ServerMappingUtil.getHomepageImagesServerPath(versionNumber: version)
+        mHomepageRepository?.downloadAndSaveZippedHomepageImages(filePath: homePageImagesPath) { (downloadAndSaveResult) in
+            guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
+                print("DownloadAndSaveZippedHomepageImages failed!")
+                return
+            }
+            
+            self.mHomepageRepository?.processDownloadedHomepageImages(onResult: { (processHomePageImagesResult) in
+                if let isSuccess = processHomePageImagesResult.mIsSuccess, isSuccess == true {
+                    CacheManager.setSavedHomepageImagesVersion(version: version)
+                    onLoaded()
+                }
+            })
+        }
+    }
+    
+    func loadHomepage(version: String, onLoaded: @escaping () -> Void) {
+        print("loadHomepage with version \(version)")
+        let homePagePath = ServerMappingUtil.getHomepageServerPath(versionNumber: version)
+        mHomepageRepository?.getHomepageFromServer(filePath: homePagePath, onResult: { (homePageResult) in
+            if let homePageData = homePageResult.mData {
+                let homePageObject = self.mHomepageRepository?.serializeHomepageToMemory(data: homePageData)
+                HomepageManager.getInstance()?.setHomepage(homepage: homePageObject)
+                onLoaded()
+            }
         })
+        
     }
     
     func loadImages(version: String, onLoaded: @escaping () -> Void) {

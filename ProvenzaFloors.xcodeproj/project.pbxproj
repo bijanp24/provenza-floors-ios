@@ -33,6 +33,9 @@
 		30E1F03421AA56D500F6D9C8 /* CacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03321AA56D500F6D9C8 /* CacheManager.swift */; };
 		30E1F03621AA63BA00F6D9C8 /* CollectionsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03521AA63BA00F6D9C8 /* CollectionsRepository.swift */; };
 		30E1F03821AA67BD00F6D9C8 /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03721AA67BD00F6D9C8 /* Product.swift */; };
+		30E1F03A21AB49C700F6D9C8 /* HomepageRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03921AB49C700F6D9C8 /* HomepageRepository.swift */; };
+		30E1F03C21AB4C1000F6D9C8 /* Homepage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03B21AB4C1000F6D9C8 /* Homepage.swift */; };
+		30E1F03E21AB516D00F6D9C8 /* HomepageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F03D21AB516D00F6D9C8 /* HomepageManager.swift */; };
 		B26066FEB672B34D54AF7071 /* Pods_ProvenzaFloors.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C11E696003553C3809AD86AE /* Pods_ProvenzaFloors.framework */; };
 /* End PBXBuildFile section */
 
@@ -65,6 +68,9 @@
 		30E1F03321AA56D500F6D9C8 /* CacheManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheManager.swift; sourceTree = "<group>"; };
 		30E1F03521AA63BA00F6D9C8 /* CollectionsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsRepository.swift; sourceTree = "<group>"; };
 		30E1F03721AA67BD00F6D9C8 /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
+		30E1F03921AB49C700F6D9C8 /* HomepageRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepageRepository.swift; sourceTree = "<group>"; };
+		30E1F03B21AB4C1000F6D9C8 /* Homepage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Homepage.swift; sourceTree = "<group>"; };
+		30E1F03D21AB516D00F6D9C8 /* HomepageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepageManager.swift; sourceTree = "<group>"; };
 		599AF209E944670AE581B95C /* Pods-ProvenzaFloors.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ProvenzaFloors.release.xcconfig"; path = "Pods/Target Support Files/Pods-ProvenzaFloors/Pods-ProvenzaFloors.release.xcconfig"; sourceTree = "<group>"; };
 		AC424A102771ABFA1CB9D012 /* Pods-ProvenzaFloors.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ProvenzaFloors.debug.xcconfig"; path = "Pods/Target Support Files/Pods-ProvenzaFloors/Pods-ProvenzaFloors.debug.xcconfig"; sourceTree = "<group>"; };
 		C11E696003553C3809AD86AE /* Pods_ProvenzaFloors.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ProvenzaFloors.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -170,6 +176,7 @@
 				30E1F02321AA19DE00F6D9C8 /* Dealer.swift */,
 				30E1F02921AA20C300F6D9C8 /* DealerResponse.swift */,
 				30E1F03721AA67BD00F6D9C8 /* Product.swift */,
+				30E1F03B21AB4C1000F6D9C8 /* Homepage.swift */,
 			);
 			path = DTO;
 			sourceTree = "<group>";
@@ -200,6 +207,7 @@
 				30E1F02721AA1F8800F6D9C8 /* DealerManager.swift */,
 				30E1F00E21A9FFF100F6D9C8 /* AuthManager.swift */,
 				30E1F03321AA56D500F6D9C8 /* CacheManager.swift */,
+				30E1F03D21AB516D00F6D9C8 /* HomepageManager.swift */,
 			);
 			path = Manager;
 			sourceTree = "<group>";
@@ -211,6 +219,7 @@
 				30E1F01021AA069A00F6D9C8 /* ConfigRepository.swift */,
 				30E1F02F21AA493200F6D9C8 /* ImagesRepository.swift */,
 				30E1F03521AA63BA00F6D9C8 /* CollectionsRepository.swift */,
+				30E1F03921AB49C700F6D9C8 /* HomepageRepository.swift */,
 			);
 			path = Repository;
 			sourceTree = "<group>";
@@ -365,10 +374,13 @@
 				30E1F01E21AA0FAF00F6D9C8 /* SplashPresenter.swift in Sources */,
 				30E1F01321AA07E400F6D9C8 /* Constants.swift in Sources */,
 				30E1F01621AA0AB500F6D9C8 /* Config.swift in Sources */,
+				30E1F03C21AB4C1000F6D9C8 /* Homepage.swift in Sources */,
 				30E1F02A21AA20C300F6D9C8 /* DealerResponse.swift in Sources */,
 				30E1F03621AA63BA00F6D9C8 /* CollectionsRepository.swift in Sources */,
 				30E1F00F21A9FFF100F6D9C8 /* AuthManager.swift in Sources */,
 				30E1F03421AA56D500F6D9C8 /* CacheManager.swift in Sources */,
+				30E1F03E21AB516D00F6D9C8 /* HomepageManager.swift in Sources */,
+				30E1F03A21AB49C700F6D9C8 /* HomepageRepository.swift in Sources */,
 				30E1F01921AA0C6500F6D9C8 /* JsonUtil.swift in Sources */,
 				30E1F01121AA069A00F6D9C8 /* ConfigRepository.swift in Sources */,
 				30E1F01C21AA0FA000F6D9C8 /* SplashViewController.swift in Sources */,
