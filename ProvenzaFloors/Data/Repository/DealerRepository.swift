@@ -21,12 +21,12 @@ class DealerRepository {
     
     func getDealersFromServer(filePath: String, onResult: @escaping (DataResult<DealerResponse>) -> Void) {
         guard let isLoggedIn = AuthManager.getInstance()?.isLoggedIn(), isLoggedIn == true else {
-            print("Not logged in! Cannot get dealers")
+            Logger.log("Not logged in! Cannot get dealers")
             onResult(DataResult(data: nil, isSuccess: false))
             return
         }
         
-        print("fetching dealers from server using the remote path \(filePath)")
+        Logger.log("fetching dealers from server using the remote path \(filePath)")
         
         let storage = Storage.storage()
         let storageReference = storage.reference()
@@ -34,7 +34,7 @@ class DealerRepository {
         
         dealerJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
             guard let jsonRawData = jsonRawDataOptional else {
-                print("Error unwrapping raw json data. Nothing to do!")
+                Logger.log("Error unwrapping raw json data. Nothing to do!")
                 onResult(DataResult(data: nil, isSuccess: false))
                 return
             }

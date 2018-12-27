@@ -30,13 +30,13 @@ class AuthManager {
             guard let error = authError else {
                 self.mIsLoggedIn = true
                 onSuccess()
-                print("Login success!")
+                Logger.log("Login success!")
                 return
             }
             
             self.mIsLoggedIn = false
             onFailure()
-            print("Login resulted in error \(error)")
+            Logger.log("Login resulted in error \(error)")
         }
     }
     

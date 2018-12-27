@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		30133D2621D580D000AB4D3F /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30133D2521D580D000AB4D3F /* Logger.swift */; };
 		304FBA5421A9F77E00E36501 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304FBA5321A9F77E00E36501 /* AppDelegate.swift */; };
 		304FBA5921A9F77E00E36501 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 304FBA5721A9F77E00E36501 /* Main.storyboard */; };
 		304FBA5B21A9F78200E36501 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 304FBA5A21A9F78200E36501 /* Assets.xcassets */; };
@@ -43,6 +44,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		30133D2521D580D000AB4D3F /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		304FBA5021A9F77E00E36501 /* ProvenzaFloors.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProvenzaFloors.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		304FBA5321A9F77E00E36501 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		304FBA5821A9F77E00E36501 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -194,6 +196,7 @@
 				30E1F01821AA0C6500F6D9C8 /* JsonUtil.swift */,
 				30E1F02121AA143200F6D9C8 /* ServerMappingUtil.swift */,
 				30E1F03121AA519000F6D9C8 /* DebugUtil.swift */,
+				30133D2521D580D000AB4D3F /* Logger.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -383,6 +386,7 @@
 				30E1F02421AA19DE00F6D9C8 /* Dealer.swift in Sources */,
 				304FBA6B21A9F87700E36501 /* DealerViewController.swift in Sources */,
 				30E1F02E21AA284300F6D9C8 /* DataResult.swift in Sources */,
+				30133D2621D580D000AB4D3F /* Logger.swift in Sources */,
 				30E1F03821AA67BD00F6D9C8 /* Product.swift in Sources */,
 				30E1F03021AA493200F6D9C8 /* ImagesRepository.swift in Sources */,
 				30E1F00D21A9FF7D00F6D9C8 /* DealerRepository.swift in Sources */,

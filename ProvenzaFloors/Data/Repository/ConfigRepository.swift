@@ -12,7 +12,7 @@ import Firebase
 class ConfigRepository {
     
     func getConfigFromServer(onSuccess: @escaping (Config?) -> Void, onError: @escaping () -> Void) {
-        print("Getting config!")
+        Logger.log("Getting config!")
         
         let storage = Storage.storage()
         let storageReference = storage.reference()
@@ -20,7 +20,7 @@ class ConfigRepository {
         
         configsJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
             guard let jsonRawData = jsonRawDataOptional else {
-                print("Error unwrapping raw json data. Nothing to do!")
+                Logger.log("Error unwrapping raw json data. Nothing to do!")
                 onError()
                 return
             }

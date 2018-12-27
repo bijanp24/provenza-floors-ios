@@ -32,7 +32,7 @@ class HomepageViewController : UIViewController, HomepageView {
     
     func onSliderImagesLoaded(images: [InputSource]?) {
         guard let sliderImages = images else {
-            print("Unable to unwrap slider image sources")
+            Logger.log("Unable to unwrap slider image sources")
             return
         }
         

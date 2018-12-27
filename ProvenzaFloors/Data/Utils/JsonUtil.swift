@@ -12,7 +12,7 @@ class JsonUtil {
     
     static func getJsonMap(rawData: Data) -> [String: Any]? {
         guard let jsonMappingOptional = try? JSONSerialization.jsonObject(with: rawData, options: []) as? [String: Any] else {
-            print("getJsonMap first optional unwrap failed")
+            Logger.log("getJsonMap first optional unwrap failed")
             return nil
         }
         

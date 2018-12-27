@@ -10,6 +10,10 @@ import Foundation
 
 protocol SplashView {
     func onDataLoaded()
+    
+    func onDataLoadProgressUpdated(progress: Double)
+    
+    func onDataLoadError()
 }
 
 protocol SplashActions {
