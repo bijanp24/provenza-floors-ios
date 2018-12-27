@@ -15,13 +15,13 @@ class DebugUtil {
         let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask)[0]
         do {
             let fileURLs = try fileManager.contentsOfDirectory(at: documentsURL, includingPropertiesForKeys: nil)
-            print("*** STARTING DOCUMENTS DIRECTORY DUMP ***")
+            Logger.log("*** STARTING DOCUMENTS DIRECTORY DUMP ***")
             for fileUrl in fileURLs {
-                print("File: \(fileUrl)")
+                Logger.log("File: \(fileUrl)")
             }
-                print("*** ENDING DOCUMENTS DIRECTORY DUMP ***")
+                Logger.log("*** ENDING DOCUMENTS DIRECTORY DUMP ***")
         } catch {
-            print("Error while enumerating files \(documentsURL.path): \(error.localizedDescription)")
+            Logger.log("Error while enumerating files \(documentsURL.path): \(error.localizedDescription)")
         }
     }
     
@@ -31,13 +31,13 @@ class DebugUtil {
         let imagesURL = documentsURL.appendingPathComponent(Constants.LOCAL_DOCUMENTS_IMAGES_FOLDER)
         do {
             let fileURLs = try fileManager.contentsOfDirectory(at: imagesURL, includingPropertiesForKeys: nil)
-            print("*** STARTING IMAGES DIRECTORY DUMP ***")
+            Logger.log("*** STARTING IMAGES DIRECTORY DUMP ***")
             for fileUrl in fileURLs {
-                print("File: \(fileUrl)")
+                Logger.log("File: \(fileUrl)")
             }
-            print("*** ENDING IMAGES DIRECTORY DUMP ***")
+            Logger.log("*** ENDING IMAGES DIRECTORY DUMP ***")
         } catch {
-            print("Error while enumerating files \(documentsURL.path): \(error.localizedDescription)")
+            Logger.log("Error while enumerating files \(documentsURL.path): \(error.localizedDescription)")
         }
     }
     

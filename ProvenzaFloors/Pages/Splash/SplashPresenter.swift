@@ -27,22 +27,22 @@ class SplashPresenter : SplashActions {
     }
     
     func initData() {
-        print("initData")
+        Logger.log("initData")
         AuthManager.getInstance()?.login(onSuccess: {
             self.mConfigRepository?.getConfigFromServer(onSuccess: { (configOptional) in
                 if let config = configOptional {
                     self.loadAppUsingConfig(config: config)
                 }
             }, onError: {
-                print("Failed to get config from server!")
+                Logger.log("Failed to get config from server!")
             })
         }, onFailure: {
-            print("Failed to login!")
+            Logger.log("Failed to login!")
         })
     }
     
     func loadAppUsingConfig(config: Config) {
-        print("loadAppUsingConfig!")
+        Logger.log("loadAppUsingConfig!")
         guard let homePageImagesVersion = config.mHomePageImagesVersion else {
             return
         }
@@ -75,10 +75,10 @@ class SplashPresenter : SplashActions {
     }
     
     func loadHomePageImages(version: String, onLoaded: @escaping () -> Void) {
-        print("loadHomepageImages with version \(version)")
+        Logger.log("loadHomepageImages with version \(version)")
         let savedHomepageImagesVersionOptional = CacheManager.getSavedHomepageImagesVersion()
         if let savedHomepageImagesVersion = savedHomepageImagesVersionOptional, savedHomepageImagesVersion == version {
-            print("We already have this saved homepage images version SAVED = \(savedHomepageImagesVersion) SERVER CONFIG = \(version)")
+            Logger.log("We already have this saved homepage images version SAVED = \(savedHomepageImagesVersion) SERVER CONFIG = \(version)")
             onLoaded()
             return
         }
@@ -86,7 +86,7 @@ class SplashPresenter : SplashActions {
         let homePageImagesPath = ServerMappingUtil.getHomepageImagesServerPath(versionNumber: version)
         mHomepageRepository?.downloadAndSaveZippedHomepageImages(filePath: homePageImagesPath) { (downloadAndSaveResult) in
             guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
-                print("DownloadAndSaveZippedHomepageImages failed!")
+                Logger.log("DownloadAndSaveZippedHomepageImages failed!")
                 return
             }
             
@@ -100,7 +100,7 @@ class SplashPresenter : SplashActions {
     }
     
     func loadHomepage(version: String, onLoaded: @escaping () -> Void) {
-        print("loadHomepage with version \(version)")
+        Logger.log("loadHomepage with version \(version)")
         let homePagePath = ServerMappingUtil.getHomepageServerPath(versionNumber: version)
         mHomepageRepository?.getHomepageFromServer(filePath: homePagePath, onResult: { (homePageResult) in
             if let homePageData = homePageResult.mData {
@@ -113,10 +113,10 @@ class SplashPresenter : SplashActions {
     }
     
     func loadImages(version: String, onLoaded: @escaping () -> Void) {
-        print("loadImages with version \(version)")
+        Logger.log("loadImages with version \(version)")
         let savedImagesVersionOptional = CacheManager.getSavedImagesVersion()
         if let savedImagesVersion = savedImagesVersionOptional, savedImagesVersion == version {
-            print("We already have this saved images version SAVED = \(savedImagesVersion) SERVER CONFIG = \(version)")
+            Logger.log("We already have this saved images version SAVED = \(savedImagesVersion) SERVER CONFIG = \(version)")
             onLoaded()
             return
         }
@@ -124,7 +124,7 @@ class SplashPresenter : SplashActions {
         let imagesPath = ServerMappingUtil.getImagesServerPath(versionNumber: version)
         mImagesRepository?.downloadAndSaveZippedImages(filePath: imagesPath, onResult: { (downloadAndSaveResult) in
             guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
-                print("DownloadAndSaveZippedImages failed!")
+                Logger.log("DownloadAndSaveZippedImages failed!")
                 return
             }
             
@@ -139,10 +139,10 @@ class SplashPresenter : SplashActions {
     }
     
     func loadDealers(version: String, onLoaded: @escaping () -> Void) {
-        print("loadDealers with version \(version)")
+        Logger.log("loadDealers with version \(version)")
         let savedDealersVersionOptional = CacheManager.getSavedDealersVersion()
         if let savedDealersVersion = savedDealersVersionOptional, savedDealersVersion == version {
-            print("We already have this saved dealer version SAVED = \(savedDealersVersion) SERVER CONFIG = \(version)")
+            Logger.log("We already have this saved dealer version SAVED = \(savedDealersVersion) SERVER CONFIG = \(version)")
             onLoaded()
             return
         }
@@ -162,14 +162,14 @@ class SplashPresenter : SplashActions {
     func loadCollections(version: String) {
         let savedCollectionsVersionOptional = CacheManager.getSavedCollectionsVersion()
         if let savedCollectionsVersion = savedCollectionsVersionOptional, savedCollectionsVersion == version {
-            print("We already have this saved collections version SAVED = \(savedCollectionsVersion) SERVER CONFIG = \(version)")
+            Logger.log("We already have this saved collections version SAVED = \(savedCollectionsVersion) SERVER CONFIG = \(version)")
             return
         }
         
         let collectionsPath = ServerMappingUtil.getCollectionsServerPath(versionNumber: version)
         mCollectionsRepository?.getCollectionsFromServer(filePath: collectionsPath, onResult: { (getCollectionsResult) in
             guard let isSuccessful = getCollectionsResult.mIsSuccess, isSuccessful == true else{
-                print("Get collections from server failed")
+                Logger.log("Get collections from server failed")
                 return
             }
             

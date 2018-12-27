@@ -14,12 +14,12 @@ class HomepageRepository {
     
     func getHomepageFromServer(filePath: String, onResult: @escaping (DataResult<Data>) -> Void) {
         guard let isLoggedIn = AuthManager.getInstance()?.isLoggedIn(), isLoggedIn == true else {
-            print("Not logged in! Cannot get homepage")
+            Logger.log("Not logged in! Cannot get homepage")
             onResult(DataResult(data: nil, isSuccess: false))
             return
         }
         
-        print("fetching homepage from server using the remote path \(filePath)")
+        Logger.log("fetching homepage from server using the remote path \(filePath)")
         
         let storage = Storage.storage()
         let storageReference = storage.reference()
@@ -27,7 +27,7 @@ class HomepageRepository {
         
         homePageJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
             guard let jsonRawData = jsonRawDataOptional else {
-                print("Error unwrapping raw json data. Nothing to do!")
+                Logger.log("Error unwrapping raw json data. Nothing to do!")
                 onResult(DataResult(data: nil, isSuccess: false))
                 return
             }
@@ -38,7 +38,7 @@ class HomepageRepository {
     
     func downloadAndSaveZippedHomepageImages(filePath: String, onResult: @escaping (DataResult<Void>) -> Void) {
         guard let isLoggedIn = AuthManager.getInstance()?.isLoggedIn(), isLoggedIn == true else {
-            print("Not logged in! Cannot get zipped homepage images")
+            Logger.log("Not logged in! Cannot get zipped homepage images")
             onResult(DataResult(data: nil, isSuccess: false))
             return
         }
@@ -52,20 +52,20 @@ class HomepageRepository {
         
         let downloadZipTask = homePageImagesZipReference.write(toFile: localURL) { (urlOptional, errorOptional) in
             if let error = errorOptional {
-                print("Error downloadingAndSaving zipped homepage images \(error)")
+                Logger.log("Error downloadingAndSaving zipped homepage images \(error)")
                 onResult(DataResult(data: nil, isSuccess: false))
                 return
             }
             
-            print("Zipped homepage images downloaded and saved successfully!")
+            Logger.log("Zipped homepage images downloaded and saved successfully!")
             onResult(DataResult(data: nil, isSuccess: true))
         }
         
         downloadZipTask.observe(.progress) { (taskSnapshot) in
             if let downloadProgress = taskSnapshot.progress {
                 let percentComplete = 100.0 * Double(downloadProgress.completedUnitCount) / Double(downloadProgress.totalUnitCount)
-                print("Download percentComplete \(percentComplete)")
-                print("Download has reached \(downloadProgress.fractionCompleted) progress!")
+                Logger.log("Download percentComplete \(percentComplete)")
+                Logger.log("Download has reached \(downloadProgress.fractionCompleted) progress!")
             }
         }
     }
@@ -75,29 +75,29 @@ class HomepageRepository {
         let destinationPath = documentsURL.appendingPathComponent(Constants.LOCAL_DOCUMENTS_IMAGES_FOLDER)
         let localURL = documentsURL.appendingPathComponent(Constants.LOCAL_ZIP_HOMEPAGE_IMAGES_FILE_NAME)
         
-        print("Trying to process downloadedHomePageImages for local file path \(localURL)")
+        Logger.log("Trying to process downloadedHomePageImages for local file path \(localURL)")
         
         DebugUtil.printDocumentsDirectory()
         
         do {
             try Zip.unzipFile(localURL, destination: destinationPath, overwrite: true, password: "", progress: { (progress) -> () in
-                print("File unzipping progress \(progress)")
+                Logger.log("File unzipping progress \(progress)")
                 if (progress == 1.0) {
                     //todo delete zipped file
                     do {
                         try FileManager.default.removeItem(at: localURL)
                         onResult(DataResult(data: nil, isSuccess: true))
                     } catch {
-                        print("Exception trying to delete zipped file \(error)")
+                        Logger.log("Exception trying to delete zipped file \(error)")
                         onResult(DataResult(data: nil, isSuccess: false))
                     }
                 }
             }, fileOutputHandler: { (url) -> () in
-                print("file unzipped and output at \(url)")
+                Logger.log("file unzipped and output at \(url)")
             })
         } catch {
             onResult(DataResult(data: nil, isSuccess: false))
-            print("Exception occurred while trying to unzip files \(error)")
+            Logger.log("Exception occurred while trying to unzip files \(error)")
         }
     }
     

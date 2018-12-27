@@ -19,8 +19,16 @@ class SplashViewController : UIViewController, SplashView {
     }
     
     func onDataLoaded() {
-        print("onDataLoaded")
+        Logger.log("onDataLoaded")
         self.performSegue(withIdentifier: "showHomeController", sender: self)
+    }
+    
+    func onDataLoadError() {
+        
+    }
+    
+    func onDataLoadProgressUpdated(progress: Double) {
+        
     }
     
 }
