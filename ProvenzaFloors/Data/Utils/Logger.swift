@@ -18,4 +18,8 @@ class Logger {
         }
     }
     
+    static func defaultErrorClosure(_ closureName: String, _ closureLineNumber: Int) -> Void {
+        log("Error block occurred from closure \(closureName) on line \(closureLineNumber)")
+    }
+    
 }

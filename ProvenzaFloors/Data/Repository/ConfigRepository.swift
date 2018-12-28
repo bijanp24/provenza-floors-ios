@@ -11,14 +11,14 @@ import Firebase
 
 class ConfigRepository {
     
-    func getConfigFromServer(onSuccess: @escaping (Config?) -> Void, onError: @escaping () -> Void) {
+    func getConfigFromServer(onSuccess: @escaping (Config?) -> Void, onError: @escaping () -> Void, getConfigObserver: WorkObserver?) {
         Logger.log("Getting config!")
         
         let storage = Storage.storage()
         let storageReference = storage.reference()
         let configsJsonReference = storageReference.child(Constants.CONFIG_REMOTE_PATH)
         
-        configsJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
+        let getConfigDownloadTask:StorageDownloadTask = configsJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
             guard let jsonRawData = jsonRawDataOptional else {
                 Logger.log("Error unwrapping raw json data. Nothing to do!")
                 onError()
@@ -27,6 +27,16 @@ class ConfigRepository {
             
             let config = Config(jsonMapOptional: JsonUtil.getJsonMap(rawData: jsonRawData))
             onSuccess(config)
+        }
+        
+        guard let configObserver = getConfigObserver else {
+            return
+        }
+        
+        getConfigDownloadTask.observe(.progress) { downloadSnaphot in
+            let percentComplete = 100.0 * Double(downloadSnaphot.progress!.completedUnitCount)
+                / Double(downloadSnaphot.progress!.totalUnitCount)
+            configObserver.onProgressUpdated(progress: percentComplete)
         }
         
     }

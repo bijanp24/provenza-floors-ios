@@ -19,7 +19,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Dealer Page" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gbf-Kb-CbS">
-                                <rect key="frame" x="116" y="108" width="93" height="21"/>
+                                <rect key="frame" x="45" y="78" width="284" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -30,6 +30,9 @@
                         <viewLayoutGuide key="safeArea" id="vOC-ac-UKO"/>
                     </view>
                     <tabBarItem key="tabBarItem" title="Dealers" id="m0w-sm-zz3"/>
+                    <connections>
+                        <outlet property="mDealerTitleLabel" destination="gbf-Kb-CbS" id="ANU-hG-Sz1"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7hR-3G-Sso" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -76,8 +79,14 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Splash Page" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8mI-UF-D6L">
-                                <rect key="frame" x="132" y="323" width="95" height="21"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Provenza Floors" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tQD-kL-Lly">
+                                <rect key="frame" x="137" y="52" width="123" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tP2-Oh-9sC">
+                                <rect key="frame" x="166" y="304" width="42" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -85,18 +94,21 @@
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstItem="8mI-UF-D6L" firstAttribute="centerX" secondItem="6hg-5Y-2eY" secondAttribute="centerX" id="IZf-K8-nGB"/>
-                            <constraint firstItem="8mI-UF-D6L" firstAttribute="centerY" secondItem="6hg-5Y-2eY" secondAttribute="centerY" id="eK5-dy-h3i"/>
+                            <constraint firstItem="tQD-kL-Lly" firstAttribute="centerX" secondItem="6hg-5Y-2eY" secondAttribute="centerX" id="0Ye-It-Y16"/>
+                            <constraint firstItem="tP2-Oh-9sC" firstAttribute="centerY" secondItem="6hg-5Y-2eY" secondAttribute="centerY" id="7kU-39-b5l"/>
+                            <constraint firstItem="tP2-Oh-9sC" firstAttribute="centerX" secondItem="6hg-5Y-2eY" secondAttribute="centerX" id="Gco-RV-DjQ"/>
+                            <constraint firstItem="tQD-kL-Lly" firstAttribute="top" secondItem="6hg-5Y-2eY" secondAttribute="top" constant="24" id="s8m-v6-eut"/>
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="6hg-5Y-2eY"/>
                     </view>
                     <connections>
+                        <outlet property="mDescriptionLabel" destination="tP2-Oh-9sC" id="8IG-HY-aNq"/>
                         <segue destination="dUE-Ig-DcC" kind="show" identifier="showHomeController" id="Si3-Hr-JNc"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iyd-jt-F3f" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2121" y="-394"/>
+            <point key="canvasLocation" x="-2122.4000000000001" y="-394.45277361319341"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="M7g-hd-oSv">

@@ -26,6 +26,12 @@ class AuthManager {
     
     
     func login(onSuccess: @escaping ()->Void, onFailure: @escaping ()->Void) {
+        if let signedIn = mIsLoggedIn, signedIn == true {
+            Logger.log("Already signed in!")
+            onSuccess()
+            return
+        }
+        
         Auth.auth().signInAnonymously() { (authResult, authError) in
             guard let error = authError else {
                 self.mIsLoggedIn = true

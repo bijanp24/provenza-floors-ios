@@ -12,8 +12,11 @@ class Constants {
     
     static let CONFIG_REMOTE_PATH = "Config/config.json"
     
+    static let LOCAL_DATA_PATH = "LocalData"
+    
     static let DEALERS_ROOT_REMOTE_PATH = "Dealers/"
     static let DEALER_FILE_PREFIX = "Dealers_"
+    static let DEALER_LOCAL_DATA_NAME = "dealers"
     
     static let IMAGES_ROOT_REMOTE_PATH = "Images/"
     static let IMAGES_FILE_PREFIX = "Images_"

@@ -11,8 +11,12 @@ import UIKit
 
 class DealerViewController : UIViewController {
     
+    @IBOutlet weak var mDealerTitleLabel: UILabel!
+    
     override func viewDidLoad() {
-        
+        if let dealers = DealerManager.getInstance()?.mDealers {
+            mDealerTitleLabel.text = "We have \(dealers.count) dealers in our database!"
+        }
     }
     
 }

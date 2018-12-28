@@ -13,6 +13,8 @@ class SplashViewController : UIViewController, SplashView {
     
     var mPresenter: SplashActions?
     
+    @IBOutlet weak var mDescriptionLabel: UILabel!
+    
     override func viewDidLoad() {
         mPresenter = SplashPresenter(view: self)
         mPresenter?.initData()
@@ -23,12 +25,19 @@ class SplashViewController : UIViewController, SplashView {
         self.performSegue(withIdentifier: "showHomeController", sender: self)
     }
     
-    func onDataLoadError() {
-        
+    func renderLoadError(error: String) {
+        Logger.log("Load error \(error)")
+        mDescriptionLabel.text = error
     }
     
-    func onDataLoadProgressUpdated(progress: Double) {
-        
+    func renderProgressValue(value: Double) {
+        //TODO
+        Logger.log("progress value \(value)")
+    }
+    
+    func renderProgressDescription(description: String) {
+        Logger.log("progress description \(description)")
+        mDescriptionLabel.text = description
     }
     
 }

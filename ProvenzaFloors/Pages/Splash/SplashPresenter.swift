@@ -8,7 +8,7 @@
 
 import Foundation
 
-class SplashPresenter : SplashActions {
+class SplashPresenter : SplashActions, DataProgressUpdateListener {
     
     var mView: SplashView?
     var mConfigRepository: ConfigRepository?
@@ -19,26 +19,38 @@ class SplashPresenter : SplashActions {
     
     init(view: SplashView) {
         mView = view
-        mConfigRepository = ConfigRepository()
+        DataManager.getInstance()?.addListener(listener: self)
+        /*mConfigRepository = ConfigRepository()
         mDealerRepository = DealerRepository()
         mImagesRepository = ImageRepository()
         mCollectionsRepository = CollectionsRepository()
-        mHomepageRepository = HomepageRepository()
+        mHomepageRepository = HomepageRepository()*/
+    }
+    
+    func onDataProgressUpdated(dataProgressUpdate: DataProgressUpdate?) {
+        guard let update = dataProgressUpdate else {
+            return
+        }
+        
+        if let description = update.mDescription {
+            self.mView?.renderProgressDescription(description: description)
+        }
+        
+        if let value = update.mValue {
+            self.mView?.renderProgressValue(value: value)
+        }
+    }
+    
+    func onDataLoadComplete() {
+        self.mView?.onDataLoaded()
+    }
+    
+    func onDataProgressError(error: String) {
+        self.mView?.renderLoadError(error: error)
     }
     
     func initData() {
-        Logger.log("initData")
-        AuthManager.getInstance()?.login(onSuccess: {
-            self.mConfigRepository?.getConfigFromServer(onSuccess: { (configOptional) in
-                if let config = configOptional {
-                    self.loadAppUsingConfig(config: config)
-                }
-            }, onError: {
-                Logger.log("Failed to get config from server!")
-            })
-        }, onFailure: {
-            Logger.log("Failed to login!")
-        })
+        DataManager.getInstance()?.initData()
     }
     
     func loadAppUsingConfig(config: Config) {
@@ -57,21 +69,6 @@ class SplashPresenter : SplashActions {
                 self.mView?.onDataLoaded()
             })
         })
-        
-        
-        /*loadDealers(version: dealersVersion, onLoaded: { () in
-            guard let imagesVersion = config.mImagesVersion else {
-                return
-            }
-            
-            self.loadImages(version: imagesVersion, onLoaded: { () in
-                guard let collectionsVersion = config.mCollectionsVersion else {
-                    return
-                }
-                
-                self.loadCollections(version: collectionsVersion)
-            })
-        })*/
     }
     
     func loadHomePageImages(version: String, onLoaded: @escaping () -> Void) {
@@ -134,27 +131,6 @@ class SplashPresenter : SplashActions {
                 }
             })
             
-            onLoaded()
-        })
-    }
-    
-    func loadDealers(version: String, onLoaded: @escaping () -> Void) {
-        Logger.log("loadDealers with version \(version)")
-        let savedDealersVersionOptional = CacheManager.getSavedDealersVersion()
-        if let savedDealersVersion = savedDealersVersionOptional, savedDealersVersion == version {
-            Logger.log("We already have this saved dealer version SAVED = \(savedDealersVersion) SERVER CONFIG = \(version)")
-            onLoaded()
-            return
-        }
-        
-        let dealersPath = ServerMappingUtil.getDealersServerPath(versionNumber: version)
-        mDealerRepository?.getDealersFromServer(filePath: dealersPath, onResult: { (result) in
-            guard let resultSuccess = result.mIsSuccess, let resultData = result.mData else {
-                return
-            }
-            
-            CacheManager.setSavedDealersVersion(version: version)
-            DealerManager.getInstance()?.setDealers(dealers: resultData.mDealers)
             onLoaded()
         })
     }

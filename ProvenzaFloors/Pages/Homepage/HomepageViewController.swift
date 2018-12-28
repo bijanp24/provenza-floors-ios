@@ -19,6 +19,10 @@ class HomepageViewController : UIViewController, HomepageView {
     override func viewDidLoad() {
         initPresenter()
         initSlider()
+        
+        if let dealers = DealerManager.getInstance()?.mDealers {
+            Logger.log("Dealer manager has \(dealers.count) dealers loaded")
+        }
     }
     
     func initPresenter() {
