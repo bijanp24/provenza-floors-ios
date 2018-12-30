@@ -8,15 +8,301 @@
 
 import Foundation
 import UIKit
+import GoogleMaps
 
-class DealerViewController : UIViewController {
+class DealerViewController : UIViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate {
     
-    @IBOutlet weak var mDealerTitleLabel: UILabel!
+    var mMap: GMSMapView?
+    var mDealerMarkers: [GMSMarker] = [GMSMarker]()
+    var mPresenter: DealerActions?
+    
+    var mRadiusImpl: SearchRadiusPickerImpl = SearchRadiusPickerImpl()
+    var mTypeImpl: SearchTypePickerImpl = SearchTypePickerImpl()
+    
+    var mSuggestionView: UITableView?
+    var mSuggestions: [AnySuggestion]?
+    var mSuggestionViewBottomEdgeConstraint: NSLayoutConstraint?
+    var mIsManuallyChangingSearchText: Bool?
+    
+    var mSelectedDealer: Dealer?
+    
+    let SUGGESTION_CELL_HEIGHT = 44
+    let SUGGESTION_ROW_MAX = 6
+    
+    @IBOutlet weak var mSearchRadiusPicker: UIPickerView!
+    @IBOutlet weak var mSearchTypePicker: UIPickerView!
+    @IBOutlet weak var mSearchTextField: UITextField!
+    @IBOutlet weak var mSearchRadiusLabel: UILabel!
+    @IBOutlet weak var mSearchTypeLabel: UILabel!
     
     override func viewDidLoad() {
-        if let dealers = DealerManager.getInstance()?.mDealers {
-            mDealerTitleLabel.text = "We have \(dealers.count) dealers in our database!"
+        initPresenter()
+        initMap()
+        initView()
+    }
+    
+    func initPresenter() {
+        mPresenter = DealerPresenter(view: self, dealerFetcher: DealerManager.getInstance(), suggestionFetcher: DealerManager.getInstance())
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        searchForDealers()
+        return false
+    }
+    
+    func searchForDealers() {
+        let selectedSearchTypeIndex = mSearchTypePicker.selectedRow(inComponent: 0)
+        let searchType = mTypeImpl.getValueForIndex(index: selectedSearchTypeIndex)
+        
+        let selectedSearchRadiusIndex = mSearchRadiusPicker.selectedRow(inComponent: 0)
+        let searchRadius = mRadiusImpl.getValueForIndex(index: selectedSearchRadiusIndex)
+        
+        mPresenter?.search(query: mSearchTextField.text, radius: searchRadius, type: searchType?.mType)
+        closeKeyboard()
+    }
+    
+    func closeKeyboard() {
+        mSearchTextField.resignFirstResponder()
+    }
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let selectedSearchTypeIndex = mSearchTypePicker.selectedRow(inComponent: 0)
+        let searchType = mTypeImpl.getValueForIndex(index: selectedSearchTypeIndex)
+        
+        guard let searchQueryBeforeEdit = mSearchTextField.text, let updatedTextRange = Range(range, in: searchQueryBeforeEdit) else {
+            Logger.log("Search query is nil cannot process auto suggest")
+            return false
+        }
+        
+        let updatedSearchQuery = searchQueryBeforeEdit.replacingCharacters(in: updatedTextRange, with: string)
+        if let isManualSearchChange = mIsManuallyChangingSearchText, isManualSearchChange == true {
+            mIsManuallyChangingSearchText = false
+            return true
+        }
+        
+        mPresenter?.onSearchQueryUpdated(query: updatedSearchQuery, type: searchType?.mType)
+        return true
+    }
+    
+    func onDealersLoaded(dealers: [Dealer]?) {
+        if let foundDealers = dealers {
+            Logger.log("Found \(foundDealers.count) dealers from search")
+            loadDealerMapMarkers(dealers: foundDealers)
         }
     }
+    
+    func loadDealerMapMarkers(dealers: [Dealer]) {
+        mMap?.clear()
+        mDealerMarkers.removeAll()
+        for dealer in dealers {
+            guard let dealerLatString = dealer.mLatitude, let dealerLongString = dealer.mLongitude, let dealerLat = Double(dealerLatString), let dealerLong = Double(dealerLongString) else {
+                continue
+            }
+            
+            let dealerMarker = GMSMarker()
+            dealerMarker.userData = dealer
+            dealerMarker.position = CLLocationCoordinate2D(latitude: dealerLat, longitude: dealerLong)
+            dealerMarker.title = dealer.mBusinessName
+            dealerMarker.snippet = dealer.mAddress
+            dealerMarker.map = self.mMap
+            mDealerMarkers.append(dealerMarker)
+        }
+        centerMapToMarkers()
+    }
+    
+    func centerMapToMarkers() {
+        guard let firstLocation = (mDealerMarkers.first)?.position else {
+            return
+        }
+        
+        var bounds = GMSCoordinateBounds(coordinate: firstLocation, coordinate: firstLocation)
+        for dealerMarker in mDealerMarkers {
+            bounds = bounds.includingCoordinate(dealerMarker.position)
+        }
+        
+        let update = GMSCameraUpdate.fit(bounds, withPadding: CGFloat(15))
+        mMap?.animate(with: update)
+    }
+    
+    func onSuggestionsUpdated(suggestions: [AnySuggestion]?) {
+        mSuggestions = suggestions
+        mSuggestionView?.reloadData()
+        var rowCount = 0
+        if let suggestionArray = mSuggestions {
+            rowCount = suggestionArray.count
+        }
+        setAutoSuggestViewHeight(rowCount: rowCount)
+    }
+    
+    func setAutoSuggestViewHeight(rowCount: Int) {
+        var numberOfSuggestions = rowCount
+        if (numberOfSuggestions > SUGGESTION_ROW_MAX) {
+            numberOfSuggestions = SUGGESTION_ROW_MAX
+        }
+        mSuggestionViewBottomEdgeConstraint?.constant = CGFloat((numberOfSuggestions * SUGGESTION_CELL_HEIGHT))
+        self.mSuggestionView?.layoutIfNeeded()
+    }
+    
+    func onNoDealersFound() {
+        AlertUtil.showBasicAlert(parent: self, title: "No Dealers found", message: "Your search did not match any results")
+    }
+    
+    func initMap() {
+        let camera = GMSCameraPosition.camera(withLatitude: -33.86, longitude: 151.20, zoom: 6.0)
+        let googleMap = GMSMapView.map(withFrame: self.view.frame, camera: camera)
+        
+        //ADD Constraints
+        let topConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: mSearchRadiusPicker, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1, constant: 24)
+        let leadingConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.view, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1, constant: 0)
+        let trailingConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.view, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1, constant: 0)
+        let bottomConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.view, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1, constant: 0)
+        
+        mMap = googleMap
+        mMap?.delegate = self
+        mMap?.translatesAutoresizingMaskIntoConstraints = false
+        self.view.addSubview(googleMap)
+        self.view.addConstraints([topConstraint, leadingConstraint, trailingConstraint, bottomConstraint])
+    }
+    
+    func initPickers() {
+        self.view.bringSubviewToFront(mSearchRadiusPicker)
+        mSearchRadiusPicker.delegate = mRadiusImpl
+        mSearchRadiusPicker.dataSource = mRadiusImpl
+        self.view.bringSubviewToFront(mSearchRadiusLabel)
+        
+        self.view.bringSubviewToFront(mSearchTypePicker)
+        mSearchTypePicker.delegate = mTypeImpl
+        mSearchTypePicker.dataSource = mTypeImpl
+        self.view.bringSubviewToFront(mSearchTypeLabel)
+    }
+    
+    func initSearchBar() {
+        self.view.bringSubviewToFront(mSearchTextField)
+        mSearchTextField.delegate = self
+    }
+    
+    func initAutoSuggestView() {
+        mSuggestionView = UITableView()
+        mSuggestionView?.dataSource = self
+        mSuggestionView?.delegate = self
+        mSuggestionView?.translatesAutoresizingMaskIntoConstraints = false
+        mSuggestionView?.register(UITableViewCell.self, forCellReuseIdentifier: "Suggestion")
+        initAutoSuggestViewConstraints()
+    }
+    
+    func initAutoSuggestViewConstraints() {
+        guard let tableView = mSuggestionView else {
+            return
+        }
+        
+        let leadingEdgeConstraint = NSLayoutConstraint(item: tableView, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: mSearchTextField, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1, constant: 0)
+        let trailingEdgeConstraint = NSLayoutConstraint(item: tableView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: mSearchTextField, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1, constant: 0)
+        let topEdgeConstraint = NSLayoutConstraint(item: tableView, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: mSearchTextField, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1, constant: 0)
+        let bottomEdgeConstraint = NSLayoutConstraint(item: tableView, attribute: NSLayoutConstraint.Attribute.bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: mSearchTextField, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1, constant: 0)
+        
+        mSuggestionViewBottomEdgeConstraint = bottomEdgeConstraint
+        
+        self.view.addSubview(tableView)
+        self.view.addConstraints([leadingEdgeConstraint, trailingEdgeConstraint, topEdgeConstraint, bottomEdgeConstraint])
+    }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if let suggestions = mSuggestions {
+            return suggestions.count
+        }
+        
+        return 0
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let suggestionCell = tableView.dequeueReusableCell(withIdentifier: "Suggestion", for: indexPath)
+        
+        if let suggestions = mSuggestions {
+            suggestionCell.textLabel?.text = suggestions[indexPath.row].getSuggestionName()
+        }
+        
+        return suggestionCell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if let suggestions = mSuggestions {
+            handleSuggestionClick(suggestion: suggestions[indexPath.row])
+        }
+    }
+    
+    func mapView(_ mapView: GMSMapView, didTapInfoWindowOf marker: GMSMarker) {
+        if let dealer = marker.userData as? Dealer {
+            onDealerMarkerClicked(dealer: dealer)
+        }
+    }
+    
+    func onDealerMarkerClicked(dealer: Dealer) {
+        mSelectedDealer = dealer
+        self.performSegue(withIdentifier: "showDealerDetail", sender: self)
+    }
+    
+    func handleSuggestionClick(suggestion: AnySuggestion) {
+        guard let suggestionType = suggestion.getSuggestionType() else {
+            return
+        }
+        
+        switch(suggestionType) {
+            case SuggestionType.Dealer:
+                handleDealerSuggestionClicked(dealerSuggestion: suggestion as! SearchSuggestion<Dealer>)
+                break
+            
+            case SuggestionType.State:
+                handleStateSuggestionClicked(stateSuggestion: suggestion as! SearchSuggestion<State>)
+                break
+        }
+    }
+    
+    func handleStateSuggestionClicked(stateSuggestion: SearchSuggestion<State>) {
+        if let clickedState = stateSuggestion.mData, let stateName = clickedState.mName {
+            Logger.log("You clicked state \(stateName)")
+            manualSetSearchText(text: stateName)
+            closeAutoSuggestionView()
+            closeKeyboard()
+            mPresenter?.search(query: clickedState.mCode, radius: nil, type: SearchType.State)
+            //TODO get all dealers with this state
+            
+        }
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if (segue.identifier == "showDealerDetail") {
+            if let dealerDetailViewController = segue.destination as? DealerDetailViewController {
+                dealerDetailViewController.mDealer = mSelectedDealer
+            }
+        }
+    }
+    
+    func handleDealerSuggestionClicked(dealerSuggestion: SearchSuggestion<Dealer>) {
+        if let clickedDealer = dealerSuggestion.mData, let dealerName = clickedDealer.mBusinessName {
+            Logger.log("You clicked dealer \(dealerName)")
+            manualSetSearchText(text: dealerName)
+            closeAutoSuggestionView()
+            closeKeyboard()
+            loadDealerMapMarkers(dealers: [clickedDealer])
+        }
+    }
+    
+    func manualSetSearchText(text:String?) {
+        mIsManuallyChangingSearchText = true
+        mSearchTextField.text = text
+    }
+    
+    func closeAutoSuggestionView() {
+        setAutoSuggestViewHeight(rowCount: 0)
+        mSuggestions?.removeAll()
+        mSuggestionView?.reloadData()
+    }
+    
+    func initView() {
+        initPickers()
+        initSearchBar()
+        initAutoSuggestView()
+    }
+    
     
 }
