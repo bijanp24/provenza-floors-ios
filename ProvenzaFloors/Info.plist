@@ -41,5 +41,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>We use current location to find nearby dealers.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>We use current location to find nearby dealers.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>We use current location to find nearby dealers.</string>
 </dict>
 </plist>

@@ -10,11 +10,7 @@ import Foundation
 
 protocol DealerFetcher {
     
-    func getContainingSubstring(substring: String?) -> [Dealer]?
-    
-    func getWithinCityName(city: String?, radius: Double?) -> [Dealer]?
-    
-    func getByZipCode(zipCode: String?) -> [Dealer]?
+    func getByGeocodedQuery(geocodeQuery: String?, radius: Double?, onResult: @escaping(DataResult<[Dealer]>) -> Void)
     
     func getWithinStateCode(stateCode: String?) -> [Dealer]?
     

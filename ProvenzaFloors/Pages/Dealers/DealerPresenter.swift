@@ -7,8 +7,9 @@
 //
 
 import Foundation
+import CoreLocation
 
-class DealerPresenter : DealerActions {
+class DealerPresenter : DealerActions, LocationObserver {
     
     var mView: DealerView?
     var mDealerFetcher: DealerFetcher?
@@ -31,7 +32,7 @@ class DealerPresenter : DealerActions {
                 searchByState(query: query)
                 break
             case .DealerName:
-                searchByDealerName(query: query)
+                Logger.log("Currently don't support pressing search while searching by dealer name")
                 break
             case .City:
                 searchByCity(query: query, radius: radius)
@@ -84,20 +85,50 @@ class DealerPresenter : DealerActions {
         mView?.onDealersLoaded(dealers: foundDealers)
     }
     
-    func searchByDealerName(query: String?) {
-        
-    }
-    
     func searchByCity(query: String?, radius: String?) {
+        guard let queryRadius = radius else {
+            return
+        }
         
+        mDealerFetcher?.getByGeocodedQuery(geocodeQuery: query, radius: Double(queryRadius), onResult: {(geoCodeResult) in
+            if let isSuccess = geoCodeResult.mIsSuccess, let geocodeDealers = geoCodeResult.mData, isSuccess == true, geocodeDealers.count > 0 {
+                self.mView?.onDealersLoaded(dealers: geoCodeResult.mData)
+                return
+            }
+            
+            self.mView?.onNoDealersFound()
+        })
     }
     
     func searchByZipCode(query: String?, radius: String?) {
+        guard let queryRadius = radius else {
+            return
+        }
         
+        mDealerFetcher?.getByGeocodedQuery(geocodeQuery: query, radius: Double(queryRadius), onResult: {(geoCodeResult) in
+            if let isSuccess = geoCodeResult.mIsSuccess, let geocodeDealers = geoCodeResult.mData, isSuccess == true, geocodeDealers.count > 0 {
+                self.mView?.onDealersLoaded(dealers: geoCodeResult.mData)
+                return
+            }
+            
+            self.mView?.onNoDealersFound()
+        })
     }
     
     func searchByCurrentLocation(radius: String?) {
         //TODO where do we get current location?
+    }
+    
+    func startLocationService() {
+        LocationManager.getInstance()?.startLocationService()
+    }
+    
+    func onLocationLoaded(location: CLLocation) {
+        
+    }
+    
+    func locationPermissionDenied() {
+        mView?.onCurrentLocationPermissionDenied()
     }
 
 }

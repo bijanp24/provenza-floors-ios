@@ -22,6 +22,8 @@
 		302E0FF221D8408400A437CE /* DealerDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FF121D8408400A437CE /* DealerDetailViewController.swift */; };
 		302E0FF521D95C0000A437CE /* State.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FF421D95C0000A437CE /* State.swift */; };
 		302E0FF721D95C3B00A437CE /* StateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FF621D95C3B00A437CE /* StateManager.swift */; };
+		302E0FF921D964EA00A437CE /* LocationUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FF821D964EA00A437CE /* LocationUtil.swift */; };
+		302E0FFB21D9779C00A437CE /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FFA21D9779C00A437CE /* LocationManager.swift */; };
 		304FBA5421A9F77E00E36501 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304FBA5321A9F77E00E36501 /* AppDelegate.swift */; };
 		304FBA5921A9F77E00E36501 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 304FBA5721A9F77E00E36501 /* Main.storyboard */; };
 		304FBA5B21A9F78200E36501 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 304FBA5A21A9F78200E36501 /* Assets.xcassets */; };
@@ -73,6 +75,8 @@
 		302E0FF121D8408400A437CE /* DealerDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealerDetailViewController.swift; sourceTree = "<group>"; };
 		302E0FF421D95C0000A437CE /* State.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = State.swift; sourceTree = "<group>"; };
 		302E0FF621D95C3B00A437CE /* StateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateManager.swift; sourceTree = "<group>"; };
+		302E0FF821D964EA00A437CE /* LocationUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationUtil.swift; sourceTree = "<group>"; };
+		302E0FFA21D9779C00A437CE /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		304FBA5021A9F77E00E36501 /* ProvenzaFloors.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProvenzaFloors.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		304FBA5321A9F77E00E36501 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		304FBA5821A9F77E00E36501 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -270,6 +274,7 @@
 				30E1F03121AA519000F6D9C8 /* DebugUtil.swift */,
 				30133D2521D580D000AB4D3F /* Logger.swift */,
 				302E0FEA21D7127F00A437CE /* AlertUtil.swift */,
+				302E0FF821D964EA00A437CE /* LocationUtil.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -292,6 +297,7 @@
 				30E1F03321AA56D500F6D9C8 /* CacheManager.swift */,
 				30E1F03D21AB516D00F6D9C8 /* HomepageManager.swift */,
 				302E0FF621D95C3B00A437CE /* StateManager.swift */,
+				302E0FFA21D9779C00A437CE /* LocationManager.swift */,
 			);
 			path = Manager;
 			sourceTree = "<group>";
@@ -497,6 +503,7 @@
 				30E1F03021AA493200F6D9C8 /* ImagesRepository.swift in Sources */,
 				30E1F00D21A9FF7D00F6D9C8 /* DealerRepository.swift in Sources */,
 				30E1F03221AA519000F6D9C8 /* DebugUtil.swift in Sources */,
+				302E0FFB21D9779C00A437CE /* LocationManager.swift in Sources */,
 				304FBA5421A9F77E00E36501 /* AppDelegate.swift in Sources */,
 				30E1F02821AA1F8800F6D9C8 /* DealerManager.swift in Sources */,
 				30E1F02021AA0FB900F6D9C8 /* SplashContract.swift in Sources */,
@@ -504,6 +511,7 @@
 				30E1F01321AA07E400F6D9C8 /* Constants.swift in Sources */,
 				30E1F01621AA0AB500F6D9C8 /* Config.swift in Sources */,
 				30E1F03C21AB4C1000F6D9C8 /* Homepage.swift in Sources */,
+				302E0FF921D964EA00A437CE /* LocationUtil.swift in Sources */,
 				30E1F02A21AA20C300F6D9C8 /* DealerResponse.swift in Sources */,
 				30E1F04321AB531C00F6D9C8 /* HomepageContract.swift in Sources */,
 				302E0FE921D7002700A437CE /* SearchPickerImpl.swift in Sources */,

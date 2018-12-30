@@ -14,10 +14,14 @@ protocol DealerView {
     func onNoDealersFound()
     
     func onSuggestionsUpdated(suggestions: [AnySuggestion]?)
+    
+    func onCurrentLocationPermissionDenied()
 }
 
 protocol DealerActions {
     func search(query: String?, radius: String?, type: SearchType?)
     
     func onSearchQueryUpdated(query: String?, type: SearchType?)
+    
+    func startLocationService()
 }

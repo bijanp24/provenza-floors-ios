@@ -7,12 +7,15 @@
 //
 
 import Foundation
+import CoreLocation
 
 class DealerManager : DealerFetcher, SuggestionFetcher {
 
     var mDealers: [Dealer]?
     
     static var sInstance:DealerManager? = nil
+    
+    let METERS_TO_MILES_CONSTANT = 0.000621371
     
     static func getInstance() -> DealerManager? {
         guard sInstance != nil else {
@@ -23,14 +26,21 @@ class DealerManager : DealerFetcher, SuggestionFetcher {
         return sInstance
     }
     
-    func getByZipCode(zipCode: String?) -> [Dealer]? {
-        guard let dealers = mDealers, let searchZipCode = zipCode else {
+    func getAllDealersWithinGeoFence(location: CLLocation?, radius: Double?) -> [Dealer]? {
+        guard let geoFenceCenter = location, let geoFenceRadius = radius, let dealers = mDealers else {
             return nil
         }
         
         var foundDealers = [Dealer]()
+        
         for dealer in dealers {
-            if let dealerZipCode = dealer.mZip, dealerZipCode == searchZipCode {
+            guard let dealerLatString = dealer.mLatitude, let dealerLongString = dealer.mLongitude, let dealerLat = Double(dealerLatString), let dealerLong = Double(dealerLongString) else {
+                continue
+            }
+            
+            let dealerLocation = CLLocation(latitude: dealerLat, longitude: dealerLong)
+            let distanceFromGeoLocationCenterInMiles = dealerLocation.distance(from: geoFenceCenter) * METERS_TO_MILES_CONSTANT
+            if (distanceFromGeoLocationCenterInMiles <= geoFenceRadius) {
                 foundDealers.append(dealer)
             }
         }
@@ -38,15 +48,20 @@ class DealerManager : DealerFetcher, SuggestionFetcher {
         return foundDealers
     }
     
+    func getByGeocodedQuery(geocodeQuery: String?, radius: Double?, onResult: @escaping (DataResult<[Dealer]>) -> Void) {
+        LocationUtil.geoCodeLocationString(locationString: geocodeQuery, onGeoCodeComplete: { (geoCodeResult) in
+            
+            guard let dealersWithinGeoCodeFence = self.getAllDealersWithinGeoFence(location: geoCodeResult.mData, radius: radius) else {
+                onResult(DataResult(data: nil, isSuccess: false))
+                return
+            }
+            
+            onResult(DataResult(data: dealersWithinGeoCodeFence, isSuccess: true))
+            
+        })
+    }
+    
     func getAllWithinLocationRange(radius: Double?) -> [Dealer]? {
-        return [Dealer]()
-    }
-    
-    func getContainingSubstring(substring: String?) -> [Dealer]? {
-        return [Dealer]()
-    }
-    
-    func getWithinCityName(city: String?, radius: Double?) -> [Dealer]? {
         return [Dealer]()
     }
     

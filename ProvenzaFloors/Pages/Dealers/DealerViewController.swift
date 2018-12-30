@@ -43,6 +43,7 @@ class DealerViewController : UIViewController, DealerView, UITextFieldDelegate, 
     
     func initPresenter() {
         mPresenter = DealerPresenter(view: self, dealerFetcher: DealerManager.getInstance(), suggestionFetcher: DealerManager.getInstance())
+        mPresenter?.startLocationService()
     }
     
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
@@ -148,6 +149,7 @@ class DealerViewController : UIViewController, DealerView, UITextFieldDelegate, 
     }
     
     func initMap() {
+        //TODO change to Provenza HQ long, lat
         let camera = GMSCameraPosition.camera(withLatitude: -33.86, longitude: 151.20, zoom: 6.0)
         let googleMap = GMSMapView.map(withFrame: self.view.frame, camera: camera)
         
@@ -304,5 +306,8 @@ class DealerViewController : UIViewController, DealerView, UITextFieldDelegate, 
         initAutoSuggestView()
     }
     
+    func onCurrentLocationPermissionDenied() {
+        
+    }
     
 }

@@ -74,7 +74,7 @@ class SearchTypeOption {
     }
 }
 
-enum SearchType{
+enum SearchType {
     case DealerName
     case State
     case City
