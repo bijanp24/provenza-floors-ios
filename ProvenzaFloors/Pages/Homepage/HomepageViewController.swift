@@ -10,13 +10,51 @@ import Foundation
 import UIKit
 import ImageSlideshow
 
-class HomepageViewController : UIViewController, HomepageView {
-    
-    @IBOutlet weak var mSlider: ImageSlideshow!
+class HomepageViewController : UIViewController, HomepageView, UITableViewDelegate, UITableViewDataSource {
     
     var mPresenter: HomepageActions?
     
+    @IBOutlet weak var mHomePageView: UITableView!
+    
     override func viewDidLoad() {
+        initHomePage()
+    }
+    
+    func initHomePage() {
+        mHomePageView?.separatorStyle = .none
+        mHomePageView.delegate = self
+        mHomePageView.dataSource = self
+        mHomePageView?.allowsSelection = false
+        HomePageViewManager.getInstance()?.registerHomePageCells(homePageView: mHomePageView)
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if let homePageCellModels = HomepageManager.getInstance()?.mHomepage?.mHomePageCellModels {
+            return homePageCellModels.count
+        }
+        
+        return 0
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let homePageCellModels = HomepageManager.getInstance()?.mHomepage?.mHomePageCellModels, let cellModelType = homePageCellModels[indexPath.row].getCellType() else {
+            return UITableViewCell()
+        }
+        
+        
+        guard let homePageCell = tableView.dequeueReusableCell(withIdentifier: cellModelType, for: indexPath) as? HomePageCell else {
+            return UITableViewCell()
+        }
+        
+        homePageCell.bindCellModel(cellModel: homePageCellModels[indexPath.row])
+        return homePageCell
+    }
+    
+    /*override func viewDidLoad() {
         initPresenter()
         initSlider()
         
@@ -41,6 +79,6 @@ class HomepageViewController : UIViewController, HomepageView {
         }
         
         mSlider.setImageInputs(sliderImages)
-    }
+    }*/
     
 }

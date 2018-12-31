@@ -19,7 +19,7 @@ class HomepagePresenter : HomepageActions {
         mView = view
         mImageSources = [InputSource]()
     }
-    
+    /*
     func loadHomepage() {
         let homePageObject = HomepageManager.getInstance()?.mHomepage
         guard let homePageImages = homePageObject?.mImages else {
@@ -61,6 +61,6 @@ class HomepagePresenter : HomepageActions {
             Logger.log("Exception occurred trying to load image \(error)")
             return nil
         }
-    }
+    }*/
     
 }

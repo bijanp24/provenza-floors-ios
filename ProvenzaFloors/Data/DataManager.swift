@@ -12,8 +12,11 @@ class DataManager : WorkObserverManager {
     
     var mDealerRepository: DealerRepository?
     var mConfigRepository: ConfigRepository?
+    var mHomePageRepository: HomepageRepository?
     
     var mListeners: [DataProgressUpdateListener]
+    
+    var mConfig: Config?
     
     static var sInstance:DataManager? = nil
     
@@ -21,6 +24,7 @@ class DataManager : WorkObserverManager {
         mListeners = [DataProgressUpdateListener]()
         mDealerRepository = DealerRepository()
         mConfigRepository = ConfigRepository()
+        mHomePageRepository = HomepageRepository()
     }
     
     func onObserverNotified(managedObserver: ManagedObserver) {
@@ -57,14 +61,65 @@ class DataManager : WorkObserverManager {
     }
     
     func onConfigLoaded(config: Config?) -> Void {
+        mConfig = config
         if let dealersVersion = config?.mDealerVersion {
             notify(update: DataProgressUpdate(value: 0.0, description: "Loading Provenza Dealers", isDone: false))
             loadDealers(version: dealersVersion, onLoaded: onDealersLoaded)
         }
     }
     
+    func loadHomePage(onLoaded: @escaping () -> Void) {
+        notify(update: DataProgressUpdate(value: 0.0, description: "Loading Homepage", isDone: false))
+        guard let homePageVersion = mConfig?.mHomePageVersion, let homePageImageVersion = mConfig?.mHomePageImagesVersion else {
+            notifyError(error: "Config error")
+            return
+        }
+        
+        let homePagePath = ServerMappingUtil.getHomepageServerPath(versionNumber: homePageVersion)
+        mHomePageRepository?.getHomepageFromServer(filePath: homePagePath, onResult: { (homePageResult) in
+            guard let homePageData = homePageResult.mData else {
+                self.notifyError(error: "Homepage error")
+                return
+            }
+            
+            let homePageObject = self.mHomePageRepository?.serializeHomepageToMemory(data: homePageData)
+            HomepageManager.getInstance()?.setHomepage(homepage: homePageObject)
+            
+            let savedHomepageImagesVersionOptional = CacheManager.getSavedHomepageImagesVersion()
+            if let savedHomepageImagesVersion = savedHomepageImagesVersionOptional, savedHomepageImagesVersion == homePageImageVersion {
+                onLoaded()
+                return
+            }
+            
+            let homePageImagesPath = ServerMappingUtil.getHomepageImagesServerPath(versionNumber: homePageImageVersion)
+            self.mHomePageRepository?.downloadAndSaveZippedHomepageImages(filePath: homePageImagesPath) { (downloadAndSaveResult) in
+                guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
+                    Logger.log("DownloadAndSaveZippedHomepageImages failed!")
+                    self.notifyError(error: "Error downloading HomePage images")
+                    return
+                }
+                
+                self.mHomePageRepository?.processDownloadedHomepageImages(onResult: { (processHomePageImagesResult) in
+                    if let isSuccess = processHomePageImagesResult.mIsSuccess, isSuccess == true {
+                        CacheManager.setSavedHomepageImagesVersion(version: homePageImageVersion)
+                        onLoaded()
+                        return
+                    }
+                    
+                    self.notifyError(error: "Error downloading HomePage images")
+                })
+            }
+            
+        })
+    }
+    
     func onDealersLoaded() -> Void {
         notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Provenza Dealers", isDone: true))
+        loadHomePage(onLoaded: onHomePageLoaded)
+    }
+    
+    func onHomePageLoaded() {
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Homepage", isDone: true))
         notifyComplete()
     }
     

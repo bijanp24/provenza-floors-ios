@@ -24,6 +24,12 @@
 		302E0FF721D95C3B00A437CE /* StateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FF621D95C3B00A437CE /* StateManager.swift */; };
 		302E0FF921D964EA00A437CE /* LocationUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FF821D964EA00A437CE /* LocationUtil.swift */; };
 		302E0FFB21D9779C00A437CE /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FFA21D9779C00A437CE /* LocationManager.swift */; };
+		302E0FFD21D98BFA00A437CE /* HomePageViewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E0FFC21D98BFA00A437CE /* HomePageViewManager.swift */; };
+		302E100221D98D2800A437CE /* HomePageCellFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E100121D98D2800A437CE /* HomePageCellFactory.swift */; };
+		302E100521D98E1A00A437CE /* HomePageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E100421D98E1A00A437CE /* HomePageCell.swift */; };
+		302E100721D98E5B00A437CE /* SliderHomePageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E100621D98E5B00A437CE /* SliderHomePageCell.swift */; };
+		302E100921D995B200A437CE /* HomePageCellModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E100821D995B200A437CE /* HomePageCellModel.swift */; };
+		302E100E21D9AF3700A437CE /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302E100D21D9AF3700A437CE /* ImageCache.swift */; };
 		304FBA5421A9F77E00E36501 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304FBA5321A9F77E00E36501 /* AppDelegate.swift */; };
 		304FBA5921A9F77E00E36501 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 304FBA5721A9F77E00E36501 /* Main.storyboard */; };
 		304FBA5B21A9F78200E36501 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 304FBA5A21A9F78200E36501 /* Assets.xcassets */; };
@@ -77,6 +83,12 @@
 		302E0FF621D95C3B00A437CE /* StateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateManager.swift; sourceTree = "<group>"; };
 		302E0FF821D964EA00A437CE /* LocationUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationUtil.swift; sourceTree = "<group>"; };
 		302E0FFA21D9779C00A437CE /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		302E0FFC21D98BFA00A437CE /* HomePageViewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePageViewManager.swift; sourceTree = "<group>"; };
+		302E100121D98D2800A437CE /* HomePageCellFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePageCellFactory.swift; sourceTree = "<group>"; };
+		302E100421D98E1A00A437CE /* HomePageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePageCell.swift; sourceTree = "<group>"; };
+		302E100621D98E5B00A437CE /* SliderHomePageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliderHomePageCell.swift; sourceTree = "<group>"; };
+		302E100821D995B200A437CE /* HomePageCellModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePageCellModel.swift; sourceTree = "<group>"; };
+		302E100D21D9AF3700A437CE /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 		304FBA5021A9F77E00E36501 /* ProvenzaFloors.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProvenzaFloors.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		304FBA5321A9F77E00E36501 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		304FBA5821A9F77E00E36501 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -171,6 +183,32 @@
 			path = Model;
 			sourceTree = "<group>";
 		};
+		302E100021D98D1700A437CE /* Factory */ = {
+			isa = PBXGroup;
+			children = (
+				302E100121D98D2800A437CE /* HomePageCellFactory.swift */,
+			);
+			path = Factory;
+			sourceTree = "<group>";
+		};
+		302E100321D98DDE00A437CE /* HomePageCells */ = {
+			isa = PBXGroup;
+			children = (
+				302E100421D98E1A00A437CE /* HomePageCell.swift */,
+				302E100621D98E5B00A437CE /* SliderHomePageCell.swift */,
+				302E100821D995B200A437CE /* HomePageCellModel.swift */,
+			);
+			path = HomePageCells;
+			sourceTree = "<group>";
+		};
+		302E100C21D9AF1500A437CE /* Cache */ = {
+			isa = PBXGroup;
+			children = (
+				302E100D21D9AF3700A437CE /* ImageCache.swift */,
+			);
+			path = Cache;
+			sourceTree = "<group>";
+		};
 		304FBA4721A9F77D00E36501 = {
 			isa = PBXGroup;
 			children = (
@@ -238,6 +276,8 @@
 		30E1F00B21A9FF4400F6D9C8 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				302E100C21D9AF1500A437CE /* Cache */,
+				302E100021D98D1700A437CE /* Factory */,
 				302E0FF321D95BF400A437CE /* Model */,
 				30133D2F21D5ABC500AB4D3F /* Fetcher */,
 				30E1F02C21AA25B600F6D9C8 /* Repository */,
@@ -298,6 +338,7 @@
 				30E1F03D21AB516D00F6D9C8 /* HomepageManager.swift */,
 				302E0FF621D95C3B00A437CE /* StateManager.swift */,
 				302E0FFA21D9779C00A437CE /* LocationManager.swift */,
+				302E0FFC21D98BFA00A437CE /* HomePageViewManager.swift */,
 			);
 			path = Manager;
 			sourceTree = "<group>";
@@ -317,6 +358,7 @@
 		30E1F03F21AB52EC00F6D9C8 /* Homepage */ = {
 			isa = PBXGroup;
 			children = (
+				302E100321D98DDE00A437CE /* HomePageCells */,
 				30E1F04021AB530200F6D9C8 /* HomepagePresenter.swift */,
 				30E1F04221AB531C00F6D9C8 /* HomepageContract.swift */,
 				30E1F04421AB532600F6D9C8 /* HomepageViewController.swift */,
@@ -489,6 +531,7 @@
 				30E1F02221AA143200F6D9C8 /* ServerMappingUtil.swift in Sources */,
 				302E0FED21D7139900A437CE /* SearchSuggestion.swift in Sources */,
 				302E0FF221D8408400A437CE /* DealerDetailViewController.swift in Sources */,
+				302E100521D98E1A00A437CE /* HomePageCell.swift in Sources */,
 				30133D2A21D5842600AB4D3F /* DataProgressUpdate.swift in Sources */,
 				302E0FEF21D7196B00A437CE /* SuggestionFetcher.swift in Sources */,
 				302E0FF521D95C0000A437CE /* State.swift in Sources */,
@@ -496,9 +539,11 @@
 				304FBA6721A9F85100E36501 /* CollectionViewController.swift in Sources */,
 				30E1F02421AA19DE00F6D9C8 /* Dealer.swift in Sources */,
 				302E0FE421D5DAE800A437CE /* DealerPresenter.swift in Sources */,
+				302E0FFD21D98BFA00A437CE /* HomePageViewManager.swift in Sources */,
 				304FBA6B21A9F87700E36501 /* DealerViewController.swift in Sources */,
 				30E1F02E21AA284300F6D9C8 /* DataResult.swift in Sources */,
 				30133D2621D580D000AB4D3F /* Logger.swift in Sources */,
+				302E100921D995B200A437CE /* HomePageCellModel.swift in Sources */,
 				30E1F03821AA67BD00F6D9C8 /* Product.swift in Sources */,
 				30E1F03021AA493200F6D9C8 /* ImagesRepository.swift in Sources */,
 				30E1F00D21A9FF7D00F6D9C8 /* DealerRepository.swift in Sources */,
@@ -507,6 +552,7 @@
 				304FBA5421A9F77E00E36501 /* AppDelegate.swift in Sources */,
 				30E1F02821AA1F8800F6D9C8 /* DealerManager.swift in Sources */,
 				30E1F02021AA0FB900F6D9C8 /* SplashContract.swift in Sources */,
+				302E100221D98D2800A437CE /* HomePageCellFactory.swift in Sources */,
 				30E1F01E21AA0FAF00F6D9C8 /* SplashPresenter.swift in Sources */,
 				30E1F01321AA07E400F6D9C8 /* Constants.swift in Sources */,
 				30E1F01621AA0AB500F6D9C8 /* Config.swift in Sources */,
@@ -516,7 +562,9 @@
 				30E1F04321AB531C00F6D9C8 /* HomepageContract.swift in Sources */,
 				302E0FE921D7002700A437CE /* SearchPickerImpl.swift in Sources */,
 				30E1F03621AA63BA00F6D9C8 /* CollectionsRepository.swift in Sources */,
+				302E100721D98E5B00A437CE /* SliderHomePageCell.swift in Sources */,
 				30E1F00F21A9FFF100F6D9C8 /* AuthManager.swift in Sources */,
+				302E100E21D9AF3700A437CE /* ImageCache.swift in Sources */,
 				30E1F03421AA56D500F6D9C8 /* CacheManager.swift in Sources */,
 				30133D2E21D59A9A00AB4D3F /* JsonFileManager.swift in Sources */,
 				30133D2C21D592E700AB4D3F /* WorkObserver.swift in Sources */,

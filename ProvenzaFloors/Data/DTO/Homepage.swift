@@ -10,19 +10,18 @@ import Foundation
 
 class Homepage {
     
-    let IMAGES_JSON_NODE = "images"
+    var mHomePageCellModels: [HomePageCellModel]?
     
-    var mImages: [String]?
-    
-    init(jsonMapOptional: [String: Any]?){
-        
-        guard let jsonMap = jsonMapOptional else {
+    init (jsonMapOptional: [[String: Any]]?) {
+        guard let homePageCellArrayMap = jsonMapOptional else {
+            Logger.log("Cannot deserialize homepage Json")
             return
         }
         
-        mImages = jsonMap[IMAGES_JSON_NODE] as? [String]
-        
+        mHomePageCellModels = [HomePageCellModel]()
+        for homePageCellJson in homePageCellArrayMap {
+            mHomePageCellModels?.append(HomePageCellModel(cellData: homePageCellJson))
+        }
     }
-    
     
 }

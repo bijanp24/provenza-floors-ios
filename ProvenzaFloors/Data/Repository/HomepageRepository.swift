@@ -102,7 +102,7 @@ class HomepageRepository {
     }
     
     func serializeHomepageToMemory(data: Data) -> Homepage {
-        return Homepage(jsonMapOptional: JsonUtil.getJsonMap(rawData: data))
+        return Homepage(jsonMapOptional: JsonUtil.getJsonArrayMap(rawData: data))
     }
     
 }

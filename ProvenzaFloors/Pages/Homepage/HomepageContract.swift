@@ -10,9 +10,9 @@ import Foundation
 import ImageSlideshow
 
 protocol HomepageView {
-    func onSliderImagesLoaded(images: [InputSource]?)
+    
 }
 
 protocol HomepageActions {
-    func loadHomepage()
+    
 }
