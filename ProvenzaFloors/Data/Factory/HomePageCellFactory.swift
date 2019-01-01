@@ -24,6 +24,8 @@ class HomePageCellFactory {
         
         if (type == "Slider") {
             return SliderHomePageCell.self
+        } else if (type == "Carousel") {
+            return CarouselHomePageCell.self
         }
         
         return nil
