@@ -9,7 +9,7 @@
 import Foundation
 import UIKit
 
-class CollectionViewController : UIViewController {
+class CollectionViewController : BaseViewController {
     
     override func viewDidLoad() {
         

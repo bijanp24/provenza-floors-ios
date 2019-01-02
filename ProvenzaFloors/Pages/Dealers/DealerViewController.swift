@@ -10,7 +10,7 @@ import Foundation
 import UIKit
 import GoogleMaps
 
-class DealerViewController : UIViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate {
+class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate {
     
     var mMap: GMSMapView?
     var mDealerMarkers: [GMSMarker] = [GMSMarker]()
@@ -36,6 +36,7 @@ class DealerViewController : UIViewController, DealerView, UITextFieldDelegate, 
     @IBOutlet weak var mSearchTypeLabel: UILabel!
     
     override func viewDidLoad() {
+        self.title = mLaunchExtras?["title"] as? String
         initPresenter()
         initMap()
         initView()

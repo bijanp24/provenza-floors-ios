@@ -9,7 +9,7 @@
 import Foundation
 import UIKit
 
-class DealerDetailViewController : UIViewController {
+class DealerDetailViewController : BaseViewController {
     
     var mDealer: Dealer?
     

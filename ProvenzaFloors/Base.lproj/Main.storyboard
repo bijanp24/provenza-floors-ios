@@ -187,7 +187,7 @@
         <!--Dealers-->
         <scene sceneID="a15-yx-diV">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Kui-34-zzJ" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="dealerViewController" automaticallyAdjustsScrollViewInsets="NO" id="Kui-34-zzJ" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Dealers" id="m0w-sm-zz3"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="IH3-bq-vqk">

@@ -80,7 +80,11 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
     func initCarouselSelectAll(){
         mSelectAllLabel = UILabel()
         mSelectAllLabel?.translatesAutoresizingMaskIntoConstraints = false
+        mSelectAllLabel?.isUserInteractionEnabled = true
         
+        let selectAllClickedGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onSelectAllClicked))
+        
+        mSelectAllLabel?.addGestureRecognizer(selectAllClickedGestureRecognizer)
         
         self.contentView.addSubview(mSelectAllLabel!)
         
@@ -122,6 +126,14 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         }
         
         return cell
+    }
+    
+    @objc func onSelectAllClicked(sender:UITapGestureRecognizer){
+        processActionUrl(actionUrl: mCarousel?.mSelectAllActionUrl)
+    }
+    
+    func processActionUrl(actionUrl: String?){
+        NavigationManager.getInstance()?.handleNavigationAction(actionUrl: actionUrl)
     }
     
 }
@@ -179,6 +191,7 @@ class CarouselCollectionCell : UICollectionViewCell {
     
     var mImageView: UIImageView?
     var mLabel: UILabel?
+    var mCarouselItem: CarouselItem?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -198,6 +211,12 @@ class CarouselCollectionCell : UICollectionViewCell {
     func initImage(){
         mImageView = UIImageView()
         mImageView?.translatesAutoresizingMaskIntoConstraints = false
+        
+        mImageView?.isUserInteractionEnabled = true
+        
+        let imageViewClickedGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onImageViewClicked))
+        
+        mImageView?.addGestureRecognizer(imageViewClickedGestureRecognizer)
         
         self.contentView.addSubview(mImageView!)
         
@@ -227,6 +246,7 @@ class CarouselCollectionCell : UICollectionViewCell {
     }
     
     func bindCarouselItem(item: CarouselItem?){
+        mCarouselItem = item
         mLabel?.text = item?.mTitle
         guard let fileName = item?.mFileName else {
             Logger.log("Could not unwrap image file name in carousel binding.")
@@ -260,7 +280,14 @@ class CarouselCollectionCell : UICollectionViewCell {
         }
     }
     
+    @objc func onImageViewClicked(sender: UITapGestureRecognizer){
+        handleImageClick(actionUrl: mCarouselItem?.mActionUrl)
+    }
     
+    func handleImageClick(actionUrl: String?)
+    {
+        NavigationManager.getInstance()?.handleNavigationAction(actionUrl: actionUrl)
+    }
     
 }
 

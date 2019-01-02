@@ -10,7 +10,7 @@ import Foundation
 import UIKit
 import ImageSlideshow
 
-class HomepageViewController : UIViewController, HomepageView, UITableViewDelegate, UITableViewDataSource {
+class HomepageViewController : BaseViewController, HomepageView, UITableViewDelegate, UITableViewDataSource {
     
     var mPresenter: HomepageActions?
     

@@ -9,7 +9,7 @@
 import Foundation
 import UIKit
 
-class SplashViewController : UIViewController, SplashView {
+class SplashViewController : BaseViewController, SplashView {
     
     var mPresenter: SplashActions?
     
