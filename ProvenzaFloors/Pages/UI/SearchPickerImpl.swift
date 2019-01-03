@@ -12,6 +12,8 @@ import UIKit
 class SearchTypePickerImpl : NSObject, UIPickerViewDelegate, UIPickerViewDataSource, SearchFilter {
     typealias T = SearchTypeOption
     
+    var searchTypePickerDelegate: SearchTypePickerDelegate?
+    
     var mSearchTypes: [SearchTypeOption] = [
             SearchTypeOption(title: "Dealer Name", type: SearchType.DealerName),
             SearchTypeOption(title: "State", type: SearchType.State),
@@ -30,6 +32,11 @@ class SearchTypePickerImpl : NSObject, UIPickerViewDelegate, UIPickerViewDataSou
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
         return mSearchTypes[row].mTitle
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        let searchType = mSearchTypes[row]
+        self.searchTypePickerDelegate?.handleSearchTypePickerSelected(searchTypeOption: searchType)
     }
     
     func getValueForIndex(index: Int) -> SearchTypeOption? {
@@ -62,6 +69,10 @@ class SearchRadiusPickerImpl : NSObject, UIPickerViewDelegate, UIPickerViewDataS
 protocol SearchFilter {
     associatedtype T
     func getValueForIndex(index: Int) -> T?
+}
+
+protocol SearchTypePickerDelegate {
+    func handleSearchTypePickerSelected(searchTypeOption: SearchTypeOption?)
 }
 
 class SearchTypeOption {

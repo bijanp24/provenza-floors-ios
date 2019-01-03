@@ -7,10 +7,13 @@
 //
 
 import Foundation
+import CoreLocation
 
 protocol DealerFetcher {
     
     func getByGeocodedQuery(geocodeQuery: String?, radius: Double?, onResult: @escaping(DataResult<[Dealer]>) -> Void)
+    
+    func getByLocationQuery(locationQuery: CLLocation?, radius: Double?, onResult: @escaping(DataResult<[Dealer]>) -> Void)
     
     func getWithinStateCode(stateCode: String?) -> [Dealer]?
     

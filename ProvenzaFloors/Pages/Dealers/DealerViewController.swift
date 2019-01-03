@@ -10,7 +10,7 @@ import Foundation
 import UIKit
 import GoogleMaps
 
-class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate {
+class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate, SearchTypePickerDelegate {
     
     var mMap: GMSMapView?
     var mDealerMarkers: [GMSMarker] = [GMSMarker]()
@@ -174,9 +174,15 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         self.view.bringSubviewToFront(mSearchRadiusLabel)
         
         self.view.bringSubviewToFront(mSearchTypePicker)
+        mTypeImpl.searchTypePickerDelegate = self
         mSearchTypePicker.delegate = mTypeImpl
         mSearchTypePicker.dataSource = mTypeImpl
+        
         self.view.bringSubviewToFront(mSearchTypeLabel)
+        
+        let initialSearchType = mTypeImpl.mSearchTypes[0].mType
+        handleInitPickerStates(searchType: initialSearchType)
+        
     }
     
     func initSearchBar() {
@@ -308,6 +314,79 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     }
     
     func onCurrentLocationPermissionDenied() {
+        
+    }
+    
+    func handleInitPickerStates(searchType: SearchType?) {
+        guard let initialSearchType = searchType else {
+            return
+        }
+        
+        switch (initialSearchType) {
+        case SearchType.State,
+             SearchType.DealerName:
+            updateRadiusPickerState(enable: false)
+            updateSearchTextFieldState(enable: true)
+            Logger.log("Disabling radius picker and enabling search text field.")
+            break
+        case SearchType.City,
+             SearchType.ZipCode:
+            updateRadiusPickerState(enable: true)
+            updateSearchTextFieldState(enable: true)
+            Logger.log("Enabling radius picker and enabling search text field.")
+            break
+        case SearchType.CurrentLocation:
+            updateRadiusPickerState(enable: true)
+            updateSearchTextFieldState(enable: false)
+            //Possibly run the search by current location here
+            break
+        }
+    }
+    
+    func updateRadiusPickerState(enable: Bool) {
+        mSearchRadiusPicker.isUserInteractionEnabled = enable
+        
+        if (enable) {
+            mSearchRadiusPicker.alpha = 1
+        } else {
+            mSearchRadiusPicker.alpha = 0.5
+        }
+
+    }
+    
+    func updateSearchTextFieldState(enable: Bool) {
+        mSearchTextField.isUserInteractionEnabled = enable
+        mSearchTextField.isEnabled = enable
+    }
+    
+    
+    func handleSearchTypePickerSelected(searchTypeOption: SearchTypeOption?) {
+        guard let searchType = searchTypeOption?.mType else {
+            Logger.log("Unable to unwrap search type from optional in search type picker selected method.")
+            return
+        }
+        Logger.log("Search type is \(searchType)")
+        
+        
+        switch (searchType) {
+            case SearchType.State,
+                 SearchType.DealerName:
+                 updateRadiusPickerState(enable: false)
+                 updateSearchTextFieldState(enable: true)
+                 Logger.log("Disabling radius picker and enabling search text field.")
+                 break
+            case SearchType.City,
+                 SearchType.ZipCode:
+                 updateRadiusPickerState(enable: true)
+                 updateSearchTextFieldState(enable: true)
+                 Logger.log("Enabling radius picker and enabling search text field.")
+                 break
+            case SearchType.CurrentLocation:
+                 updateRadiusPickerState(enable: true)
+                 updateSearchTextFieldState(enable: false)
+                 searchForDealers()
+                 break
+        }
         
     }
     

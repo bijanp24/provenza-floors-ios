@@ -29,6 +29,7 @@ class LocationManager : NSObject, CLLocationManagerDelegate{
     
     override init() {
         mLocationManager = CLLocationManager()
+        mObservers = [LocationObserver]()
     }
     
     func startLocationService() {
@@ -45,13 +46,32 @@ class LocationManager : NSObject, CLLocationManagerDelegate{
             publishPermissionDenied()
             break
         case .authorizedAlways:
+            mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
+            mLocationManager.requestAlwaysAuthorization()
+            mLocationManager.startUpdatingLocation()
             break
         case .authorizedWhenInUse:
+            mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
+            mLocationManager.requestAlwaysAuthorization()
+            mLocationManager.startUpdatingLocation()
             break
         }
+        
+        
+    }
+    
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        
     }
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        
+        guard let userLocation = manager.location else {
+            return
+        }
+        //does this work?
+        manager.stopUpdatingLocation()
+        self.publishLocation(location: userLocation)
         Logger.log("didUpdateLocations called.")
     }
     

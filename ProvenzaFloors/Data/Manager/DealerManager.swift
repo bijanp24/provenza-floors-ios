@@ -48,6 +48,16 @@ class DealerManager : DealerFetcher, SuggestionFetcher {
         return foundDealers
     }
     
+    func getByLocationQuery(locationQuery: CLLocation?, radius: Double?, onResult: @escaping (DataResult<[Dealer]>) -> Void){
+        guard let dealersWithinGeoCodeFence = self.getAllDealersWithinGeoFence(location: locationQuery, radius: radius) else {
+            onResult(DataResult(data: nil, isSuccess: false))
+            return
+        }
+        
+        onResult(DataResult(data: dealersWithinGeoCodeFence, isSuccess: true))
+        
+    }
+    
     func getByGeocodedQuery(geocodeQuery: String?, radius: Double?, onResult: @escaping (DataResult<[Dealer]>) -> Void) {
         LocationUtil.geoCodeLocationString(locationString: geocodeQuery, onGeoCodeComplete: { (geoCodeResult) in
             

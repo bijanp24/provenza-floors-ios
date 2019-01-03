@@ -15,6 +15,9 @@ class DealerPresenter : DealerActions, LocationObserver {
     var mDealerFetcher: DealerFetcher?
     var mSuggestionFetcher: SuggestionFetcher?
     
+    //Do we place this here?
+    var mCurrentLocation: CLLocation?
+    
     init(view: DealerView, dealerFetcher: DealerFetcher?, suggestionFetcher: SuggestionFetcher?) {
         mView = view
         mDealerFetcher = dealerFetcher
@@ -116,15 +119,30 @@ class DealerPresenter : DealerActions, LocationObserver {
     }
     
     func searchByCurrentLocation(radius: String?) {
-        //TODO where do we get current location?
+        guard let queryRadius = radius else {
+            return
+        }
+        
+        mDealerFetcher?.getByLocationQuery(locationQuery: mCurrentLocation, radius: Double(queryRadius), onResult: {(locationQueryResult) in
+            if let isSuccess = locationQueryResult.mIsSuccess, let locationDealers = locationQueryResult.mData, isSuccess == true, locationDealers.count > 0 {
+                self.mView?.onDealersLoaded(dealers: locationQueryResult.mData)
+                return
+            }
+            
+            self.mView?.onNoDealersFound()
+        })
+        
+        Logger.log("Search by current location called.")
     }
     
     func startLocationService() {
+        LocationManager.getInstance()?.mObservers?.append(self)
         LocationManager.getInstance()?.startLocationService()
     }
     
     func onLocationLoaded(location: CLLocation) {
-        
+        mCurrentLocation = location
+        Logger.log("Current Location loaded.")
     }
     
     func locationPermissionDenied() {
