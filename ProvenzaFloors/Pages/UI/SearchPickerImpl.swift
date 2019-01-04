@@ -42,6 +42,17 @@ class SearchTypePickerImpl : NSObject, UIPickerViewDelegate, UIPickerViewDataSou
     func getValueForIndex(index: Int) -> SearchTypeOption? {
         return mSearchTypes[index]
     }
+    
+    func getIndexForValue(value: SearchTypeOption) -> Int? {
+        var index: Int = 0
+        for searchType in mSearchTypes {
+            if (searchType.mType == value.mType) {
+                return index
+            }
+            index += 1
+        }
+        return nil
+    }
 }
 
 class SearchRadiusPickerImpl : NSObject, UIPickerViewDelegate, UIPickerViewDataSource, SearchFilter {
@@ -64,11 +75,18 @@ class SearchRadiusPickerImpl : NSObject, UIPickerViewDelegate, UIPickerViewDataS
     func getValueForIndex(index: Int) -> String? {
         return mSearchRadii[index]
     }
+    
+    //Not needed yet
+    func getIndexForValue(value: String) -> Int? {
+        return nil
+    }
 }
 
 protocol SearchFilter {
     associatedtype T
     func getValueForIndex(index: Int) -> T?
+    
+    func getIndexForValue(value: T) -> Int?
 }
 
 protocol SearchTypePickerDelegate {

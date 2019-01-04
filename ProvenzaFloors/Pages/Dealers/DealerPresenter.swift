@@ -143,10 +143,15 @@ class DealerPresenter : DealerActions, LocationObserver {
     func onLocationLoaded(location: CLLocation) {
         mCurrentLocation = location
         Logger.log("Current Location loaded.")
+        mView?.onCurrentLocationLoaded()
     }
     
     func locationPermissionDenied() {
         mView?.onCurrentLocationPermissionDenied()
+    }
+    
+    func onLocationPermissionChanged() {
+        mView?.onCurrentLocationPermissionAccepted()
     }
 
 }

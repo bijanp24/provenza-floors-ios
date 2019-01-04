@@ -24,6 +24,9 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     var mSuggestionViewBottomEdgeConstraint: NSLayoutConstraint?
     var mIsManuallyChangingSearchText: Bool?
     
+    
+    var mIsReadyForAutoCurrentLocationSearch: Bool?
+    
     var mSelectedDealer: Dealer?
     
     let SUGGESTION_CELL_HEIGHT = 44
@@ -315,6 +318,27 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     
     func onCurrentLocationPermissionDenied() {
         
+    }
+    
+    func onCurrentLocationPermissionAccepted() {
+        let searchTypeOption = SearchTypeOption(title: "Current Location", type: SearchType.CurrentLocation)
+        guard let currentLocationIndex = mTypeImpl.getIndexForValue(value: searchTypeOption) else {
+            return
+        }
+        mSearchTypePicker.selectRow(currentLocationIndex, inComponent: 0, animated: true)
+        updateRadiusPickerState(enable: true)
+        updateSearchTextFieldState(enable: false)
+        mIsReadyForAutoCurrentLocationSearch = true
+    }
+    
+    func onCurrentLocationLoaded() {
+        guard let ready = mIsReadyForAutoCurrentLocationSearch else {
+            return
+        }
+        if (ready){
+            mIsReadyForAutoCurrentLocationSearch = false
+            searchForDealers()
+        }
     }
     
     func handleInitPickerStates(searchType: SearchType?) {

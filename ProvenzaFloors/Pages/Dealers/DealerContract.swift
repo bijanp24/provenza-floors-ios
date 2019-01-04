@@ -16,6 +16,10 @@ protocol DealerView {
     func onSuggestionsUpdated(suggestions: [AnySuggestion]?)
     
     func onCurrentLocationPermissionDenied()
+    
+    func onCurrentLocationPermissionAccepted()
+    
+    func onCurrentLocationLoaded()
 }
 
 protocol DealerActions {

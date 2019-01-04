@@ -43,16 +43,14 @@ class LocationManager : NSObject, CLLocationManagerDelegate{
             //TODO
             break
         case .denied:
-            publishPermissionDenied()
+            //publishPermissionDenied()
             break
         case .authorizedAlways:
             mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
-            mLocationManager.requestAlwaysAuthorization()
             mLocationManager.startUpdatingLocation()
             break
         case .authorizedWhenInUse:
             mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
-            mLocationManager.requestAlwaysAuthorization()
             mLocationManager.startUpdatingLocation()
             break
         }
@@ -61,6 +59,26 @@ class LocationManager : NSObject, CLLocationManagerDelegate{
     }
     
     func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        switch status {
+            
+            case .notDetermined:
+                break
+            case .restricted:
+                break
+            case .denied:
+                break
+            case .authorizedAlways,
+                 .authorizedWhenInUse:
+                 mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
+                 mLocationManager.startUpdatingLocation()
+                 guard let observers = mObservers else {
+                     return
+                 }
+                 for observer in observers {
+                     observer.onLocationPermissionChanged()
+                 }
+                 break
+        }
         
     }
     
@@ -102,6 +120,7 @@ class LocationManager : NSObject, CLLocationManagerDelegate{
 protocol LocationObserver {
     func locationPermissionDenied()
     
-    func onLocationLoaded(location: CLLocation)
+    func onLocationLoaded(location: CLLocation) //maybe don't do this and store the location here
     
+    func onLocationPermissionChanged()
 }
