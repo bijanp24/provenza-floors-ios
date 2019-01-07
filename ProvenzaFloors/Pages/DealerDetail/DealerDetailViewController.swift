@@ -9,12 +9,41 @@
 import Foundation
 import UIKit
 
-class DealerDetailViewController : BaseViewController {
+class DealerDetailViewController : BaseViewController, DealerDetailView, UITableViewDelegate, UITableViewDataSource {
+
+    var mSelectedDealer: Dealer?
+    var mFoundDealers: [Dealer]?
     
-    var mDealer: Dealer?
+    @IBOutlet weak var mDealerDetailView: UITableView!
     
     override func viewDidLoad() {
-        self.title = mDealer?.mBusinessName
+        self.title = "Retailers"
+        mDealerDetailView.register(DealerDetailCell.self, forCellReuseIdentifier: "DealerDetailCell")
+        mDealerDetailView.delegate = self
+        mDealerDetailView.dataSource = self
     }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        guard let dealers = mFoundDealers else {
+            return 0
+        }
+        
+        return dealers.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let dealerDetailCell = tableView.dequeueReusableCell(withIdentifier: "DealerDetailCell", for: indexPath) as? DealerDetailCell else {
+            return UITableViewCell()
+        }
+        
+        guard let dealers = mFoundDealers else {
+            return UITableViewCell()
+        }
+        
+        dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row])
+        
+        return dealerDetailCell
+    }
+    
     
 }

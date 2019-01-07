@@ -23,7 +23,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     var mSuggestions: [AnySuggestion]?
     var mSuggestionViewBottomEdgeConstraint: NSLayoutConstraint?
     var mIsManuallyChangingSearchText: Bool?
-    
+    var mFoundDealers: [Dealer]?
     
     var mIsReadyForAutoCurrentLocationSearch: Bool?
     
@@ -92,6 +92,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     func onDealersLoaded(dealers: [Dealer]?) {
         if let foundDealers = dealers {
             Logger.log("Found \(foundDealers.count) dealers from search")
+            mFoundDealers = foundDealers
             loadDealerMapMarkers(dealers: foundDealers)
         }
     }
@@ -284,9 +285,27 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if (segue.identifier == "showDealerDetail") {
             if let dealerDetailViewController = segue.destination as? DealerDetailViewController {
-                dealerDetailViewController.mDealer = mSelectedDealer
+                
+                let updatedFoundDealers = moveToFront(dealers: mFoundDealers, dealer: mSelectedDealer)
+                dealerDetailViewController.mSelectedDealer = mSelectedDealer
+                dealerDetailViewController.mFoundDealers = updatedFoundDealers
             }
         }
+    }
+    
+    func moveToFront(dealers: [Dealer]?, dealer: Dealer?) -> [Dealer]? {
+        guard var foundDealers = dealers, let selectedDealer = dealer else {
+            return nil
+        }
+        var index = 0
+        for dealer in foundDealers {
+            if dealer.mID == selectedDealer.mID {
+                foundDealers.remove(at: index)
+            }
+            index += 1
+        }
+        foundDealers.insert(selectedDealer, at: 0)
+        return foundDealers
     }
     
     func handleDealerSuggestionClicked(dealerSuggestion: SearchSuggestion<Dealer>) {

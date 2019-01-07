@@ -88,9 +88,24 @@
                     <view key="view" contentMode="scaleToFill" id="TQC-DA-w3F">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="yvG-qq-VAd">
+                                <rect key="frame" x="0.0" y="64" width="375" height="554"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="HMV-wn-byQ" firstAttribute="trailing" secondItem="yvG-qq-VAd" secondAttribute="trailing" id="JLr-Jx-1lj"/>
+                            <constraint firstItem="HMV-wn-byQ" firstAttribute="bottom" secondItem="yvG-qq-VAd" secondAttribute="bottom" id="VCh-3R-GtT"/>
+                            <constraint firstItem="yvG-qq-VAd" firstAttribute="top" secondItem="HMV-wn-byQ" secondAttribute="top" id="c3T-Dh-yGX"/>
+                            <constraint firstItem="yvG-qq-VAd" firstAttribute="leading" secondItem="HMV-wn-byQ" secondAttribute="leading" id="eRV-en-wA5"/>
+                        </constraints>
                         <viewLayoutGuide key="safeArea" id="HMV-wn-byQ"/>
                     </view>
+                    <connections>
+                        <outlet property="mDealerDetailView" destination="yvG-qq-VAd" id="UFm-ET-MmG"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="suv-k2-g5O" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>

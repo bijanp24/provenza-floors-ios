@@ -45,7 +45,6 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
             return UITableViewCell()
         }
         
-        
         guard let homePageCell = tableView.dequeueReusableCell(withIdentifier: cellModelType, for: indexPath) as? HomePageCell else {
             return UITableViewCell()
         }

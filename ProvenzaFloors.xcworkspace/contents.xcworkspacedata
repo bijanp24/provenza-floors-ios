@@ -2,6 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:/Users/saeed/Desktop/Dev/ProvenzaFloors/ProvenzaFloors/Pages/DealerDetail/DealerDetailContract.swift">
+   </FileRef>
+   <FileRef
       location = "group:ProvenzaFloors.xcodeproj">
    </FileRef>
    <FileRef
