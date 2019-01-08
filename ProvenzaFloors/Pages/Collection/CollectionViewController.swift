@@ -11,6 +11,7 @@ import UIKit
 
 class CollectionViewController : BaseViewController {
     
+
     override func viewDidLoad() {
         
     }

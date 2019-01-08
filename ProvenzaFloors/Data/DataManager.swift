@@ -13,6 +13,8 @@ class DataManager : WorkObserverManager {
     var mDealerRepository: DealerRepository?
     var mConfigRepository: ConfigRepository?
     var mHomePageRepository: HomepageRepository?
+    var mImagesRepository: ImageRepository?
+    var mCollectionsRepository: CollectionsRepository?
     
     var mListeners: [DataProgressUpdateListener]
     
@@ -25,6 +27,8 @@ class DataManager : WorkObserverManager {
         mDealerRepository = DealerRepository()
         mConfigRepository = ConfigRepository()
         mHomePageRepository = HomepageRepository()
+        mImagesRepository = ImageRepository()
+        mCollectionsRepository = CollectionsRepository()
     }
     
     func onObserverNotified(managedObserver: ManagedObserver) {
@@ -120,6 +124,24 @@ class DataManager : WorkObserverManager {
     
     func onHomePageLoaded() {
         notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Homepage", isDone: true))
+        guard let version = mConfig?.mImagesVersion else {
+            notifyError(error: "Config error")
+            return
+        }
+        loadImages(version: version, onLoaded: onImagesLoaded)
+    }
+    
+    func onImagesLoaded() {
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Images", isDone: true))
+        guard let version = mConfig?.mCollectionsVersion else {
+            notifyError(error: "Config error")
+            return
+        }
+        loadCollections(version: version, onLoaded: onCollectionsLoaded)
+    }
+    
+    func onCollectionsLoaded() {
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Collections", isDone: true))
         notifyComplete()
     }
     
@@ -172,6 +194,70 @@ class DataManager : WorkObserverManager {
             DealerManager.getInstance()?.setDealers(dealers: resultData.mDealers)
             onLoaded()
         })*/
+    }
+    
+    func loadImages(version: String, onLoaded: @escaping () -> Void) {
+        notify(update: DataProgressUpdate(value: 0.0, description: "Loading Images", isDone: false))
+        Logger.log("loadImages with version \(version)")
+        let savedImagesVersionOptional = CacheManager.getSavedImagesVersion()
+        if let savedImagesVersion = savedImagesVersionOptional, savedImagesVersion == version {
+            Logger.log("We already have this saved images version SAVED = \(savedImagesVersion) SERVER CONFIG = \(version)")
+            onLoaded()
+            return
+        }
+        
+        let imagesPath = ServerMappingUtil.getImagesServerPath(versionNumber: version)
+        mImagesRepository?.downloadAndSaveZippedImages(filePath: imagesPath, onResult: { (downloadAndSaveResult) in
+            guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
+                Logger.log("DownloadAndSaveZippedImages failed!")
+                return
+            }
+            
+            self.mImagesRepository?.processDownloadedImages(onResult: { (processImagesResult) in
+                if let isSuccess = processImagesResult.mIsSuccess, isSuccess == true {
+                    CacheManager.setSavedImagesVersion(version: version)
+                }
+            })
+            
+            onLoaded()
+        })
+    }
+    
+    func loadCollections(version: String, onLoaded: @escaping () -> Void) {
+        let savedCollectionsVersionOptional = CacheManager.getSavedCollectionsVersion()
+        if let savedCollectionsVersion = savedCollectionsVersionOptional, savedCollectionsVersion == version {
+            Logger.log("We already have this saved collections version SAVED = \(savedCollectionsVersion) SERVER CONFIG = \(version)")
+            mCollectionsRepository?.getProductDataFromLocalData(onResult: { (localDataResult) in
+                guard let localReadResult = localDataResult.mIsSuccess, localReadResult == true, let resultData = localDataResult.mData else {
+                    self.notifyError(error: "Error loading collections from local database")
+                    return
+                }
+                let serializedProductData = self.mCollectionsRepository?.serializeProductsData(data: resultData)
+                ProductManager.getInstance()?.setProducts(products: serializedProductData?.mProducts)
+                onLoaded()
+            })
+            return
+        }
+        
+        let collectionsPath = ServerMappingUtil.getCollectionsServerPath(versionNumber: version)
+        mCollectionsRepository?.getCollectionsFromServer(filePath: collectionsPath, onResult: { (getCollectionsResult) in
+            guard let isSuccessful = getCollectionsResult.mIsSuccess, isSuccessful == true, let resultData = getCollectionsResult.mData else{
+                Logger.log("Get collections from server failed")
+                return
+            }
+            self.mCollectionsRepository?.saveProductsDataToJsonFile(data: resultData, onResult: { (saveResult) in
+                guard let saveSuccess = saveResult.mIsSuccess, saveSuccess == true else {
+                    self.notifyError(error: "Error saving products to local database")
+                    return
+                }
+                
+                CacheManager.setSavedCollectionsVersion(version: version)
+                let serializedProductsData = self.mCollectionsRepository?.serializeProductsData(data: resultData)
+                ProductManager.getInstance()?.setProducts(products: serializedProductsData?.mProducts)
+                onLoaded()
+            })
+            
+        })
     }
     
     func addListener(listener: DataProgressUpdateListener) {

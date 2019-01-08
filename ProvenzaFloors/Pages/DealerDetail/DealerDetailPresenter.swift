@@ -14,5 +14,5 @@ class DealerDetailPresenter : DealerDetailActions {
     init(view: DealerDetailView) {
         mView = view
     }
-    
+
 }

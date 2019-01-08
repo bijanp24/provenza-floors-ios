@@ -35,11 +35,41 @@ class CollectionsRepository {
         }
     }
     
+    func saveProductsDataToJsonFile(data: Data, onResult: @escaping (DataResult<Data>) -> Void) {
+        let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let productsDataURL = documentsURL.appendingPathComponent(Constants.PRODUCTS_LOCAL_DATA_NAME + Constants.JSON_POSTFIX)
+        
+        do {
+            try data.write(to: productsDataURL)
+            onResult(DataResult(data: data, isSuccess: true))
+        } catch {
+            onResult(DataResult(data: data, isSuccess: false))
+            Logger.log("Failed to saveProductsDataToJson with error \(error)")
+        }
+    }
+    
+    func getProductDataFromLocalData(onResult: @escaping (DataResult<Data>) -> Void) {
+        let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let productsDataURL = documentsURL.appendingPathComponent(Constants.PRODUCTS_LOCAL_DATA_NAME + Constants.JSON_POSTFIX)
+        
+        do {
+            let data = try Data(contentsOf: productsDataURL)
+            onResult(DataResult(data: data, isSuccess: true))
+        } catch {
+            onResult(DataResult(data: nil, isSuccess: false))
+            Logger.log("Failed to getProductsDataFromLocalData with error \(error)")
+        }
+    }
+    
+    func serializeProductsData(data: Data) -> ProductResponse {
+        return ProductResponse(jsonMapOptional: JsonUtil.getJsonMap(rawData: data))
+    }
+    
     func getCollectionsFromFile(filePath: String, onResult: @escaping (DataResult<Data>) -> Void) {
         
     }
     
-    func savedCollectionsToFile(fileData: Data, onResult: @escaping (DataResult<Void>) -> Void) {
+    func saveCollectionsToFile(fileData: Data, onResult: @escaping (DataResult<Void>) -> Void) {
         
     }
     

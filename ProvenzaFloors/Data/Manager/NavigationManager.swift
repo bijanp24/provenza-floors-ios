@@ -29,7 +29,8 @@ class NavigationManager{
     
     func handleNavigationAction(actionUrl: String?){
         Logger.log("This is the actionUrl: \(actionUrl)")
-        let navigationTarget = parseActionUrl(actionUrl: "pf://dealerViewController?title=Dealers")
+        //let navigationTarget = parseActionUrl(actionUrl: "pf://dealerViewController?title=Dealers")
+        let navigationTarget = parseActionUrl(actionUrl: actionUrl)
         mNavigatable?.navigate(navigationTarget: navigationTarget)
        
     }

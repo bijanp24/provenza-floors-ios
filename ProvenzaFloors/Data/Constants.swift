@@ -27,6 +27,7 @@ class Constants {
     static let COLLECTIONS_ROOT_REMOTE_PATH = "Collections/"
     static let COLLECTIONS_FILE_PREFIX = "Collections_"
     static let PRODUCTS_FILE_PREFIX = "Products_"
+    static let PRODUCTS_LOCAL_DATA_NAME = "products"
     
     static let HOMEPAGE_ROOT_REMOTE_PATH = "Homepage/"
     static let HOMEPAGE_IMAGES_ROOT_REMOTE_PATH = HOMEPAGE_ROOT_REMOTE_PATH + "Images/"
