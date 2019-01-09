@@ -22,6 +22,7 @@ class SplashViewController : BaseViewController, SplashView {
     
     func onDataLoaded() {
         Logger.log("onDataLoaded")
+        DebugUtil.printImagesDirectory()
         self.performSegue(withIdentifier: "showHomeController", sender: self)
     }
     

@@ -19,6 +19,7 @@ class BaseViewController: UIViewController, Navigatable {
     
     func navigate(navigationTarget: NavigationTarget?) {
         
+ 
         guard let parentStoryboard = self.storyboard, let targetViewControllerID = navigationTarget?.mTargetViewControllerId else {
             Logger.log("Unable to resolve target ViewController ID.")
             return
@@ -28,8 +29,21 @@ class BaseViewController: UIViewController, Navigatable {
             return
         }
         targetViewController.mLaunchExtras = navigationTarget?.mNavigationExtras
-        self.present(targetViewController, animated: true, completion: nil)
+        
+        if let isInside = self.isInsideNavigationController(), isInside == true {
+            self.getNavigationController()?.pushViewController(targetViewController, animated: true)
+        } else {
+            self.present(targetViewController, animated: true, completion: nil)
+        }
  
+    }
+    
+    func isInsideNavigationController() -> Bool? {
+        return false
+    }
+    
+    func getNavigationController() -> UINavigationController? {
+        return nil
     }
     
 }

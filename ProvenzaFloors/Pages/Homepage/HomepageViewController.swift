@@ -20,6 +20,10 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
         initHomePage()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        self.navigationController?.setNavigationBarHidden(true, animated: true)
+    }
+ 
     func initHomePage() {
         mHomePageView?.separatorStyle = .none
         mHomePageView.delegate = self
@@ -51,6 +55,14 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
         
         homePageCell.bindCellModel(cellModel: homePageCellModels[indexPath.row])
         return homePageCell
+    }
+    
+    override func isInsideNavigationController() -> Bool? {
+        return true
+    }
+    
+    override func getNavigationController() -> UINavigationController? {
+        return self.navigationController
     }
     
     /*override func viewDidLoad() {

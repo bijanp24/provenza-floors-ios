@@ -23,6 +23,22 @@ class ProductManager {
         return sInstance
     }
     
+    func getProductsByCollectionName(collectionName: String?) -> [Product]? {
+        guard let products = mProducts else {
+            return nil
+        }
+        
+        var matchedProducts = [Product]()
+        
+        for product in products {
+            if (product.mCollection == collectionName) {
+                matchedProducts.append(product)
+            }
+        }
+        
+        return matchedProducts
+    }
+    
     func getProductBySKU(sku: String?) -> Product? {
         guard let products = mProducts else {
             return nil
