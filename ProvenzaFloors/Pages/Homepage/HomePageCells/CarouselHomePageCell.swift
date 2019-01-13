@@ -49,6 +49,7 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         collectionViewFlowLayout.itemSize = CGSize(width: 96, height: 128)
         collectionViewFlowLayout.minimumInteritemSpacing = 9
         collectionViewFlowLayout.minimumLineSpacing = 9
+        let debugFrame = self.contentView.frame
         mCollectionView = UICollectionView(frame: self.contentView.frame, collectionViewLayout: collectionViewFlowLayout)
         mCollectionView?.translatesAutoresizingMaskIntoConstraints = false
         
@@ -217,7 +218,6 @@ class CarouselCollectionCell : UICollectionViewCell {
         let imageViewClickedGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onImageViewClicked))
         
         mImageView?.addGestureRecognizer(imageViewClickedGestureRecognizer)
-        
         self.contentView.addSubview(mImageView!)
         
         let imageViewTopConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 0)

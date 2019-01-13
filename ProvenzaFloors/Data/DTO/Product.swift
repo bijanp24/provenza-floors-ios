@@ -17,26 +17,23 @@ class Product {
     let FLOORING_TYPE_JSON_NODE = "flooringtype"
     let COLLECTION_JSON_NODE = "collection"
     let DISPLAYWIDTH_JSON_NODE = "displaywidth"
-    let THICKNESS_UNIT_JSON_NODE = "thicknessUnit"
     let WIDTH_CATEGORY_JSON_NODE = "widthcategory"
-    let FSC_JSON_NODE = "FSC"
-    let USA_JSON_NODE = "USA"
+    let COMMERCIAL_WARRANTY_JSON_NODE = "commercialwarranty"
+    let RESIDENTIAL_WARRANTY_JSON_NODE = "residentialwarranty"
     let COVERAGE_JSON_NODE = "coverage"
-    let WIDTHSUNIT_JSON_NODE = "widthsunit"
-    let WIDTHSTYPE_JSON_NODE = "widthstype"
-    let WIDTHS_JSON_NODE = "widths"
     let SKU_JSON_NODE = "sku"
-    let SGRADE_JSON_NODE = "sGrade"
-    let COLOR_NAME_JSON_NODE = "colorName"
+    let GRADE_JSON_NODE = "grade"
     let COLOR_DISPLAY_NAME = "colorDisplayName"
     let FILENAME_JSON_NODE = "fileName"
     let LIGHTNESS_JSON_NODE = "lightness"
-    let GLOSSLEVEL_JSON_NODE = "glossLevel"
     let DESCRIPTION_JSON_NODE = "description"
-    let SPECIE_MIXED_JSON_NODE = "specieMixed"
     let SPECIE_JSON_NODE = "specie"
-    let SPECIE_MAP_JSON_NODE = "specieMap"
-    
+    let FINISH_TYPE_JSON_NODE = "finishType"
+    let DISPLAY_LENGTH_JSON_NODE = "displaylength"
+    let THICKNESS_JSON_NODE = "thickness"
+    let INSTALL_TYPE_JSON_NODE = "installtype"
+    let CONSTRUCTION_TYPE_JSON_NODE = "constructiontype"
+
     
     var mID: String?
     var mEnabled: String?
@@ -45,25 +42,22 @@ class Product {
     var mFlooringType: String?
     var mCollection: String?
     var mDisplayWidth: String?
-    var mThicknessUnit: String?
     var mWidthCategory: String?
-    var mFSC: String?
-    var mUSA: String?
+    var mCommercialWarranty: String?
+    var mResidentialWarranty: String?
     var mCoverage: String?
-    var mWidthsUnit: String?
-    var mWidthsType: String?
-    var mWidths: String?
     var mSKU: String?
-    var mSGrade: String?
-    var mColorName: String?
+    var mGrade: String?
     var mColorDisplayName: String?
     var mFileName: String?
     var mLightness: String?
-    var mGlossLevel: String?
     var mDescription: String?
-    var mSpecieMixed: String?
     var mSpecie: String?
-    var mSpecieMap: String?
+    var mFinishType: String?
+    var mDisplayLength: String?
+    var mThickness: String?
+    var mInstallType: String?
+    var mConstructionType: String?
     
     init(jsonMapOptional: [String: Any]?){
         
@@ -78,25 +72,23 @@ class Product {
         mFlooringType = jsonMap[FLOORING_TYPE_JSON_NODE] as? String
         mCollection = jsonMap[COLLECTION_JSON_NODE] as? String
         mDisplayWidth = jsonMap[DISPLAYWIDTH_JSON_NODE] as? String
-        mThicknessUnit = jsonMap[THICKNESS_UNIT_JSON_NODE] as? String
         mWidthCategory = jsonMap[WIDTH_CATEGORY_JSON_NODE] as? String
-        mFSC = jsonMap[FSC_JSON_NODE] as? String
-        mUSA = jsonMap[USA_JSON_NODE] as? String
+        mCommercialWarranty = jsonMap[COMMERCIAL_WARRANTY_JSON_NODE] as? String
+        mResidentialWarranty = jsonMap[RESIDENTIAL_WARRANTY_JSON_NODE] as? String
         mCoverage = jsonMap[COVERAGE_JSON_NODE] as? String
-        mWidthsUnit = jsonMap[WIDTHSUNIT_JSON_NODE] as? String
-        mWidthsType = jsonMap[WIDTHSTYPE_JSON_NODE] as? String
-        mWidths = jsonMap[WIDTHS_JSON_NODE] as? String
         mSKU = jsonMap[SKU_JSON_NODE] as? String
-        mSGrade = jsonMap[SGRADE_JSON_NODE] as? String
-        mColorName = jsonMap[COLOR_NAME_JSON_NODE] as? String
+        mGrade = jsonMap[GRADE_JSON_NODE] as? String
         mColorDisplayName = jsonMap[COLOR_DISPLAY_NAME] as? String
         mFileName = jsonMap[FILENAME_JSON_NODE] as? String
         mLightness = jsonMap[LIGHTNESS_JSON_NODE] as? String
-        mGlossLevel = jsonMap[GLOSSLEVEL_JSON_NODE] as? String
         mDescription = jsonMap[DESCRIPTION_JSON_NODE] as? String
-        mSpecieMixed = jsonMap[SPECIE_MIXED_JSON_NODE] as? String
         mSpecie = jsonMap[SPECIE_JSON_NODE] as? String
-        mSpecieMap = jsonMap[SPECIE_MAP_JSON_NODE] as? String
+        mFinishType = jsonMap[FINISH_TYPE_JSON_NODE] as? String
+        mDisplayLength = jsonMap[DISPLAY_LENGTH_JSON_NODE] as? String
+        mThickness = jsonMap[THICKNESS_JSON_NODE] as? String
+        mInstallType = jsonMap[INSTALL_TYPE_JSON_NODE] as? String
+        mConstructionType = jsonMap[CONSTRUCTION_TYPE_JSON_NODE] as? String
+        
         
     }
     

@@ -23,9 +23,9 @@ class Homepage {
             mHomePageCellModels?.append(HomePageCellModel(cellData: homePageCellJson))
         }
         
-        let debug = mHomePageCellModels!
-        let second = debug[1]
-        mHomePageCellModels?.append(second)
+        //let debug = mHomePageCellModels!
+        //let second = debug[1]
+        //mHomePageCellModels?.append(second)
     }
     
 }
