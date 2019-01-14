@@ -23,6 +23,11 @@ class DealerDetailViewController : BaseViewController, DealerDetailView, UITable
         mDealerDetailView.dataSource = self
     }
     
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         guard let dealers = mFoundDealers else {
             return 0
@@ -39,8 +44,11 @@ class DealerDetailViewController : BaseViewController, DealerDetailView, UITable
         guard let dealers = mFoundDealers else {
             return UITableViewCell()
         }
-        
-        dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row])
+        if (indexPath.row == 0) {
+            dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: true)
+        } else {
+            dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: false)
+        }
         
         return dealerDetailCell
     }
