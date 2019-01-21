@@ -35,7 +35,7 @@
                     </view>
                     <navigationItem key="navigationItem" title="Dealer Map" id="Enn-XS-sK0">
                         <barButtonItem key="leftBarButtonItem" style="plain" id="sFR-Cy-P0I">
-                            <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" id="ZiC-gQ-KUS">
+                            <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" borderStyle="roundedRect" textAlignment="center" minimumFontSize="17" id="ZiC-gQ-KUS">
                                 <rect key="frame" x="16" y="7" width="130" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <nil key="textColor"/>
