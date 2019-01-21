@@ -27,6 +27,7 @@ class Dealer{
     let ENABLE_JSON_NODE = "enable"
     //TODO will be added in JSON
     let IS_BLACKLISTED_JSON_NODE = "isBlacklisted"
+    let FACEBOOK_JSON_NODE = "facebook"
     
     var mID : String?
     var mBusinessName : String?
@@ -44,6 +45,8 @@ class Dealer{
     var mLongitude : String?
     var mEnable : String?
     var mIsBlackListed: Bool?
+    
+    var mFacebook : String?
     
     init(jsonMapOptional: [String: Any]?){
         
@@ -68,6 +71,7 @@ class Dealer{
         mEnable = jsonMap[ENABLE_JSON_NODE] as? String
         //TODO mIsBlackListed = jsonMap[IS_BLACKLISTED_JSON_NODE] as? Bool
         mIsBlackListed = false
+        mFacebook = jsonMap[FACEBOOK_JSON_NODE] as? String
     }
-    
+
 }

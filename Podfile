@@ -14,5 +14,6 @@ pod 'Zip', '~> 1.1'
 pod 'ImageSlideshow', '~> 1.6'
 pod 'GoogleMaps'
 pod 'GooglePlaces'
+pod 'ImageScrollView'
 
 end

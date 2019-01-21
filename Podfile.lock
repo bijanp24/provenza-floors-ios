@@ -67,6 +67,7 @@ PODS:
   - GoogleUtilities/UserDefaults (5.3.2):
     - GoogleUtilities/Logger
   - GTMSessionFetcher/Core (1.2.0)
+  - ImageScrollView (1.6.1)
   - ImageSlideshow (1.7.0):
     - ImageSlideshow/Core (= 1.7.0)
   - ImageSlideshow/Core (1.7.0)
@@ -83,6 +84,7 @@ DEPENDENCIES:
   - Firebase/Storage
   - GoogleMaps
   - GooglePlaces
+  - ImageScrollView
   - ImageSlideshow (~> 1.6)
   - Zip (~> 1.1)
 
@@ -100,6 +102,7 @@ SPEC REPOS:
     - GooglePlaces
     - GoogleUtilities
     - GTMSessionFetcher
+    - ImageScrollView
     - ImageSlideshow
     - nanopb
     - Zip
@@ -117,10 +120,11 @@ SPEC CHECKSUMS:
   GooglePlaces: 3d06e6c99654545b4738ce49648745779c25f2ef
   GoogleUtilities: 82f04aeff8426309dbdbc75f6c8accd1e584a5da
   GTMSessionFetcher: 0c4baf0a73acd0041bf9f71ea018deedab5ea84e
+  ImageScrollView: f0ac5b4426da39339ffca7c0f94536caa8f1ac47
   ImageSlideshow: f8eec5e37a980f60923b585ff23b0e140fd24018
   nanopb: 5601e6bca2dbf1ed831b519092ec110f66982ca3
   Zip: 8877eede3dda76bcac281225c20e71c25270774c
 
-PODFILE CHECKSUM: bde3c92cbdb519d3e304543e9c5895e0e7521ed0
+PODFILE CHECKSUM: 3960fe4c5391c5c0a933270993ef86720089fe1e
 
 COCOAPODS: 1.5.3

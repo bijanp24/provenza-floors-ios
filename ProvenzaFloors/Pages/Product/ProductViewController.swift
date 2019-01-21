@@ -8,10 +8,11 @@
 
 import Foundation
 import UIKit
+import ImageScrollView
 
-class ProductViewController : BaseViewController  {
+class ProductViewController : BaseViewController, CarouselImageClickListener {
     
-    
+
     @IBOutlet weak var mScrollView: UIScrollView!
     
     @IBOutlet weak var mContentView: UIView!
@@ -22,6 +23,9 @@ class ProductViewController : BaseViewController  {
     var mProductCarouselView : ProductCarouselView?
     var mCollectionNameLabel : UILabel?
     var mImageView : UIImageView?
+    
+    var mImageScrollView : ImageScrollView?
+    
     var mColorNameTextView : UILabel?
     var mSKUTextView : UILabel?
     var mExpandLabel : UILabel?
@@ -32,10 +36,20 @@ class ProductViewController : BaseViewController  {
     var mTestImageView2 : UIImageView?
     
     var mSelectedProduct : Product?
+    var mIsFavorited : Bool?
     var mProducts : [Product]?
     
     var mScrollViewHeight: CGFloat = 0
     var mSpecsViewExpandedHeight: CGFloat = 0
+    
+    var mFavoriteIcon: UIImageView?
+    var mShareIcon: UIImageView?
+    var mExpandIcon: UIImageView?
+    
+    var mProductImage : UIImage?
+    
+    //var mFavorite: UILabel?
+    //var mShare: UILabel?
 
     
     //test value
@@ -49,11 +63,16 @@ class ProductViewController : BaseViewController  {
         mSelectedProduct = ProductManager.getInstance()?.getProductBySKU(sku: sku)
         let collectionName = mSelectedProduct?.mCollection
         mProducts = ProductManager.getInstance()?.getProductsByCollectionName(collectionName: collectionName)
+        mIsFavorited = FavoriteManager.getInstance()?.isFavorited(product: mSelectedProduct)
         
         initTitleTextFields()
-        initImage()
+        initImageScrollView()
+        initFavoriteAndShareIcons()
+        //initFavoritesAndShare()
+        //initImage()
         initSpecifications()
-        initExpandLabel()
+        initExpandIcon()
+        //initExpandLabel()
         initProductCarousel()
         initContentViewHeight()
         //initSpecs()
@@ -126,6 +145,43 @@ class ProductViewController : BaseViewController  {
         
     }
     
+    func initImageScrollView() {
+    
+        mImageScrollView = ImageScrollView()
+        mImageScrollView?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mImageScrollView!)
+    
+        let scale = UIScreen.main.scale
+        let topConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .top, relatedBy: .equal, toItem: mSKUTextView, attribute: .bottom, multiplier: 1, constant: 0)
+        let heightConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
+        let widthConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
+        let centerConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
+    
+        mContentView.addConstraints([topConstraint, heightConstraint, widthConstraint, centerConstraint])
+    
+        mScrollViewHeight += 126 * scale
+    
+        guard let extras = mLaunchExtras else {
+            return
+        }
+        let sku = extras["sku"] as? String
+    
+        guard let productFileName = ProductManager.getInstance()?.getProductBySKU(sku: sku)?.mFileName else {
+            return
+        }
+        let productFileNameJPG = productFileName + ".jpg"
+        guard let imageData = loadItemData(fileName: productFileNameJPG) else {
+            return
+        }
+        guard let image = UIImage(data: imageData) else {
+            return
+        }
+        mImageScrollView?.layoutIfNeeded()
+        mImageScrollView?.display(image: image)
+        mProductImage = image
+    
+    }
+    
     func initImage() {
         mImageView = UIImageView()
         mImageView?.translatesAutoresizingMaskIntoConstraints = false
@@ -156,6 +212,84 @@ class ProductViewController : BaseViewController  {
         mImageView?.image = UIImage(data: imageData)
         
     }
+    /*
+    func initFavoritesAndShare() {
+        
+        mFavorite = UILabel()
+        mFavorite?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mFavorite!)
+        
+        let topFavoriteConstraint = NSLayoutConstraint(item: mFavorite!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
+        let trailingFavoriteConstraint = NSLayoutConstraint(item: mFavorite!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -4)
+        
+        mContentView.addConstraints([topFavoriteConstraint, trailingFavoriteConstraint])
+        
+        
+        if let isFavorited = mIsFavorited, isFavorited == true {
+            mFavorite?.text = "Remove From Favorites"
+        } else {
+            mFavorite?.text = "Add To Favorites"
+        }
+        
+        mFavorite?.isUserInteractionEnabled = true
+        
+        let favoriteGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onFavoriteClicked))
+        mFavorite?.addGestureRecognizer(favoriteGestureTapRecognizer)
+        
+        mShare = UILabel()
+        mShare?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mShare!)
+        
+        let topShareConstraint = NSLayoutConstraint(item: mShare!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
+        let leadingShareConstraint = NSLayoutConstraint(item: mShare!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 4)
+        
+        mContentView.addConstraints([topShareConstraint, leadingShareConstraint])
+        
+        mShare?.text = "Share"
+        mShare?.isUserInteractionEnabled = true
+        
+        let shareGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onShareClicked))
+        mShare?.addGestureRecognizer(shareGestureTapRecognizer)
+        
+    }
+    */
+    
+    func initFavoriteAndShareIcons() {
+        mFavoriteIcon = UIImageView()
+        mFavoriteIcon?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mFavoriteIcon!)
+        
+        let topFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
+        let trailingFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -4)
+        
+        mContentView.addConstraints([topFavoriteConstraint, trailingFavoriteConstraint])
+        
+        if let isFavorited = mIsFavorited, isFavorited == true {
+            mFavoriteIcon?.image = UIImage(named: "favoriteselected")
+        } else {
+            mFavoriteIcon?.image = UIImage(named: "favorite")
+        }
+
+        mFavoriteIcon?.isUserInteractionEnabled = true
+        
+        let favoriteGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onFavoriteClicked))
+        mFavoriteIcon?.addGestureRecognizer(favoriteGestureTapRecognizer)
+        
+        mShareIcon = UIImageView()
+        mShareIcon?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mShareIcon!)
+        
+        let topShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
+        let leadingShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 4)
+        
+        mContentView.addConstraints([topShareConstraint, leadingShareConstraint])
+        
+        mShareIcon?.image = UIImage(named: "share")
+        mShareIcon?.isUserInteractionEnabled = true
+        
+        let shareGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onShareClicked))
+        mShareIcon?.addGestureRecognizer(shareGestureTapRecognizer)
+    }
     
     func initSpecifications() {
         let width = mContentView.bounds.width
@@ -165,7 +299,7 @@ class ProductViewController : BaseViewController  {
         mContentView.addSubview(mSpecsView!)
         mSpecsView?.translatesAutoresizingMaskIntoConstraints = false
         
-        let topSpecsConstraint = NSLayoutConstraint(item: mSpecsView!, attribute: .top, relatedBy: .equal, toItem: mImageView, attribute: .bottom, multiplier: 1, constant: 8)
+        let topSpecsConstraint = NSLayoutConstraint(item: mSpecsView!, attribute: .top, relatedBy: .equal, toItem: mFavoriteIcon, attribute: .bottom, multiplier: 1, constant: 8)
         let widthSpecsConstraint = NSLayoutConstraint(item: mSpecsView!, attribute: .width, relatedBy: .equal, toItem: mContentView, attribute: .width, multiplier: 1, constant: 0)
         //let bottomSpecsConstraint = NSLayoutConstraint(item: mSpecsView!, attribute: .bottom, relatedBy: .equal, toItem: mScrollView, attribute: .bottom, multiplier: 1, constant: 0)
         
@@ -177,7 +311,7 @@ class ProductViewController : BaseViewController  {
         mScrollViewHeight += specsHeight + 8 - heightToExpand
         
     }
-    
+    /*
     func initExpandLabel () {
         mExpandLabel = UILabel()
         mExpandLabel?.translatesAutoresizingMaskIntoConstraints = false
@@ -204,51 +338,34 @@ class ProductViewController : BaseViewController  {
         
         let expandLabelGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onExpandLabelClicked))
         mExpandLabel?.addGestureRecognizer(expandLabelGestureRecognizer)
-        /*
-        guard let height = mSpecsView?.frame.size.height else {
-            return
-        }
-        mSpecsViewExpandedHeight = height
-        
-        var newFrame = mSpecsView?.frame;
-        
-        newFrame?.size.height = 100
-        guard let frame = newFrame else {
-            return
-        }
-        mSpecsView?.frame = frame
-        */
-        
-        
         
     }
+    */
     
-    @objc func onExpandLabelClicked(sender: UITapGestureRecognizer) {
-        guard let height = mSpecsView?.mHeightToExpand else {
-            return
-        }
-        if let isExpanded = mSpecsView?.mIsExpanded, isExpanded == true {
-            mSpecsView?.contractView()
-            mScrollViewHeight -= height
-            //mScrollView.contentSize = CGSize(width: self.view.bounds.width, height: mScrollViewHeight)
-            //let bottomOffset = CGPoint(x: 0, y: mScrollView.contentSize.height - mScrollView.bounds.size.height)
-            //mScrollView.setContentOffset(bottomOffset, animated: true)
-        } else {
-            mSpecsView?.expandView()
-            mScrollViewHeight += height
-            //mScrollView.contentSize = CGSize(width: self.view.bounds.width, height: mScrollViewHeight)
-            //let bottomOffset = CGPoint(x: 0, y: mScrollView.contentSize.height - mScrollView.bounds.size.height)
-            //mScrollView.setContentOffset(bottomOffset, animated: true)
-            //mScrollView.setContentOffset(CGPoint(x: 0, y: mScrollView.contentSize.height ), animated: true)
-        }
+    func initExpandIcon () {
+        mExpandIcon = UIImageView()
+        mExpandIcon?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mExpandIcon!)
+        
+        let topConstraint = NSLayoutConstraint(item: mExpandIcon!, attribute: .top, relatedBy: .equal, toItem: mSpecsView!, attribute: .bottom, multiplier: 1, constant: 8)
+        let centerConstraint = NSLayoutConstraint(item: mExpandIcon!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
+        
+        mContentView.addConstraints([topConstraint, centerConstraint])
+        
+        mExpandIcon?.image = UIImage(named: "showmore")
+        mExpandIcon?.isUserInteractionEnabled = true
+        
+        let expandLabelGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onExpandIconClicked))
+        mExpandIcon?.addGestureRecognizer(expandLabelGestureRecognizer)
     }
-    
+
     func initProductCarousel() {
         mProductCarouselView = ProductCarouselView()
         mProductCarouselView?.translatesAutoresizingMaskIntoConstraints = false
+        mProductCarouselView?.mCarouselImageViewClickListener = self
         mContentView.addSubview(mProductCarouselView!)
         
-        let topConstraint = NSLayoutConstraint(item: mProductCarouselView!, attribute: .top, relatedBy: .equal, toItem: mExpandLabel, attribute: .bottom, multiplier: 1, constant: 8)
+        let topConstraint = NSLayoutConstraint(item: mProductCarouselView!, attribute: .top, relatedBy: .equal, toItem: mExpandIcon, attribute: .bottom, multiplier: 1, constant: 8)
         //let heightConstraint = NSLayoutConstraint(item: mProductCarouselView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: height)
         let leadingConstraint = NSLayoutConstraint(item: mProductCarouselView!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .leading, multiplier: 1, constant: 0)
         let trailingConstraint = NSLayoutConstraint(item: mProductCarouselView!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .trailing, multiplier: 1, constant: 0)
@@ -265,217 +382,41 @@ class ProductViewController : BaseViewController  {
         mScrollView.addConstraint(contentViewBottomConstraint)
     }
     
-    
-    /*
-     func initContentView() {
-        mContentView = UIView()
-        mContentView?.translatesAutoresizingMaskIntoConstraints = false
-        mScrollView?.addSubview(mContentView!)
-     
-        let contentViewTopConstraint = NSLayoutConstraint(item: mContentView!, attribute: .top, relatedBy: .equal, toItem: mScrollView!, attribute: .top, multiplier: 1, constant: 0)
-        let contentViewLeadingConstraint = NSLayoutConstraint(item: mContentView!, attribute: .leading, relatedBy: .equal, toItem: mScrollView!, attribute: .leading, multiplier: 1, constant: 0)
-        let contentViewTrailingConstraint = NSLayoutConstraint(item: mContentView!, attribute: .trailing, relatedBy: .equal, toItem: mScrollView!, attribute: .trailing, multiplier: 1, constant: 0)
-        let contentViewBottomConstraint = NSLayoutConstraint(item: mContentView!, attribute: .bottom, relatedBy: .equal, toItem: mScrollView!, attribute: .bottom, multiplier: 1, constant: 0)
-     
-        mScrollView?.addConstraints([contentViewTopConstraint, contentViewLeadingConstraint, contentViewTrailingConstraint, contentViewBottomConstraint])
-     }
-    */
-    
-    /*
-    func initSpecs() {
-        mSpecsTextView = UITextView()
-        mSpecsTextView?.translatesAutoresizingMaskIntoConstraints = false
-        mScrollView.addSubview(mSpecsTextView!)
-        
-        let scale = UIScreen.main.scale
-        let topConstraint = NSLayoutConstraint(item: mSpecsTextView!, attribute: .top, relatedBy: .equal, toItem: mImageView!, attribute: .bottom, multiplier: 1, constant: 24)
-        let heightConstraint = NSLayoutConstraint(item: mSpecsTextView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 63 * scale)
-        let widthConstraint = NSLayoutConstraint(item: mSpecsTextView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
-        let centerConstraint = NSLayoutConstraint(item: mSpecsTextView!, attribute: .centerX, relatedBy: .equal, toItem: mScrollView, attribute: .centerX, multiplier: 1, constant: 0)
-        
-        mScrollViewHeight += 24 + 63 * scale
-        
-        mScrollView.addConstraints([topConstraint, heightConstraint, widthConstraint, centerConstraint])
-        
-        guard let product = mSelectedProduct, let colorName = product.mColorName, let sku = product.mSKU, let specie = product.mSpecie, let collectionName = product.mCollection else {
-            return
-        }
-        //let colorNameText = "Color Name: " + colorName
-        //let collectionNameText = "Collection: " + collectionName
-        //let skuText = "SKU: " + sku
-        //let specieText = "Specie: " + specie
-        
-        //mSpecsTextView?.text = colorNameText + "\n" + collectionNameText + "\n" + skuText + "\n" + specieText
-        
-    }
-    */
-    
-    
-    //Test method for testing scrollview functionality
-    /*
-    func initImages() {
-        mImageView = UIImageView()
-        mImageView?.translatesAutoresizingMaskIntoConstraints = false
-        mScrollView.addSubview(mImageView!)
-        
-        mTestImageView = UIImageView()
-        mTestImageView?.translatesAutoresizingMaskIntoConstraints = false
-        mScrollView.addSubview(mTestImageView!)
-        
-        mTestImageView2 = UIImageView()
-        mTestImageView2?.translatesAutoresizingMaskIntoConstraints = false
-        mScrollView.addSubview(mTestImageView2!)
-        
-        let scale = UIScreen.main.scale
-        let topConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: mScrollView, attribute: .top, multiplier: 1, constant: 24)
-        let heightConstraint = NSLayoutConstraint(item: mImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let widthConstraint = NSLayoutConstraint(item: mImageView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
-        let centerConstraint = NSLayoutConstraint(item: mImageView!, attribute: .centerX, relatedBy: .equal, toItem: mScrollView, attribute: .centerX, multiplier: 1, constant: 0)
-        
-        mScrollViewHeight += 24 + 126 * scale
-        
-        let testTopConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .top, relatedBy: .equal, toItem: mImageView, attribute: .bottom, multiplier: 1, constant: 24)
-        let testHeightConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let testWidthConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
-        let testCenterConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .centerX, relatedBy: .equal, toItem: mScrollView, attribute: .centerX, multiplier: 1, constant: 0)
-        
-        mScrollViewHeight += 24 + 126 * scale
-        
-        let test2TopConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .top, relatedBy: .equal, toItem: mTestImageView, attribute: .bottom, multiplier: 1, constant: 24)
-        let test2HeightConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let test2WidthConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
-        let test2CenterConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .centerX, relatedBy: .equal, toItem: mScrollView, attribute: .centerX, multiplier: 1, constant: 0)
-        
-        mScrollViewHeight += 24 + 126 * scale
-        
-        mScrollView.addConstraints([topConstraint, heightConstraint, widthConstraint, centerConstraint])
-        mScrollView.addConstraints([testTopConstraint, testHeightConstraint, testWidthConstraint, testCenterConstraint])
-        mScrollView.addConstraints([test2TopConstraint, test2HeightConstraint, test2WidthConstraint, test2CenterConstraint])
-        
-        guard let productFileName = ProductManager.getInstance()?.getProductBySKU(sku: self.testSKU)?.mFileName else {
+    func onCarouselImageClicked(product: Product?) {
+        guard let productFileName = product?.mFileName else {
             return
         }
         let productFileNameJPG = productFileName + ".jpg"
         guard let imageData = loadItemData(fileName: productFileNameJPG) else {
             return
         }
-        mImageView?.image = UIImage(data: imageData)
-        mTestImageView?.image = UIImage(data: imageData)
-        mTestImageView2?.image = UIImage(data: imageData)
-        
-    }
-    */
-    /*
-    func initScrollView() {
-        mScrollView = UIScrollView()
-        mScrollView?.translatesAutoresizingMaskIntoConstraints = false
-        self.view.addSubview(mScrollView!)
-        
-        let scrollViewTopConstraint = NSLayoutConstraint(item: mScrollView!, attribute: .top, relatedBy: .equal, toItem: self.view, attribute: .top, multiplier: 1, constant: 0)
-        let scrollViewBottomConstraint = NSLayoutConstraint(item: mScrollView!, attribute: .bottom, relatedBy: .equal, toItem: self.view, attribute: .bottom, multiplier: 1, constant: 0)
-        let scrollViewLeadingConstraint = NSLayoutConstraint(item: mScrollView!, attribute: .leading, relatedBy: .equal, toItem: self.view, attribute: .leading, multiplier: 1, constant: 0)
-        let scrollViewTrailingConstraint = NSLayoutConstraint(item: mScrollView!, attribute: .trailing, relatedBy: .equal, toItem: self.view, attribute: .trailing, multiplier: 1, constant: 0)
-        
-      
-        self.view.addConstraints([scrollViewTopConstraint, scrollViewBottomConstraint, scrollViewLeadingConstraint, scrollViewTrailingConstraint])
-        
-    }
-    */
-    
-    
-    /*
-    func initContentView() {
-        mContentView = UIView()
-        mContentView?.translatesAutoresizingMaskIntoConstraints = false
-        
-        mScrollView?.addSubview(mContentView!)
-        
-        //let imageViewTopConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: mScrollView!, attribute: .bottom, multiplier: 1, constant: 48)
-        
-        let contentViewTopConstraint = NSLayoutConstraint(item: mContentView!, attribute: .top, relatedBy: .equal, toItem: mScrollView!, attribute: .top, multiplier: 1, constant: 0)
-        let contentViewBottomConstraint = NSLayoutConstraint(item: mContentView!, attribute: .bottom, relatedBy: .equal, toItem: mScrollView!, attribute: .bottom, multiplier: 1, constant: 0)
-        let contentViewLeadingConstraint = NSLayoutConstraint(item: mContentView!, attribute: .leading, relatedBy: .equal, toItem: mScrollView!, attribute: .leading, multiplier: 1, constant: 0)
-        let contentViewTrailingConstraint = NSLayoutConstraint(item: mContentView!, attribute: .trailing, relatedBy: .equal, toItem: mScrollView!, attribute: .trailing, multiplier: 1, constant: 0)
-        
-        mScrollView?.addConstraints([contentViewTopConstraint, contentViewBottomConstraint, contentViewLeadingConstraint, contentViewTrailingConstraint])
-    
-    }
-    */
-    /*
-    func initLabel() {
-        mCollectionNameLabel = UILabel()
-        mCollectionNameLabel?.translatesAutoresizingMaskIntoConstraints = false
-        
-        self.view.addSubview(mCollectionNameLabel!)
-        
-        let collectionNameLabelTopConstraint = NSLayoutConstraint(item: mCollectionNameLabel!, attribute: .top, relatedBy: .equal, toItem: self.view, attribute: .top, multiplier: 1, constant: 24)
-        let collectionNameLeadingConstraint = NSLayoutConstraint(item: mCollectionNameLabel!, attribute: .leading, relatedBy: .equal, toItem: self.view, attribute: .leading, multiplier: 1, constant: 24)
-        //let collectionNameTrailingConstraint = NSLayoutConstraint(item: mCollectionNameLabel!, attribute: .trailing, relatedBy: .equal, toItem: self.view, attribute: .trailing, multiplier: 1, constant: 8)
-        //let collectionNameBottomConstraint = NSLayoutConstraint(item: mCollectionNameLabel!, attribute: .bottom, relatedBy: .equal, toItem: self.view, attribute: .bottom, multiplier: 1, constant: 8)
-        
-        self.view.addConstraints([collectionNameLabelTopConstraint, collectionNameLeadingConstraint])
-        
-        guard let extras = mLaunchExtras else {
+        //mImageView?.image = UIImage(data: imageData)
+        guard let image = UIImage(data: imageData) else {
             return
         }
-        let name = extras["name"] as? String
-        mCollectionNameLabel?.text = name
-    }
-    */
-    
-    /*
-    func initImageViews() {
-        mImageView = UIImageView()
-        mImageView?.translatesAutoresizingMaskIntoConstraints = false
-        mContentView!.addSubview(mImageView!)
-        
-        mTestImageView = UIImageView()
-        mTestImageView?.translatesAutoresizingMaskIntoConstraints = false
-        mContentView!.addSubview(mTestImageView!)
-        
-        mTestImageView2 = UIImageView()
-        mTestImageView2?.translatesAutoresizingMaskIntoConstraints = false
-        mContentView!.addSubview(mTestImageView2!)
-        
-        let imageViewTopConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: mContentView!, attribute: .bottom, multiplier: 1, constant: 48)
-        let imageTestImageViewTopConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .top, relatedBy: .equal, toItem: mImageView!, attribute: .bottom, multiplier: 1, constant: 48)
-        let imageTestImageView2TopConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .top, relatedBy: .equal, toItem: mTestImageView!, attribute: .bottom, multiplier: 1, constant: 48)
-        
-        let scale = UIScreen.main.scale
-        
-        let imageViewHeightConstraint = NSLayoutConstraint(item: mImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let imageViewWidthConstraint = NSLayoutConstraint(item: mImageView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
-        let imageTestViewHeightConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let imageTestViewWidthConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
-        let imageTestView2HeightConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let imageTestView2WidthConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
+        mImageScrollView?.display(image: image)
         
         
-        let imageViewCenterConstraint = NSLayoutConstraint(item: mImageView!, attribute: .centerX, relatedBy: .equal, toItem: self.view, attribute: .centerX, multiplier: 1, constant: 0)
-        let imageTestViewCenterConstraint = NSLayoutConstraint(item: mTestImageView!, attribute: .centerX, relatedBy: .equal, toItem: self.view, attribute: .centerX, multiplier: 1, constant: 0)
-        let imageTestView2CenterConstraint = NSLayoutConstraint(item: mTestImageView2!, attribute: .centerX, relatedBy: .equal, toItem: self.view, attribute: .centerX, multiplier: 1, constant: 0)
-
-        mImageView?.centerXAnchor.constraint(equalTo: mContentView!.centerXAnchor).isActive = true
-        mTestImageView?.centerXAnchor.constraint(equalTo: mContentView!.centerXAnchor).isActive = true
-        mTestImageView2?.centerXAnchor.constraint(equalTo: mContentView!.centerXAnchor).isActive = true
+        mSelectedProduct = product
         
-        mContentView!.addConstraints([imageViewTopConstraint, imageViewHeightConstraint, imageViewWidthConstraint, imageViewCenterConstraint])
-        mContentView!.addConstraints([imageTestImageViewTopConstraint, imageTestViewHeightConstraint, imageTestViewWidthConstraint, imageTestViewCenterConstraint ])
-        mContentView!.addConstraints([imageTestImageView2TopConstraint, imageTestView2HeightConstraint, imageTestView2WidthConstraint, imageTestView2CenterConstraint ])
- 
-        guard let productFileName = ProductManager.getInstance()?.getProductBySKU(sku: self.testSKU)?.mFileName else {
-            return
+        mSpecsView?.clearSpecs()
+        mSpecsView?.clearLabels()
+        mSpecsView?.bindProduct(product: mSelectedProduct)
+        
+        mSKUTextView?.text = mSelectedProduct?.mSKU?.uppercased()
+        mColorNameTextView?.text = mSelectedProduct?.mColorDisplayName?.uppercased()
+        
+        mExpandLabel?.text = "Show More"
+        
+        mIsFavorited = FavoriteManager.getInstance()?.isFavorited(product: mSelectedProduct)
+        
+        if let isFavorited = mIsFavorited, isFavorited == true {
+            mFavoriteIcon?.image = UIImage(named: "favoriteselected")
+        } else {
+            mFavoriteIcon?.image = UIImage(named: "favorite")
         }
-        let productFileNameJPG = productFileName + ".jpg"
-        guard let imageData = loadItemData(fileName: productFileNameJPG) else {
-            return
-        }
-        mImageView?.image = UIImage(data: imageData)
-        mTestImageView?.image = UIImage(data: imageData)
-        mTestImageView2?.image = UIImage(data: imageData)
         
     }
-     */
     
     func loadItemData(fileName: String) -> Data? {
         if let cachedData = ImageCache.getInstance()?.getCachedImage(key: fileName) {
@@ -498,6 +439,63 @@ class ProductViewController : BaseViewController  {
         }
     }
  
+    @objc func onExpandIconClicked(sender: UITapGestureRecognizer) {
+        guard let height = mSpecsView?.mHeightToExpand else {
+            return
+        }
+        if let isExpanded = mSpecsView?.mIsExpanded, isExpanded == true {
+            mSpecsView?.contractView()
+            mExpandIcon?.image = UIImage(named: "showmore")
+            //mExpandLabel?.text = "Show More"
+            //mScrollView.contentSize = CGSize(width: self.view.bounds.width, height: mScrollViewHeight)
+            //let bottomOffset = CGPoint(x: 0, y: mScrollView.contentSize.height - mScrollView.bounds.size.height)
+            //mScrollView.setContentOffset(bottomOffset, animated: true)
+        } else {
+            mSpecsView?.expandView()
+            mExpandIcon?.image = UIImage(named: "showless")
+            //mExpandLabel?.text = "Show Less"
+            //mScrollView.contentSize = CGSize(width: self.view.bounds.width, height: mScrollViewHeight)
+            //let bottomOffset = CGPoint(x: 0, y: mScrollView.contentSize.height - mScrollView.bounds.size.height)
+            //mScrollView.setContentOffset(bottomOffset, animated: true)
+            //mScrollView.setContentOffset(CGPoint(x: 0, y: mScrollView.contentSize.height ), animated: true)
+        }
+    }
+    
+    @objc func onFavoriteClicked(sender: UITapGestureRecognizer) {
+        
+        if let isFavorite = mIsFavorited, isFavorite == true {
+            if let favoriteToRemove = mSelectedProduct {
+                FavoriteManager.getInstance()?.removeFavorite(product: favoriteToRemove)
+                mIsFavorited = false
+                mFavoriteIcon?.image = UIImage(named: "favorite")
+                //mFavorite?.text = "Add To Favorites"
+            }
+        } else {
+            if let favoriteToAdd = mSelectedProduct {
+                FavoriteManager.getInstance()?.addFavorite(product: favoriteToAdd)
+                mIsFavorited = true
+                mFavoriteIcon?.image = UIImage(named: "favoriteselected")
+                //mFavorite?.text = "Remove From Favorites"
+            }
+        }
+    }
+    
+    @objc func onShareClicked(sender: UITapGestureRecognizer) {
+        
+        guard let image = mProductImage else {
+            return
+        }
+        let controller = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+        controller.completionWithItemsHandler = { activity, completed, items, error in
+            if completed {
+                self.performSegue(withIdentifier: "cancel", sender: self)
+                //self.dismiss(animated: true, completion: nil)
+            }
+            
+        }
+        self.present(controller, animated: true, completion: nil)
+    }
+    
     
 }
 
@@ -517,8 +515,6 @@ class Specifications : UIView {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        
-        
     }
     
     required init?(coder aDecoder: NSCoder) {
@@ -530,6 +526,10 @@ class Specifications : UIView {
         mIsExpanded = false
         initSpecs()
         initView()
+    }
+    
+    func clearSpecs() {
+        mSpecs?.removeAll()
     }
     
     func initSpecs() {
@@ -637,6 +637,14 @@ class Specifications : UIView {
             mLabels?[n].isHidden = true
         }
         mIsExpanded = false
+    }
+    
+    func clearLabels() {
+        self.subviews.forEach({ $0.removeFromSuperview() })
+        guard let oldBottomConstraint = mBottomConstraint else {
+            return
+        }
+        removeConstraint(oldBottomConstraint)
     }
     
     func initLabels() {
@@ -765,6 +773,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
     //var mSelectAllLabel: UILabel?
     var mCollectionView: UICollectionView?
     var mCarousel: ProductCarousel?
+    var mCarouselImageViewClickListener : CarouselImageClickListener?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -790,6 +799,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         
         if let carouselItems = mCarousel?.mItems{
             cell.bindCarouselItem(item: carouselItems[indexPath.row])
+            cell.mCarouselImageClickListener = mCarouselImageViewClickListener
         }
         
         return cell
@@ -811,7 +821,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
     func initCollectionView() {
         let collectionViewFlowLayout = UICollectionViewFlowLayout()
         collectionViewFlowLayout.scrollDirection = .horizontal
-        collectionViewFlowLayout.itemSize = CGSize(width: 96, height: 128)
+        collectionViewFlowLayout.itemSize = CGSize(width: 101, height: 146)
         collectionViewFlowLayout.minimumInteritemSpacing = 9
         collectionViewFlowLayout.minimumLineSpacing = 9
         let frame = CGRect(x: 0, y: 0, width: 320, height: 320)
@@ -826,7 +836,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         let collectionViewLeadingConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .leading, relatedBy: .equal, toItem: self, attribute: .leading, multiplier: 1, constant: 14)
         let collectionViewTrailingConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .trailing, relatedBy: .equal, toItem: self, attribute: .trailing, multiplier: 1, constant: -14)
         let collectionViewTopConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .top, relatedBy: .equal, toItem: mTitleLabel!, attribute: .bottom, multiplier: 1, constant: 8)
-        let collectionViewHeightConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 128)
+        let collectionViewHeightConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 146)
         
         self.addConstraints([collectionViewLeadingConstraint, collectionViewTrailingConstraint, collectionViewTopConstraint, collectionViewHeightConstraint])
         
@@ -884,6 +894,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         
         var mFileName: String?
         var mTitle: String?
+        var mProduct: Product?
         
         init(product: Product?){
             guard let collectionProduct = product else {
@@ -891,6 +902,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
             }
             mFileName = collectionProduct.mFileName
             mTitle = collectionProduct.mColorDisplayName
+            mProduct = product
         }
         
     }
@@ -900,6 +912,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         var mImageView: UIImageView?
         var mLabel: UILabel?
         var mCarouselItem: ProductCarouselItem?
+        var mCarouselImageClickListener: CarouselImageClickListener?
         
         override init(frame: CGRect) {
             super.init(frame: frame)
@@ -929,7 +942,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
             let imageViewTopConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 0)
             let imageViewLeadingConstraint = NSLayoutConstraint(item: mImageView!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 0)
             let imageViewTrailingConstraint = NSLayoutConstraint(item: mImageView!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: 0)
-            let imageViewHeightConstraint = NSLayoutConstraint(item: mImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 108)
+            let imageViewHeightConstraint = NSLayoutConstraint(item: mImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126)
             
             self.contentView.addConstraints([imageViewTopConstraint, imageViewLeadingConstraint, imageViewTrailingConstraint, imageViewHeightConstraint])
             
@@ -987,15 +1000,20 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         }
         
         @objc func onImageViewClicked(sender: UITapGestureRecognizer){
-            handleImageClick(fileName: mCarouselItem?.mFileName)
+            handleImageClick(product: mCarouselItem?.mProduct)
         }
         
-        func handleImageClick(fileName: String?)
+        func handleImageClick(product: Product?)
         {
-            //do work
-            //NavigationManager.getInstance()?.handleNavigationAction(actionUrl: actionUrl)
+            mCarouselImageClickListener?.onCarouselImageClicked(product: product)
         }
         
     }
+    
+}
+
+protocol CarouselImageClickListener {
+    
+    func onCarouselImageClicked(product: Product?)
     
 }

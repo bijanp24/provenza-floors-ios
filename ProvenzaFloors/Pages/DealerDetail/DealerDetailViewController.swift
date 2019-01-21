@@ -44,7 +44,8 @@ class DealerDetailViewController : BaseViewController, DealerDetailView, UITable
         guard let dealers = mFoundDealers else {
             return UITableViewCell()
         }
-        if (indexPath.row == 0) {
+        
+        if (dealers[indexPath.row].mID == mSelectedDealer?.mID) {
             dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: true)
         } else {
             dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: false)

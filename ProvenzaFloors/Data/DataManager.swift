@@ -15,6 +15,7 @@ class DataManager : WorkObserverManager {
     var mHomePageRepository: HomepageRepository?
     var mImagesRepository: ImageRepository?
     var mCollectionsRepository: CollectionsRepository?
+    var mFavoritesRepository: FavoriteRepository?
     
     var mListeners: [DataProgressUpdateListener]
     
@@ -29,6 +30,7 @@ class DataManager : WorkObserverManager {
         mHomePageRepository = HomepageRepository()
         mImagesRepository = ImageRepository()
         mCollectionsRepository = CollectionsRepository()
+        mFavoritesRepository = FavoriteRepository()
     }
     
     func onObserverNotified(managedObserver: ManagedObserver) {
@@ -142,7 +144,26 @@ class DataManager : WorkObserverManager {
     
     func onCollectionsLoaded() {
         notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Collections", isDone: true))
+        loadFavorites(onLoaded: onFavoritesLoaded)
+    }
+    
+    func onFavoritesLoaded() {
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loaded Favorites", isDone: true))
         notifyComplete()
+    }
+    
+    func loadFavorites(onLoaded: @escaping () -> Void) {
+        Logger.log("loadFavorites")
+        mFavoritesRepository?.getFavoriteDataFromLocalData(onResult: { (localDataResult) in
+            guard let localReadResult = localDataResult.mIsSuccess, localReadResult == true, let resultData = localDataResult.mData else {
+                //file not exist
+                onLoaded()
+                return
+            }
+            let serializedFavoriteData = self.mFavoritesRepository?.serializeFavoritesData(data: resultData)
+            FavoriteManager.getInstance()?.setFavorites(products: serializedFavoriteData?.mFavorites)
+            onLoaded()
+        })
     }
     
     func loadDealers(version: String, onLoaded: @escaping () -> Void) {

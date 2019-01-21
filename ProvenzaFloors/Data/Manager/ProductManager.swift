@@ -51,6 +51,19 @@ class ProductManager {
         return nil
     }
     
+    func getProductsByFlooringType(flooringType: String?) -> [Product]? {
+        guard let products = mProducts else {
+            return nil
+        }
+        var matchedProducts = [Product]()
+        for product in products {
+            if (product.mFlooringType == flooringType) {
+                matchedProducts.append(product)
+            }
+        }
+        return matchedProducts
+    }
+    
     func setProducts(products: [Product]?) {
         mProducts = products
     }

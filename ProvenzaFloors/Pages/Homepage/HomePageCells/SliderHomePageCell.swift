@@ -42,13 +42,17 @@ class SliderHomePageCell : HomePageCell {
         self.contentView.addSubview(mSlider!)
         mSlider?.slideshowInterval = 5
         mSlider?.translatesAutoresizingMaskIntoConstraints = false
+        mSlider?.contentScaleMode = .scaleAspectFit
+        
+        let height = ImageViewUtil.getSliderHeight()
         
         let leadingEdgeConstraint = NSLayoutConstraint(item: mSlider!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 0)
         let trailingEdgeConstraint = NSLayoutConstraint(item: mSlider!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: 0)
         let topEdgeConstraint = NSLayoutConstraint(item: mSlider!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 0)
-        let heightConstraint = NSLayoutConstraint(item: mSlider!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 256)
+        let heightConstraint = NSLayoutConstraint(item: mSlider!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: height.rounded())
         let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mSlider!, attribute: .bottom, multiplier: 1, constant: 0)
-        
+
+
         self.contentView.addConstraints([leadingEdgeConstraint, trailingEdgeConstraint, topEdgeConstraint, heightConstraint, cellBottomEdgeConstraint])
     }
     
@@ -77,6 +81,7 @@ class SliderHomePageCell : HomePageCell {
         
         if let sliderInputs = mImageSources {
             mSlider?.setImageInputs(sliderInputs)
+            
         }
     }
     

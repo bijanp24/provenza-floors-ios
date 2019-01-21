@@ -27,4 +27,28 @@ class HomepageManager {
         mHomepage = homepage
     }
     
+    func getHomepageCellsByTitle(title: String?) -> [HomepageItem]? {
+        
+        var matchedHomepageItems = [HomepageItem]()
+        
+        guard let cells = mHomepage?.mHomePageCellModels else {
+            return nil
+        }
+        
+        for cell in cells {
+            guard let itemData = cell.mCellData?["items"] as? [[String: Any]] else {
+                Logger.log("Could not unwrap itemData array in Homepage")
+                return nil
+            }
+            
+            if cell.mCellData?["title"] as? String == title {
+                for data in itemData {
+                    matchedHomepageItems.append(HomepageItem(itemData: data))
+                }
+            }
+        }
+        
+        return matchedHomepageItems
+    }
+    
 }

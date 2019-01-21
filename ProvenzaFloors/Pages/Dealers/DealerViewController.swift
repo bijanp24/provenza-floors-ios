@@ -12,6 +12,8 @@ import GoogleMaps
 
 class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate, SearchTypePickerDelegate {
     
+    @IBOutlet weak var viewAllResultsButton: UIButton!
+    
     var mMap: GMSMapView?
     var mDealerMarkers: [GMSMarker] = [GMSMarker]()
     var mPresenter: DealerActions?
@@ -40,6 +42,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     
     override func viewDidLoad() {
         self.title = mLaunchExtras?["title"] as? String
+        viewAllResultsButton.isHidden = true
         initPresenter()
         initMap()
         initView()
@@ -95,6 +98,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             mFoundDealers = foundDealers
             loadDealerMapMarkers(dealers: foundDealers)
         }
+        viewAllResultsButton.isHidden = false
     }
     
     func loadDealerMapMarkers(dealers: [Dealer]) {
@@ -295,7 +299,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     
     func moveToFront(dealers: [Dealer]?, dealer: Dealer?) -> [Dealer]? {
         guard var foundDealers = dealers, let selectedDealer = dealer else {
-            return nil
+            return dealers
         }
         var index = 0
         for dealer in foundDealers {
@@ -432,5 +436,11 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         }
         
     }
+    
+    @IBAction func onViewAllResultsClicked(_ sender: Any) {
+        mSelectedDealer = nil
+        self.performSegue(withIdentifier: "showDealerDetail", sender: self)
+    }
+    
     
 }

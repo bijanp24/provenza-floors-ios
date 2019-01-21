@@ -28,4 +28,12 @@ class JsonUtil {
         return jsonMappingOptional
     }
     
+    static func getDataFromJsonMap(jsonMap: [String: Any]?) -> Data? {
+        guard let jsonData = try? JSONSerialization.data(withJSONObject: jsonMap as Any, options: []) as Data else {
+            Logger.log("getDataFromJsonArray failed")
+            return nil
+        }
+        return jsonData
+    }
+    
 }

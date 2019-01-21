@@ -34,6 +34,8 @@ class Constants {
     static let HOMEPAGE_FILE_PREFIX = "Homepage_"
     static let HOMEPAGE_IMAGES_FILE_PREFIX = "HomepageImages_"
     
+    static let FAVORITES_LOCAL_DATA_NAME = "favorites"
+    
     static let JSON_POSTFIX = ".json"
     static let ZIP_POSTFIX = ".zip"
     static let MAX_JSON_DATA_SIZE:Int64 = 1 * 1024 * 1024

@@ -88,8 +88,36 @@ class Product {
         mThickness = jsonMap[THICKNESS_JSON_NODE] as? String
         mInstallType = jsonMap[INSTALL_TYPE_JSON_NODE] as? String
         mConstructionType = jsonMap[CONSTRUCTION_TYPE_JSON_NODE] as? String
-        
-        
+
+    }
+    
+    func getJsonMap() -> [String: Any] {
+        let jsonMap : [String : Any] = [
+            ID_JSON_NODE : mID as Any,
+            ENABLED_JSON_NODE : mEnabled as Any,
+            MFGRID_JSON_NODE : mMfGrid as Any,
+            IS_NEW_JSON_NODE : mIsNew as Any,
+            FLOORING_TYPE_JSON_NODE : mFlooringType as Any,
+            COLLECTION_JSON_NODE : mCollection as Any,
+            DISPLAYWIDTH_JSON_NODE : mDisplayWidth as Any,
+            WIDTH_CATEGORY_JSON_NODE : mWidthCategory as Any,
+            COMMERCIAL_WARRANTY_JSON_NODE : mCommercialWarranty as Any,
+            RESIDENTIAL_WARRANTY_JSON_NODE : mResidentialWarranty as Any,
+            COVERAGE_JSON_NODE : mCoverage as Any,
+            SKU_JSON_NODE : mSKU as Any,
+            GRADE_JSON_NODE : mGrade as Any,
+            COLOR_DISPLAY_NAME : mColorDisplayName as Any,
+            FILENAME_JSON_NODE : mFileName as Any,
+            LIGHTNESS_JSON_NODE : mLightness as Any,
+            DESCRIPTION_JSON_NODE : mDescription as Any,
+            SPECIE_JSON_NODE : mSpecie as Any,
+            FINISH_TYPE_JSON_NODE : mFinishType as Any,
+            DISPLAY_LENGTH_JSON_NODE : mDisplayLength as Any,
+            THICKNESS_JSON_NODE : mThickness as Any,
+            INSTALL_TYPE_JSON_NODE : mInstallType as Any,
+            CONSTRUCTION_TYPE_JSON_NODE : mConstructionType as Any
+        ]
+        return jsonMap
     }
     
 }
