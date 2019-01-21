@@ -13,6 +13,8 @@ import GoogleMaps
 class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate, SearchTypePickerDelegate {
     
     @IBOutlet weak var viewAllResultsButton: UIButton!
+    @IBOutlet weak var mSearchTypeTextField: UITextField!
+    
     
     var mMap: GMSMapView?
     var mDealerMarkers: [GMSMarker] = [GMSMarker]()
@@ -34,12 +36,8 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     let SUGGESTION_CELL_HEIGHT = 44
     let SUGGESTION_ROW_MAX = 6
     
-    @IBOutlet weak var mSearchRadiusPicker: UIPickerView!
-    @IBOutlet weak var mSearchTypePicker: UIPickerView!
     @IBOutlet weak var mSearchTextField: UITextField!
-    @IBOutlet weak var mSearchRadiusLabel: UILabel!
-    @IBOutlet weak var mSearchTypeLabel: UILabel!
-    
+
     override func viewDidLoad() {
         self.title = mLaunchExtras?["title"] as? String
         viewAllResultsButton.isHidden = true
@@ -59,13 +57,13 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     }
     
     func searchForDealers() {
-        let selectedSearchTypeIndex = mSearchTypePicker.selectedRow(inComponent: 0)
-        let searchType = mTypeImpl.getValueForIndex(index: selectedSearchTypeIndex)
+        //let selectedSearchTypeIndex = mSearchTypePicker.selectedRow(inComponent: 0)
+        //let searchType = mTypeImpl.getValueForIndex(index: selectedSearchTypeIndex)
+        let searchType = SearchType.CurrentLocation
         
-        let selectedSearchRadiusIndex = mSearchRadiusPicker.selectedRow(inComponent: 0)
-        let searchRadius = mRadiusImpl.getValueForIndex(index: selectedSearchRadiusIndex)
+        let searchRadius = "25"
         
-        mPresenter?.search(query: mSearchTextField.text, radius: searchRadius, type: searchType?.mType)
+        mPresenter?.search(query: mSearchTextField.text, radius: searchRadius, type: searchType)
         closeKeyboard()
     }
     
@@ -74,8 +72,9 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     }
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let selectedSearchTypeIndex = mSearchTypePicker.selectedRow(inComponent: 0)
-        let searchType = mTypeImpl.getValueForIndex(index: selectedSearchTypeIndex)
+        //let selectedSearchTypeIndex = mSearchTypePicker.selectedRow(inComponent: 0)
+        //let searchType = mTypeImpl.getValueForIndex(index: selectedSearchTypeIndex)
+        let searchType = SearchType.CurrentLocation
         
         guard let searchQueryBeforeEdit = mSearchTextField.text, let updatedTextRange = Range(range, in: searchQueryBeforeEdit) else {
             Logger.log("Search query is nil cannot process auto suggest")
@@ -88,7 +87,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             return true
         }
         
-        mPresenter?.onSearchQueryUpdated(query: updatedSearchQuery, type: searchType?.mType)
+        mPresenter?.onSearchQueryUpdated(query: updatedSearchQuery, type: searchType)
         return true
     }
     
@@ -163,7 +162,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         let googleMap = GMSMapView.map(withFrame: self.view.frame, camera: camera)
         
         //ADD Constraints
-        let topConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: mSearchRadiusPicker, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1, constant: 24)
+        let topConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.view, attribute: NSLayoutConstraint.Attribute.top, multiplier: 1, constant: 0)
         let leadingConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.view, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1, constant: 0)
         let trailingConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.view, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1, constant: 0)
         let bottomConstraint = NSLayoutConstraint(item: googleMap, attribute: NSLayoutConstraint.Attribute.bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.view, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1, constant: 0)
@@ -175,7 +174,19 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         self.view.addConstraints([topConstraint, leadingConstraint, trailingConstraint, bottomConstraint])
     }
     
+    func initSearchTypeViews() {
+        
+        let searchTypePickerView = UIPickerView()
+        mTypeImpl.searchTypePickerDelegate = self
+        searchTypePickerView.delegate = mTypeImpl
+        searchTypePickerView.dataSource = mTypeImpl
+        
+        mSearchTypeTextField.inputView = searchTypePickerView
+        
+    }
+    
     func initPickers() {
+        /*
         self.view.bringSubviewToFront(mSearchRadiusPicker)
         mSearchRadiusPicker.delegate = mRadiusImpl
         mSearchRadiusPicker.dataSource = mRadiusImpl
@@ -190,6 +201,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         
         let initialSearchType = mTypeImpl.mSearchTypes[0].mType
         handleInitPickerStates(searchType: initialSearchType)
+         */
         
     }
     
@@ -334,7 +346,8 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     }
     
     func initView() {
-        initPickers()
+        //initPickers()
+        initSearchTypeViews()
         initSearchBar()
         initAutoSuggestView()
     }
@@ -348,8 +361,8 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         guard let currentLocationIndex = mTypeImpl.getIndexForValue(value: searchTypeOption) else {
             return
         }
-        mSearchTypePicker.selectRow(currentLocationIndex, inComponent: 0, animated: true)
-        updateRadiusPickerState(enable: true)
+        //mSearchTypePicker.selectRow(currentLocationIndex, inComponent: 0, animated: true)
+        //updateRadiusPickerState(enable: true)
         updateSearchTextFieldState(enable: false)
         mIsReadyForAutoCurrentLocationSearch = true
     }
@@ -372,24 +385,21 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         switch (initialSearchType) {
         case SearchType.State,
              SearchType.DealerName:
-            updateRadiusPickerState(enable: false)
             updateSearchTextFieldState(enable: true)
             Logger.log("Disabling radius picker and enabling search text field.")
             break
         case SearchType.City,
              SearchType.ZipCode:
-            updateRadiusPickerState(enable: true)
             updateSearchTextFieldState(enable: true)
             Logger.log("Enabling radius picker and enabling search text field.")
             break
         case SearchType.CurrentLocation:
-            updateRadiusPickerState(enable: true)
             updateSearchTextFieldState(enable: false)
             //Possibly run the search by current location here
             break
         }
     }
-    
+    /*
     func updateRadiusPickerState(enable: Bool) {
         mSearchRadiusPicker.isUserInteractionEnabled = enable
         
@@ -400,7 +410,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         }
 
     }
-    
+    */
     func updateSearchTextFieldState(enable: Bool) {
         mSearchTextField.isUserInteractionEnabled = enable
         mSearchTextField.isEnabled = enable
@@ -418,18 +428,15 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         switch (searchType) {
             case SearchType.State,
                  SearchType.DealerName:
-                 updateRadiusPickerState(enable: false)
                  updateSearchTextFieldState(enable: true)
                  Logger.log("Disabling radius picker and enabling search text field.")
                  break
             case SearchType.City,
                  SearchType.ZipCode:
-                 updateRadiusPickerState(enable: true)
                  updateSearchTextFieldState(enable: true)
                  Logger.log("Enabling radius picker and enabling search text field.")
                  break
             case SearchType.CurrentLocation:
-                 updateRadiusPickerState(enable: true)
                  updateSearchTextFieldState(enable: false)
                  searchForDealers()
                  break

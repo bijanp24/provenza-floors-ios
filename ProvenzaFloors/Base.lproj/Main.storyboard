@@ -19,55 +19,30 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="9tg-ny-3fq">
-                                <rect key="frame" x="48" y="88" width="279" height="30"/>
+                                <rect key="frame" x="48" y="72" width="279" height="30"/>
                                 <nil key="textColor"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" returnKeyType="search"/>
                             </textField>
-                            <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cnb-aq-Bhh">
-                                <rect key="frame" x="240" y="155" width="64" height="48"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="64" id="diw-D4-IIh"/>
-                                    <constraint firstAttribute="height" constant="48" id="eI8-aM-06D"/>
-                                </constraints>
-                            </pickerView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search Radius" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ppR-lp-fR0">
-                                <rect key="frame" x="217" y="130" width="110" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search Type" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HUU-CG-mUh">
-                                <rect key="frame" x="48" y="130" width="96" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <pickerView contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fot-bG-Dfb">
-                                <rect key="frame" x="32" y="111" width="156" height="48"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="128" id="NWC-e4-da2"/>
-                                    <constraint firstAttribute="height" constant="48" id="lEQ-RD-vEf"/>
-                                </constraints>
-                            </pickerView>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstItem="ppR-lp-fR0" firstAttribute="top" secondItem="9tg-ny-3fq" secondAttribute="bottom" constant="12" id="Ffg-d0-Eqb"/>
-                            <constraint firstItem="cnb-aq-Bhh" firstAttribute="centerX" secondItem="ppR-lp-fR0" secondAttribute="centerX" id="Y2P-Ok-Yzn"/>
                             <constraint firstItem="vOC-ac-UKO" firstAttribute="trailing" secondItem="9tg-ny-3fq" secondAttribute="trailing" constant="48" id="YiL-81-37V"/>
-                            <constraint firstItem="HUU-CG-mUh" firstAttribute="top" secondItem="9tg-ny-3fq" secondAttribute="bottom" constant="12" id="bWF-Z7-S6J"/>
-                            <constraint firstItem="fot-bG-Dfb" firstAttribute="centerX" secondItem="HUU-CG-mUh" secondAttribute="centerX" id="ble-rm-p8V"/>
-                            <constraint firstItem="cnb-aq-Bhh" firstAttribute="top" secondItem="ppR-lp-fR0" secondAttribute="bottom" constant="4" id="eam-c2-JdT"/>
-                            <constraint firstItem="9tg-ny-3fq" firstAttribute="top" secondItem="vOC-ac-UKO" secondAttribute="top" constant="24" id="qFS-hT-xrl"/>
+                            <constraint firstItem="9tg-ny-3fq" firstAttribute="top" secondItem="vOC-ac-UKO" secondAttribute="top" constant="8" id="qFS-hT-xrl"/>
                             <constraint firstItem="9tg-ny-3fq" firstAttribute="leading" secondItem="vOC-ac-UKO" secondAttribute="leading" constant="48" id="uLp-nY-n8q"/>
-                            <constraint firstItem="ppR-lp-fR0" firstAttribute="trailing" secondItem="9tg-ny-3fq" secondAttribute="trailing" id="v48-68-HWx"/>
-                            <constraint firstItem="HUU-CG-mUh" firstAttribute="leading" secondItem="9tg-ny-3fq" secondAttribute="leading" id="veA-gf-YRo"/>
-                            <constraint firstItem="fot-bG-Dfb" firstAttribute="top" secondItem="HUU-CG-mUh" secondAttribute="bottom" constant="4" id="vzs-lX-wLv"/>
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="vOC-ac-UKO"/>
                     </view>
                     <navigationItem key="navigationItem" title="Dealer Map" id="Enn-XS-sK0">
+                        <barButtonItem key="leftBarButtonItem" style="plain" id="sFR-Cy-P0I">
+                            <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" id="ZiC-gQ-KUS">
+                                <rect key="frame" x="16" y="7" width="130" height="30"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="textColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                        </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" style="plain" id="sTe-bM-foL">
                             <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="9en-yG-grT">
                                 <rect key="frame" x="250" y="7" width="109" height="30"/>
@@ -80,11 +55,8 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
-                        <outlet property="mSearchRadiusLabel" destination="ppR-lp-fR0" id="00O-5s-ajf"/>
-                        <outlet property="mSearchRadiusPicker" destination="cnb-aq-Bhh" id="ohP-fS-hWg"/>
                         <outlet property="mSearchTextField" destination="9tg-ny-3fq" id="uSJ-TH-qrs"/>
-                        <outlet property="mSearchTypeLabel" destination="HUU-CG-mUh" id="0wI-Qm-Cfu"/>
-                        <outlet property="mSearchTypePicker" destination="fot-bG-Dfb" id="4Qe-eg-WAq"/>
+                        <outlet property="mSearchTypeTextField" destination="ZiC-gQ-KUS" id="sqH-ga-G47"/>
                         <outlet property="viewAllResultsButton" destination="9en-yG-grT" id="gPv-ZK-uy2"/>
                         <segue destination="UDu-uT-FhZ" kind="show" identifier="showDealerDetail" id="lan-4q-I4w"/>
                     </connections>

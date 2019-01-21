@@ -486,14 +486,14 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
             return
         }
         let controller = UIActivityViewController(activityItems: [image], applicationActivities: nil)
-        controller.completionWithItemsHandler = { activity, completed, items, error in
-            if completed {
-                self.performSegue(withIdentifier: "cancel", sender: self)
-                //self.dismiss(animated: true, completion: nil)
-            }
-            
-        }
+        controller.popoverPresentationController?.sourceView = self.view
         self.present(controller, animated: true, completion: nil)
+        
+        /*
+        if let popOver = controller.popoverPresentationController {
+            popOver.sourceView = self.view
+        }
+        */
     }
     
     
