@@ -12,7 +12,7 @@ import Zip
 
 class ImageRepository {
     
-    func downloadAndSaveZippedImages(filePath: String, onResult: @escaping (DataResult<Void>) -> Void) {
+    func downloadAndSaveZippedImages(filePath: String, downloadImagesZipObserver: WorkObserver?, onResult: @escaping (DataResult<Void>) -> Void) {
         guard let isLoggedIn = AuthManager.getInstance()?.isLoggedIn(), isLoggedIn == true else {
             Logger.log("Not logged in! Cannot get zipped images")
             onResult(DataResult(data: nil, isSuccess: false))
@@ -38,10 +38,14 @@ class ImageRepository {
         }
         
         downloadZipTask.observe(.progress) { (taskSnapshot) in
+            guard let observer = downloadImagesZipObserver else {
+                return
+            }
             if let downloadProgress = taskSnapshot.progress {
                 let percentComplete = 100.0 * Double(downloadProgress.completedUnitCount) / Double(downloadProgress.totalUnitCount)
                 Logger.log("Download percentComplete \(percentComplete)")
                 Logger.log("Download has reached \(downloadProgress.fractionCompleted) progress!")
+                observer.onProgressUpdated(progress: percentComplete)
             }
         }
     }

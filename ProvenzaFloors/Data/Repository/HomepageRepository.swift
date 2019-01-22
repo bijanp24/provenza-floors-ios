@@ -36,7 +36,7 @@ class HomepageRepository {
         }
     }
     
-    func downloadAndSaveZippedHomepageImages(filePath: String, onResult: @escaping (DataResult<Void>) -> Void) {
+    func downloadAndSaveZippedHomepageImages(filePath: String, downloadHomepageZipObserver: WorkObserver?, onResult: @escaping (DataResult<Void>) -> Void) {
         guard let isLoggedIn = AuthManager.getInstance()?.isLoggedIn(), isLoggedIn == true else {
             Logger.log("Not logged in! Cannot get zipped homepage images")
             onResult(DataResult(data: nil, isSuccess: false))
@@ -62,10 +62,15 @@ class HomepageRepository {
         }
         
         downloadZipTask.observe(.progress) { (taskSnapshot) in
+            guard let observer = downloadHomepageZipObserver else {
+                return
+            }
+            
             if let downloadProgress = taskSnapshot.progress {
                 let percentComplete = 100.0 * Double(downloadProgress.completedUnitCount) / Double(downloadProgress.totalUnitCount)
                 Logger.log("Download percentComplete \(percentComplete)")
                 Logger.log("Download has reached \(downloadProgress.fractionCompleted) progress!")
+                observer.onProgressUpdated(progress: percentComplete)
             }
         }
     }

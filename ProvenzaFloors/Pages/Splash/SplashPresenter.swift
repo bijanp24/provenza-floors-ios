@@ -36,7 +36,7 @@ class SplashPresenter : SplashActions, DataProgressUpdateListener {
             self.mView?.renderProgressDescription(description: description)
         }
         
-        if let value = update.mValue {
+        if let value = update.mValue, let shouldRender = update.mShouldRender, shouldRender == true {
             self.mView?.renderProgressValue(value: value)
         }
     }
@@ -52,7 +52,7 @@ class SplashPresenter : SplashActions, DataProgressUpdateListener {
     func initData() {
         DataManager.getInstance()?.initData()
     }
-    
+    /*
     func loadAppUsingConfig(config: Config) {
         Logger.log("loadAppUsingConfig!")
         guard let homePageImagesVersion = config.mHomePageImagesVersion else {
@@ -70,7 +70,8 @@ class SplashPresenter : SplashActions, DataProgressUpdateListener {
             })
         })
     }
-    
+     */
+    /*
     func loadHomePageImages(version: String, onLoaded: @escaping () -> Void) {
         Logger.log("loadHomepageImages with version \(version)")
         let savedHomepageImagesVersionOptional = CacheManager.getSavedHomepageImagesVersion()
@@ -95,7 +96,7 @@ class SplashPresenter : SplashActions, DataProgressUpdateListener {
             })
         }
     }
-    
+    */
     func loadHomepage(version: String, onLoaded: @escaping () -> Void) {
         Logger.log("loadHomepage with version \(version)")
         let homePagePath = ServerMappingUtil.getHomepageServerPath(versionNumber: version)
@@ -108,7 +109,7 @@ class SplashPresenter : SplashActions, DataProgressUpdateListener {
         })
         
     }
-    
+    /*
     func loadImages(version: String, onLoaded: @escaping () -> Void) {
         Logger.log("loadImages with version \(version)")
         let savedImagesVersionOptional = CacheManager.getSavedImagesVersion()
@@ -134,7 +135,7 @@ class SplashPresenter : SplashActions, DataProgressUpdateListener {
             onLoaded()
         })
     }
-    
+    */
     func loadCollections(version: String) {
         let savedCollectionsVersionOptional = CacheManager.getSavedCollectionsVersion()
         if let savedCollectionsVersion = savedCollectionsVersionOptional, savedCollectionsVersion == version {

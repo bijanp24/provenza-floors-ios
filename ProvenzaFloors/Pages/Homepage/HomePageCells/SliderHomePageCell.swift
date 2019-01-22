@@ -14,6 +14,7 @@ class SliderHomePageCell : HomePageCell {
     
     var mImageSources: [ImageSource]?
     var mSlider: ImageSlideshow?
+    var mSliderCollection: SliderCollection?
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -27,6 +28,7 @@ class SliderHomePageCell : HomePageCell {
     
     override func bindCellModel(cellModel: HomePageCellModel) {
         let sliderCollection = SliderCollection(data:cellModel.mCellData?["items"] as? [[String: Any]])
+        mSliderCollection = sliderCollection
         Logger.log("Binding slider cell with collection of \(sliderCollection.getCount()) items")
         
         if let sliderItems = sliderCollection.mSliderItems {
@@ -54,6 +56,10 @@ class SliderHomePageCell : HomePageCell {
 
 
         self.contentView.addConstraints([leadingEdgeConstraint, trailingEdgeConstraint, topEdgeConstraint, heightConstraint, cellBottomEdgeConstraint])
+        
+        let gestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(onSliderTapped))
+        mSlider?.addGestureRecognizer(gestureRecognizer)
+        
     }
     
     func bindSliderItems(sliderItems: [SliderItem]) {
@@ -104,6 +110,24 @@ class SliderHomePageCell : HomePageCell {
             Logger.log("Exception occurred trying to load image \(error)")
             return nil
         }
+    }
+    
+    @objc func onSliderTapped(sender: UITapGestureRecognizer) {
+    
+        guard let page = mSlider?.currentPage else {
+            return
+        }
+        
+        guard let actionUrl = mSliderCollection?.mSliderItems?[page].mActionUrl else {
+            return
+        }
+        
+        handleImageClick(actionUrl: actionUrl)
+    }
+    
+    func handleImageClick(actionUrl: String?)
+    {
+        NavigationManager.getInstance()?.handleNavigationAction(actionUrl: actionUrl)
     }
     
 }

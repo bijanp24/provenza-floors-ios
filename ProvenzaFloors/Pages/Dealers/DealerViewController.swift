@@ -69,7 +69,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             return
         }
         
-        let searchRadius = "25"
+        let searchRadius = "10"
         
         mPresenter?.search(query: mSearchTextField.text, radius: searchRadius, type: searchType)
         closeKeyboard()
