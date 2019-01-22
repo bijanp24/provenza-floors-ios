@@ -21,6 +21,8 @@ class DataManager : WorkObserverManager {
     
     var mConfig: Config?
     
+    let INITIAL_VERSION: String = "1.0.0"
+    
     static var sInstance:DataManager? = nil
     
     init() {
@@ -134,10 +136,27 @@ class DataManager : WorkObserverManager {
     
     func onHomePageLoaded() {
         notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Homepage", isDone: true, shouldRender: false))
+        verifyInitialImagesAreLoaded(onLoaded: onInitialImagesVerified)
+    }
+    
+    func verifyInitialImagesAreLoaded(onLoaded: @escaping () -> Void) {
+        let savedImagesVersionOptional = CacheManager.getSavedImagesVersion()
+        if savedImagesVersionOptional != nil {
+            Logger.log("We already have a saved images version before. So we can carry on and sync with the server")
+            onLoaded()
+            return
+        }
+        
+        Logger.log("We don't have a saved version so we are starting with the the initial 1.0.0")
+        loadImages(version: INITIAL_VERSION, onLoaded: onLoaded)
+    }
+    
+    func onInitialImagesVerified() {
         guard let version = mConfig?.mImagesVersion else {
             notifyError(error: "Config error")
             return
         }
+        
         loadImages(version: version, onLoaded: onImagesLoaded)
     }
     
@@ -246,9 +265,8 @@ class DataManager : WorkObserverManager {
                 if let isSuccess = processImagesResult.mIsSuccess, isSuccess == true {
                     CacheManager.setSavedImagesVersion(version: version)
                 }
+                onLoaded()
             })
-            
-            onLoaded()
         })
     }
     
