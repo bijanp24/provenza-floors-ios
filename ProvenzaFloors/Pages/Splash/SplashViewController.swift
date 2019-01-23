@@ -105,6 +105,11 @@ class SplashViewController : BaseViewController, SplashView {
     func renderProgressValue(value: Double) {
         //TODO
         Logger.log("progress value \(value)")
+        
+        if (value.isNaN) {
+            return
+        }
+        
         let progress = Float(value) / 100
         guard let currentProgress = mProgressBar?.progress else {
             return

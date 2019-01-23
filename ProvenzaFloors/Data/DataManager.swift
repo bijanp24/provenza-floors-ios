@@ -44,7 +44,7 @@ class DataManager : WorkObserverManager {
             notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading config from server", isDone: false, shouldRender: false))
         }
         if (observerName == "downloadHomepageZipObserver") {
-            notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading Homepage", isDone: false, shouldRender: false))
+            notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading Homepage", isDone: false, shouldRender: true))
         }
  
         if (observerName == "downloadImagesZipObserver") {
