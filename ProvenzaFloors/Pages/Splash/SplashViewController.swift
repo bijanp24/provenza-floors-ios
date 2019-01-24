@@ -56,8 +56,8 @@ class SplashViewController : BaseViewController, SplashView {
         
         self.view.addConstraints([progressCenterXConstraint, progressCenterYConstraint, progressWidthConstraint, progressHeightConstrant])
         
-        mProgressBar?.trackTintColor = UIColor.lightGray
-        mProgressBar?.tintColor = UIColor.blue
+        mProgressBar?.trackTintColor = UIColor(red: 236/255, green: 22/255, blue: 65/255, alpha: 1.0)
+        mProgressBar?.tintColor = UIColor(red: 229/255, green: 0/255, blue: 173/255, alpha: 1.0)
         mProgressBar?.setProgress(0.0, animated: true)
         
     }
@@ -88,6 +88,7 @@ class SplashViewController : BaseViewController, SplashView {
         
         self.view.addConstraints([descriptionTopConstraint, descriptionCenterConstraint])
         mDescriptionLabel?.textColor = UIColor.white
+        mDescriptionLabel?.font = UIFont(name: "SFUIText-Regular", size: 10)
         
     }
     

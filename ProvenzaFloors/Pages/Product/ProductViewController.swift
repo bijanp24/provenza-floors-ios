@@ -62,6 +62,10 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         let sku = extras["sku"] as? String
         mSelectedProduct = ProductManager.getInstance()?.getProductBySKU(sku: sku)
         let collectionName = mSelectedProduct?.mCollection
+        guard let name = collectionName else {
+            return
+        }
+        self.title = name + " Collection"
         mProducts = ProductManager.getInstance()?.getProductsByCollectionName(collectionName: collectionName)
         mIsFavorited = FavoriteManager.getInstance()?.isFavorited(product: mSelectedProduct)
         
@@ -71,8 +75,8 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         //initFavoritesAndShare()
         //initImage()
         initSpecifications()
+        initExpandLabel()
         initExpandIcon()
-        //initExpandLabel()
         initProductCarousel()
         initContentViewHeight()
         //initSpecs()
@@ -87,21 +91,31 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
     
     override func viewWillAppear(_ animated: Bool) {
         self.navigationController?.setNavigationBarHidden(false, animated: false)
+        mIsFavorited = FavoriteManager.getInstance()?.isFavorited(product: mSelectedProduct)
+        if let isFavorited = mIsFavorited, isFavorited == true {
+            mFavoriteIcon?.image = UIImage(named: "favoriteselected")
+        } else {
+            mFavoriteIcon?.image = UIImage(named: "favorite")
+        }
+        
     }
+    //"SFUIText-Light", "SFUIText-Regular",
     
     func initTitleTextFields() {
         mColorNameTextView = UILabel()
         mColorNameTextView?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mColorNameTextView!)
         
-       
-        mColorNameTextView?.font = UIFont.boldSystemFont(ofSize: 16)
+        let colorNameFont = UIFont(name: "SFUIText-Regular", size: 16)
+        mColorNameTextView?.font = colorNameFont
         //mColorNameTextView?.font = UIFont(name: font, size: 16)
-        let colorNameFontSize = UIFont.boldSystemFont(ofSize: 16).lineHeight
-            
+        guard let colorNameFontSize = colorNameFont?.lineHeight else {
+            return
+        }
+        mColorNameTextView?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         //let scale = UIScreen.main.scale
-        let colorTopConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .top, relatedBy: .equal, toItem: mContentView, attribute: .top, multiplier: 1, constant: 24)
+        let colorTopConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .top, relatedBy: .equal, toItem: mContentView, attribute: .top, multiplier: 1, constant: 12)
         let colorHeightConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: colorNameFontSize)
         let colorWidthConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mContentView.bounds.width)
         let colorCenterConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
@@ -123,10 +137,12 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         guard let skuFontName = mSKUTextView?.font?.fontName else {
             return
         }
-        mSKUTextView?.font = UIFont(name: skuFontName, size: 12)
-        guard let skuFontSize = UIFont(name: skuFontName, size: 12)?.lineHeight else {
+        let skuFont = UIFont(name: "SFUIText-Light", size: 12)
+        mSKUTextView?.font = skuFont
+        guard let skuFontSize = skuFont?.lineHeight else {
             return
         }
+        mSKUTextView?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         let skuTopConstraint = NSLayoutConstraint(item: mSKUTextView!, attribute: .top, relatedBy: .equal, toItem: mColorNameTextView, attribute: .bottom, multiplier: 1, constant: 0)
         let skuHeightConstraint = NSLayoutConstraint(item: mSKUTextView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: skuFontSize)
@@ -152,7 +168,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mContentView.addSubview(mImageScrollView!)
     
         let scale = UIScreen.main.scale
-        let topConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .top, relatedBy: .equal, toItem: mSKUTextView, attribute: .bottom, multiplier: 1, constant: 0)
+        let topConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .top, relatedBy: .equal, toItem: mSKUTextView, attribute: .bottom, multiplier: 1, constant: 8)
         let heightConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
         let widthConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
         let centerConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
@@ -260,7 +276,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mContentView.addSubview(mFavoriteIcon!)
         
         let topFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
-        let trailingFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -4)
+        let trailingFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -8)
         
         mContentView.addConstraints([topFavoriteConstraint, trailingFavoriteConstraint])
         
@@ -280,7 +296,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mContentView.addSubview(mShareIcon!)
         
         let topShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
-        let leadingShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 4)
+        let leadingShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 8)
         
         mContentView.addConstraints([topShareConstraint, leadingShareConstraint])
         
@@ -311,52 +327,54 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mScrollViewHeight += specsHeight + 8 - heightToExpand
         
     }
-    /*
+    
+
+    func initExpandIcon () {
+        mExpandIcon = UIImageView()
+        mExpandIcon?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mExpandIcon!)
+        
+        let topConstraint = NSLayoutConstraint(item: mExpandIcon!, attribute: .top, relatedBy: .equal, toItem: mSpecsView!, attribute: .bottom, multiplier: 1, constant: 4)
+        //let centerConstraint = NSLayoutConstraint(item: mExpandIcon!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 36)
+        let leadingConstraint = NSLayoutConstraint(item: mExpandIcon!, attribute: .leading, relatedBy: .equal, toItem: mExpandLabel!, attribute: .trailing, multiplier: 1, constant: 0)
+        
+        mContentView.addConstraints([topConstraint, leadingConstraint])
+        
+        mExpandIcon?.image = UIImage(named: "showmore")
+        mExpandIcon?.isUserInteractionEnabled = true
+        
+        let expandLabelGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onExpandClicked))
+        mExpandIcon?.addGestureRecognizer(expandLabelGestureRecognizer)
+    }
+    
     func initExpandLabel () {
         mExpandLabel = UILabel()
         mExpandLabel?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mExpandLabel!)
         
-        guard let expandFontName = mExpandLabel?.font?.fontName else {
-            return
-        }
-        mExpandLabel?.font = UIFont(name: expandFontName, size: 12)
-        guard let expandFontSize = UIFont(name: expandFontName, size: 12)?.lineHeight else {
+        let expandLabelFont = UIFont(name: "SFUIText-Light", size: 12)
+        mExpandLabel?.font = expandLabelFont
+        mExpandLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+        
+        guard let expandFontSize = expandLabelFont?.lineHeight else {
             return
         }
         
         let topConstraint = NSLayoutConstraint(item: mExpandLabel!, attribute: .top, relatedBy: .equal, toItem: mSpecsView!, attribute: .bottom, multiplier: 1, constant: 8)
         let heightConstraint = NSLayoutConstraint(item: mExpandLabel!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: expandFontSize)
-        let centerConstraint = NSLayoutConstraint(item: mExpandLabel!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
+        let centerXConstraint = NSLayoutConstraint(item: mExpandLabel!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
+        //let trailingConstraint = NSLayoutConstraint(item: mExpandLabel!, attribute: .trailing, relatedBy: .equal, toItem: mExpandIcon!, attribute: .leading, multiplier: 1, constant: -2)
         
-        mContentView.addConstraints([topConstraint, heightConstraint, centerConstraint])
+        mContentView.addConstraints([topConstraint, heightConstraint, centerXConstraint])
         
         mExpandLabel?.text = "Show More"
         mScrollViewHeight += expandFontSize + 8
         
         mExpandLabel?.isUserInteractionEnabled = true
         
-        let expandLabelGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onExpandLabelClicked))
+        let expandLabelGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onExpandClicked))
         mExpandLabel?.addGestureRecognizer(expandLabelGestureRecognizer)
         
-    }
-    */
-    
-    func initExpandIcon () {
-        mExpandIcon = UIImageView()
-        mExpandIcon?.translatesAutoresizingMaskIntoConstraints = false
-        mContentView.addSubview(mExpandIcon!)
-        
-        let topConstraint = NSLayoutConstraint(item: mExpandIcon!, attribute: .top, relatedBy: .equal, toItem: mSpecsView!, attribute: .bottom, multiplier: 1, constant: 8)
-        let centerConstraint = NSLayoutConstraint(item: mExpandIcon!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
-        
-        mContentView.addConstraints([topConstraint, centerConstraint])
-        
-        mExpandIcon?.image = UIImage(named: "showmore")
-        mExpandIcon?.isUserInteractionEnabled = true
-        
-        let expandLabelGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onExpandIconClicked))
-        mExpandIcon?.addGestureRecognizer(expandLabelGestureRecognizer)
     }
 
     func initProductCarousel() {
@@ -406,7 +424,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mSKUTextView?.text = mSelectedProduct?.mSKU?.uppercased()
         mColorNameTextView?.text = mSelectedProduct?.mColorDisplayName?.uppercased()
         
-        mExpandLabel?.text = "Show More"
+        //mExpandLabel?.text = "Show More"
         
         mIsFavorited = FavoriteManager.getInstance()?.isFavorited(product: mSelectedProduct)
         
@@ -439,21 +457,21 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         }
     }
  
-    @objc func onExpandIconClicked(sender: UITapGestureRecognizer) {
+    @objc func onExpandClicked(sender: UITapGestureRecognizer) {
         guard let height = mSpecsView?.mHeightToExpand else {
             return
         }
         if let isExpanded = mSpecsView?.mIsExpanded, isExpanded == true {
             mSpecsView?.contractView()
             mExpandIcon?.image = UIImage(named: "showmore")
-            //mExpandLabel?.text = "Show More"
+            mExpandLabel?.text = "Show More"
             //mScrollView.contentSize = CGSize(width: self.view.bounds.width, height: mScrollViewHeight)
             //let bottomOffset = CGPoint(x: 0, y: mScrollView.contentSize.height - mScrollView.bounds.size.height)
             //mScrollView.setContentOffset(bottomOffset, animated: true)
         } else {
             mSpecsView?.expandView()
             mExpandIcon?.image = UIImage(named: "showless")
-            //mExpandLabel?.text = "Show Less"
+            mExpandLabel?.text = "Show Less"
             //mScrollView.contentSize = CGSize(width: self.view.bounds.width, height: mScrollViewHeight)
             //let bottomOffset = CGPoint(x: 0, y: mScrollView.contentSize.height - mScrollView.bounds.size.height)
             //mScrollView.setContentOffset(bottomOffset, animated: true)
@@ -544,8 +562,14 @@ class Specifications : UIView {
             mSpecs?.append((title: "STYLE", line1: style.uppercased(), line2: nil))
         }
         if let width = product.mDisplayWidth, let length = product.mDisplayLength, let thickness = product.mThickness, !width.isEmpty, !length.isEmpty, !thickness.isEmpty {
-            let dimensions = width + " * " + length + " * " + thickness
+            let dimensions = width + " (W) \u{00D7} " + length + " (L) \u{00D7} " + thickness + " (TH)"
             mSpecs?.append((title: "DIMENSIONS", line1: dimensions.uppercased(), line2: nil))
+        }
+        if let wearLayer = product.mWearLayer, !wearLayer.isEmpty {
+            mSpecs?.append((title: "WEAR LAYER", line1: wearLayer.uppercased(), line2: nil))
+        }
+        if let availability = product.mAvailability, !availability.isEmpty {
+            mSpecs?.append((title: "AVAILABILITY", line1: availability.uppercased(), line2: nil))
         }
         if let finish = product.mFinishType, !finish.isEmpty {
             mSpecs?.append((title: "FINISH", line1: finish.uppercased(), line2: nil))
@@ -665,9 +689,14 @@ class Specifications : UIView {
                 titleLabel.translatesAutoresizingMaskIntoConstraints = false
                 self.addSubview(titleLabel)
                 
-                titleLabel.font = UIFont.boldSystemFont(ofSize: 13)
-                let titleLabelFontSize = UIFont.boldSystemFont(ofSize: 13).lineHeight
+                let titleFont = UIFont(name: "SFUIText-Regular", size: 12)
+                titleLabel.font = titleFont
+                guard let titleLabelFontSize = titleFont?.lineHeight else {
+                    return
+                }
                 titleLabel.textAlignment = .center
+                
+                titleLabel.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
                 
                 var titleTopConstraint : NSLayoutConstraint
                 
@@ -706,15 +735,15 @@ class Specifications : UIView {
                 
                 dataLine1Label.textAlignment = .center
                 
-                guard let dataLine1FontName = dataLine1Label.font?.fontName else {
-                    return
-                }
-                dataLine1Label.font = UIFont(name: dataLine1FontName, size: 12)
-                guard let dataLine1LabelFontSize = UIFont(name: dataLine1FontName, size: 12)?.lineHeight else {
+                let dataLine1Font = UIFont(name: "SFUIText-Light", size: 12)
+                dataLine1Label.font = dataLine1Font
+                guard let dataLine1LabelFontSize = dataLine1Font?.lineHeight else {
                     return
                 }
                 
-                let dataLine1TopConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .top, relatedBy: .equal, toItem: titleLabel, attribute: .bottom, multiplier: 1, constant: 8)
+                dataLine1Label.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+                
+                let dataLine1TopConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .top, relatedBy: .equal, toItem: titleLabel, attribute: .bottom, multiplier: 1, constant: 2)
                 let dataLine1HeightConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: dataLine1LabelFontSize)
                 let dataLine1WidthConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: width)
                 let dataLine1CenterConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
@@ -738,15 +767,15 @@ class Specifications : UIView {
                     
                     dataLine2Label.textAlignment = .center
                     
-                    guard let dataLine2FontName = dataLine2Label.font?.fontName else {
-                        return
-                    }
-                    dataLine2Label.font = UIFont(name: dataLine2FontName, size: 12)
-                    guard let dataLine2LabelFontSize = UIFont(name: dataLine1FontName, size: 12)?.lineHeight else {
+                    let dataLine2Font = UIFont(name: "SFUIText-Light", size: 12)
+                    dataLine2Label.font = dataLine2Font
+                    guard let dataLine2LabelFontSize = dataLine2Font?.lineHeight else {
                         return
                     }
                     
-                    let dataLine2TopConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .top, relatedBy: .equal, toItem: dataLine1Label, attribute: .bottom, multiplier: 1, constant: 8)
+                    dataLine2Label.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+                    
+                    let dataLine2TopConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .top, relatedBy: .equal, toItem: dataLine1Label, attribute: .bottom, multiplier: 1, constant: 2)
                     let dataLine2HeightConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: dataLine2LabelFontSize)
                     let dataLine2WidthConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: width)
                     let dataLine2CenterConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
@@ -815,7 +844,10 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
     func bindCellModel(products: [Product]?) {
         var carousel = ProductCarousel(products: products)
         mCarousel = carousel
-        mTitleLabel?.text = carousel.mTitle
+        guard let title = carousel.mTitle else {
+            return
+        }
+        mTitleLabel?.text = "Other colors in " + title
     }
     
     func initCollectionView() {
@@ -855,6 +887,9 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
     func initCarouselTitle(){
         mTitleLabel = UILabel()
         mTitleLabel?.translatesAutoresizingMaskIntoConstraints = false
+        
+        mTitleLabel?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         self.addSubview(mTitleLabel!)
         
@@ -951,10 +986,14 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         func initLabel(){
             mLabel = UILabel()
             //mLabel?.text = "TEST LABEL"
-            mLabel?.textColor = UIColor.red
+            mLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
             mLabel?.translatesAutoresizingMaskIntoConstraints = false
             
             self.contentView.addSubview(mLabel!)
+            
+            mLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
+            mLabel?.lineBreakMode = .byWordWrapping
+            mLabel?.numberOfLines = 0
             
             let titleLabelTopConstraint = NSLayoutConstraint(item: mLabel!, attribute: .top, relatedBy: .equal, toItem: mImageView, attribute: .bottom, multiplier: 1, constant: 0)
             let titleLabelLeadingConstraint = NSLayoutConstraint(item: mLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 0)

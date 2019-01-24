@@ -52,6 +52,10 @@
 		30BF48C421F2A4290066F335 /* FavoriteRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BF48C321F2A4290066F335 /* FavoriteRepository.swift */; };
 		30BF48C721F2C10D0066F335 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BF48C621F2C10D0066F335 /* FavoritesViewController.swift */; };
 		30BF48C921F578BE0066F335 /* ImageViewUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BF48C821F578BD0066F335 /* ImageViewUtil.swift */; };
+		30BF48CC21F7A9260066F335 /* SF-UI-Text-Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = 30BF48CB21F7A9230066F335 /* SF-UI-Text-Light.otf */; };
+		30BF48CE21F7A9360066F335 /* SF-UI-Text-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 30BF48CD21F7A9360066F335 /* SF-UI-Text-Regular.otf */; };
+		30BF48D021F7A93F0066F335 /* SF-UI-Text-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 30BF48CF21F7A93F0066F335 /* SF-UI-Text-Medium.otf */; };
+		30BF48D221F7A9470066F335 /* SF-UI-Text-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 30BF48D121F7A9460066F335 /* SF-UI-Text-Semibold.otf */; };
 		30E1F00D21A9FF7D00F6D9C8 /* DealerRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F00C21A9FF7D00F6D9C8 /* DealerRepository.swift */; };
 		30E1F00F21A9FFF100F6D9C8 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F00E21A9FFF100F6D9C8 /* AuthManager.swift */; };
 		30E1F01121AA069A00F6D9C8 /* ConfigRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F01021AA069A00F6D9C8 /* ConfigRepository.swift */; };
@@ -128,6 +132,10 @@
 		30BF48C321F2A4290066F335 /* FavoriteRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteRepository.swift; sourceTree = "<group>"; };
 		30BF48C621F2C10D0066F335 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
 		30BF48C821F578BD0066F335 /* ImageViewUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageViewUtil.swift; sourceTree = "<group>"; };
+		30BF48CB21F7A9230066F335 /* SF-UI-Text-Light.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-UI-Text-Light.otf"; sourceTree = "<group>"; };
+		30BF48CD21F7A9360066F335 /* SF-UI-Text-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-UI-Text-Regular.otf"; sourceTree = "<group>"; };
+		30BF48CF21F7A93F0066F335 /* SF-UI-Text-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-UI-Text-Medium.otf"; sourceTree = "<group>"; };
+		30BF48D121F7A9460066F335 /* SF-UI-Text-Semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-UI-Text-Semibold.otf"; sourceTree = "<group>"; };
 		30E1F00C21A9FF7D00F6D9C8 /* DealerRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealerRepository.swift; sourceTree = "<group>"; };
 		30E1F00E21A9FFF100F6D9C8 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
 		30E1F01021AA069A00F6D9C8 /* ConfigRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigRepository.swift; sourceTree = "<group>"; };
@@ -289,6 +297,7 @@
 		304FBA5221A9F77E00E36501 /* ProvenzaFloors */ = {
 			isa = PBXGroup;
 			children = (
+				30BF48CA21F7A8FC0066F335 /* Fonts */,
 				30E1F00B21A9FF4400F6D9C8 /* Data */,
 				304FBA6C21A9FD7400E36501 /* GoogleService-Info.plist */,
 				304FBA6521A9F83300E36501 /* Pages */,
@@ -341,6 +350,17 @@
 				30BF48C621F2C10D0066F335 /* FavoritesViewController.swift */,
 			);
 			path = Favorites;
+			sourceTree = "<group>";
+		};
+		30BF48CA21F7A8FC0066F335 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				30BF48D121F7A9460066F335 /* SF-UI-Text-Semibold.otf */,
+				30BF48CF21F7A93F0066F335 /* SF-UI-Text-Medium.otf */,
+				30BF48CD21F7A9360066F335 /* SF-UI-Text-Regular.otf */,
+				30BF48CB21F7A9230066F335 /* SF-UI-Text-Light.otf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		30E1F00B21A9FF4400F6D9C8 /* Data */ = {
@@ -512,9 +532,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				30BF48D221F7A9470066F335 /* SF-UI-Text-Semibold.otf in Resources */,
+				30BF48CC21F7A9260066F335 /* SF-UI-Text-Light.otf in Resources */,
 				304FBA5E21A9F78200E36501 /* LaunchScreen.storyboard in Resources */,
+				30BF48CE21F7A9360066F335 /* SF-UI-Text-Regular.otf in Resources */,
 				304FBA6D21A9FD7400E36501 /* GoogleService-Info.plist in Resources */,
 				304FBA5B21A9F78200E36501 /* Assets.xcassets in Resources */,
+				30BF48D021F7A93F0066F335 /* SF-UI-Text-Medium.otf in Resources */,
 				304FBA5921A9F77E00E36501 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

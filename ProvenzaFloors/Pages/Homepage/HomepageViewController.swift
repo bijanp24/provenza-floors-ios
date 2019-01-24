@@ -18,10 +18,13 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
     
     override func viewDidLoad() {
         initHomePage()
+        let logo = UIImage(named: "provenza-logo_74x25")
+        let imageView = UIImageView(image:logo)
+        self.navigationItem.titleView = imageView
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        self.navigationController?.setNavigationBarHidden(true, animated: true)
+        self.navigationController?.setNavigationBarHidden(false, animated: true)
     }
  
     func initHomePage() {

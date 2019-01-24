@@ -9,21 +9,63 @@
 import Foundation
 import UIKit
 
-class FavoritesViewController : BaseViewController, UITableViewDelegate, UITableViewDataSource {
+class FavoritesViewController : BaseViewController, UITableViewDelegate, UITableViewDataSource, IconClickListener {
     
 
     @IBOutlet weak var mFavoritesTableView: UITableView!
     
     var mFavorites : [Product]?
     
+    var mNoFavoritesLabel : UILabel?
+    var mNoFavoritesLabelConstraints : [NSLayoutConstraint]?
+    
     override func viewDidLoad() {
         initFavoritesTableView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        self.navigationController?.setNavigationBarHidden(true, animated: true)
+        self.navigationController?.setNavigationBarHidden(false, animated: true)
+        self.title = "Your Favorites"
         mFavorites = FavoriteManager.getInstance()?.mFavorites
         mFavoritesTableView?.reloadData()
+        
+        if let favorites = mFavorites, favorites.count > 0 {
+            removeNoFavoritesLabel()
+        } else {
+            initNoFavoritesLabel()
+        }
+        
+    }
+    
+    func initNoFavoritesLabel() {
+        
+        mNoFavoritesLabel = UILabel()
+        mNoFavoritesLabel?.translatesAutoresizingMaskIntoConstraints = false
+        self.view.addSubview(mNoFavoritesLabel!)
+        
+        mNoFavoritesLabel?.font = UIFont(name: "SFUIText-Regular", size: 12)
+        mNoFavoritesLabel?.text = "You haven't saved any favorites yet."
+        mNoFavoritesLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+        
+        let centerXConstraint = NSLayoutConstraint(item: mNoFavoritesLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.view, attribute: .centerX, multiplier: 1, constant: 0)
+        let centerYConstraint = NSLayoutConstraint(item: mNoFavoritesLabel!, attribute: .centerY, relatedBy: .equal, toItem: self.view, attribute: .centerY, multiplier: 1, constant: 0)
+        
+        mNoFavoritesLabelConstraints = [NSLayoutConstraint]()
+        mNoFavoritesLabelConstraints?.append(centerXConstraint)
+        mNoFavoritesLabelConstraints?.append(centerYConstraint)
+        
+        self.view.addConstraints([centerXConstraint, centerYConstraint])
+        
+    }
+    
+    func removeNoFavoritesLabel() {
+        mNoFavoritesLabel?.removeFromSuperview()
+        guard let constraints = mNoFavoritesLabelConstraints else {
+            return
+        }
+        for constraint in constraints {
+            self.view.removeConstraint(constraint)
+        }
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -41,6 +83,7 @@ class FavoritesViewController : BaseViewController, UITableViewDelegate, UITable
         }
         
         favoriteCell.bindFavorite(favorite: mFavorites?[indexPath.row])
+        favoriteCell.mIconClickListener = self
         return favoriteCell
         
     }
@@ -66,20 +109,55 @@ class FavoritesViewController : BaseViewController, UITableViewDelegate, UITable
         return self.navigationController
     }
     
+    func onShareIconClicked(image: UIImage?){
+        guard let shareImage = image else {
+            return
+        }
+        let controller = UIActivityViewController(activityItems: [shareImage], applicationActivities: nil)
+        controller.popoverPresentationController?.sourceView = self.view
+        self.present(controller, animated: true, completion: nil)
+    }
+    
+    func onRemoveClicked(product: Product?) {
+        let alert = UIAlertController(title: "Remove from Favorites?", message: "Are you sure you want to remove this product from your favorites list?", preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "Yes", style: .default, handler: { action in
+            FavoriteManager.getInstance()?.removeFavorite(product: product)
+            self.mFavorites = FavoriteManager.getInstance()?.mFavorites
+            self.mFavoritesTableView?.reloadData()
+            if let favorites = self.mFavorites, favorites.count > 0 {
+                self.removeNoFavoritesLabel()
+            } else {
+                self.initNoFavoritesLabel()
+            }
+        }))
+        alert.addAction(UIAlertAction(title: "No", style: .cancel, handler: nil))
+        
+        self.present(alert, animated: true)
+    }
+    
 }
 
 class FavoritesCell : UITableViewCell {
     
     var mFavorite : Product?
     var mImageView : UIImageView?
+    var mFavoriteIcon : UIImageView?
+    var mShareIcon : UIImageView?
+    var mTrashCanIcon : UIImageView?
+    var mIconClickListener : IconClickListener?
+    
     var mTitleLabel : UILabel?
     var mSkuLabel : UILabel?
+    var mCollectionLabel : UILabel?
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         self.selectionStyle = .none
         initImage()
+        initIcons()
         initLabels()
+        initCellHeight()
     }
     
     required init?(coder aDecoder: NSCoder) {
@@ -93,7 +171,10 @@ class FavoritesCell : UITableViewCell {
         mFavorite = favoritedProduct
         
         mTitleLabel?.text = mFavorite?.mColorDisplayName
-        mSkuLabel?.text = mFavorite?.mSKU
+        guard let collection = mFavorite?.mCollection else {
+            return
+        }
+        mCollectionLabel?.text = collection + " Collection"
         
         guard let fileName = mFavorite?.mFileName else {
             return
@@ -105,19 +186,70 @@ class FavoritesCell : UITableViewCell {
         mImageView?.image = UIImage(data: data)
     }
     
+    func initCellHeight() {
+        let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mFavoriteIcon!, attribute: .bottom, multiplier: 1, constant: 0)
+        self.contentView.addConstraint(cellBottomEdgeConstraint)
+    }
+    
     func initImage() {
         
         mImageView = UIImageView()
         mImageView?.translatesAutoresizingMaskIntoConstraints = false
         self.contentView.addSubview(mImageView!)
         
+        mImageView?.isUserInteractionEnabled = true
+        let imageViewGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onImageViewTapped))
+        mImageView?.addGestureRecognizer(imageViewGestureTapRecognizer)
+        
         let imageViewTopConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 8)
         let imageViewLeadingConstraint = NSLayoutConstraint(item: mImageView!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
         let imageViewHeightConstraint = NSLayoutConstraint(item: mImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 128)
         let imageViewWidthConstraint = NSLayoutConstraint(item: mImageView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101)
-        let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mImageView!, attribute: .bottom, multiplier: 1, constant: 0)
         
-        self.contentView.addConstraints([imageViewTopConstraint, imageViewLeadingConstraint, imageViewHeightConstraint, imageViewWidthConstraint, cellBottomEdgeConstraint])
+        
+        self.contentView.addConstraints([imageViewTopConstraint, imageViewLeadingConstraint, imageViewHeightConstraint, imageViewWidthConstraint])
+    }
+    
+    func initIcons() {
+        
+        mFavoriteIcon = UIImageView()
+        mFavoriteIcon?.translatesAutoresizingMaskIntoConstraints = false
+        self.contentView.addSubview(mFavoriteIcon!)
+        mFavoriteIcon?.image = UIImage(named: "favoriteselected")
+        
+        let favoriteIconTopConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .top, relatedBy: .equal, toItem: mImageView, attribute: .bottom, multiplier: 1, constant: 8)
+        let favoriteIconLeadingConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 14)
+        
+        self.contentView.addConstraints([favoriteIconTopConstraint, favoriteIconLeadingConstraint])
+        
+        mShareIcon = UIImageView()
+        mShareIcon?.translatesAutoresizingMaskIntoConstraints = false
+        self.contentView.addSubview(mShareIcon!)
+        mShareIcon?.image = UIImage(named: "share")
+        
+        mShareIcon?.isUserInteractionEnabled = true
+        let shareGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onShareIconTapped))
+        mShareIcon?.addGestureRecognizer(shareGestureTapRecognizer)
+        
+        let shareIconTopConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .top, relatedBy: .equal, toItem: mImageView, attribute: .bottom, multiplier: 1, constant: 8)
+        let shareIconLeadingConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mFavoriteIcon, attribute: .trailing, multiplier: 1, constant: 10)
+        
+        self.contentView.addConstraints([shareIconTopConstraint, shareIconLeadingConstraint])
+        
+        mTrashCanIcon = UIImageView()
+        mTrashCanIcon?.translatesAutoresizingMaskIntoConstraints = false
+        self.contentView.addSubview(mTrashCanIcon!)
+        mTrashCanIcon?.image = UIImage(named: "remove")
+        
+        mTrashCanIcon?.isUserInteractionEnabled = true
+        let removeGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onRemoveIconTapped))
+        mTrashCanIcon?.addGestureRecognizer(removeGestureTapRecognizer)
+        
+        let trashCanIconTopConstraint = NSLayoutConstraint(item: mTrashCanIcon!, attribute: .top, relatedBy: .equal, toItem: mImageView, attribute: .bottom, multiplier: 1, constant: 8)
+        let trashCanIconLeadingConstraint = NSLayoutConstraint(item: mTrashCanIcon!, attribute: .leading, relatedBy: .equal, toItem: mShareIcon, attribute: .trailing, multiplier: 1, constant: 10)
+        
+        self.contentView.addConstraints([trashCanIconTopConstraint, trashCanIconLeadingConstraint])
+        
     }
     
     func initLabels() {
@@ -125,19 +257,25 @@ class FavoritesCell : UITableViewCell {
         mTitleLabel?.translatesAutoresizingMaskIntoConstraints = false
         self.contentView.addSubview(mTitleLabel!)
         
-        let titleLabelTopConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 8)
+        mTitleLabel?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+        
+        let titleLabelCenterYConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .centerY, multiplier: 1, constant: -4)
         let titleLabelLeadingConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .leading, relatedBy: .equal, toItem: mImageView, attribute: .trailing, multiplier: 1, constant: 24)
         
-        self.contentView.addConstraints([titleLabelTopConstraint, titleLabelLeadingConstraint])
+        self.contentView.addConstraints([titleLabelCenterYConstraint, titleLabelLeadingConstraint])
         
-        mSkuLabel = UILabel()
-        mSkuLabel?.translatesAutoresizingMaskIntoConstraints = false
-        self.contentView.addSubview(mSkuLabel!)
+        mCollectionLabel = UILabel()
+        mCollectionLabel?.translatesAutoresizingMaskIntoConstraints = false
+        self.contentView.addSubview(mCollectionLabel!)
         
-        let skuLabelTopConstraint = NSLayoutConstraint(item: mSkuLabel!, attribute: .top, relatedBy: .equal, toItem: mTitleLabel!, attribute: .bottom, multiplier: 1, constant: 8)
-        let skuLabelLeadingConstraint = NSLayoutConstraint(item: mSkuLabel!, attribute: .leading, relatedBy: .equal, toItem: mImageView, attribute: .trailing, multiplier: 1, constant: 24)
+        mCollectionLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
+        mCollectionLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
-        self.contentView.addConstraints([skuLabelTopConstraint, skuLabelLeadingConstraint])
+        let collectionLabelTopConstraint = NSLayoutConstraint(item: mCollectionLabel!, attribute: .top, relatedBy: .equal, toItem: mTitleLabel!, attribute: .bottom, multiplier: 1, constant: 2)
+        let collectionLabelLeadingConstraint = NSLayoutConstraint(item: mCollectionLabel!, attribute: .leading, relatedBy: .equal, toItem: mImageView, attribute: .trailing, multiplier: 1, constant: 24)
+        
+        self.contentView.addConstraints([collectionLabelTopConstraint, collectionLabelLeadingConstraint])
         
     }
     
@@ -162,5 +300,29 @@ class FavoritesCell : UITableViewCell {
         }
     }
     
+    @objc func onShareIconTapped(sender: UITapGestureRecognizer) {
+        guard let image = mImageView?.image else {
+            return
+        }
+        mIconClickListener?.onShareIconClicked(image: image)
+    }
     
+    @objc func onRemoveIconTapped(sender: UITapGestureRecognizer) {
+        mIconClickListener?.onRemoveClicked(product: mFavorite)
+    }
+    
+    @objc func onImageViewTapped(sender: UITapGestureRecognizer) {
+        //"pf://productViewController?sku=PRO2300"
+        guard let sku = mFavorite?.mSKU else {
+            return
+        }
+        let actionUrl = "pf://productViewController?sku=" + sku
+        NavigationManager.getInstance()?.handleNavigationAction(actionUrl: actionUrl)
+    }
+}
+
+protocol IconClickListener {
+    func onShareIconClicked(image: UIImage?)
+    
+    func onRemoveClicked(product: Product?)
 }

@@ -46,7 +46,7 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
     func initCollectionView(){
         let collectionViewFlowLayout = UICollectionViewFlowLayout()
         collectionViewFlowLayout.scrollDirection = .horizontal
-        collectionViewFlowLayout.itemSize = CGSize(width: 101, height: 146)
+        collectionViewFlowLayout.itemSize = CGSize(width: 101, height: 166)
         collectionViewFlowLayout.minimumInteritemSpacing = 9
         collectionViewFlowLayout.minimumLineSpacing = 9
         let debugFrame = self.contentView.frame
@@ -60,8 +60,8 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         
         let collectionViewLeadingConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 14)
         let collectionViewTrailingConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: -14)
-        let collectionViewTopConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .top, relatedBy: .equal, toItem: mTitleLabel!, attribute: .bottom, multiplier: 1, constant: 14)
-        let collectionViewHeightConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 146)
+        let collectionViewTopConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .top, relatedBy: .equal, toItem: mTitleLabel!, attribute: .bottom, multiplier: 1, constant: 11)
+        let collectionViewHeightConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 166)
         
         self.contentView.addConstraints([collectionViewLeadingConstraint, collectionViewTrailingConstraint, collectionViewTopConstraint, collectionViewHeightConstraint])
         
@@ -89,6 +89,9 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         
         self.contentView.addSubview(mSelectAllLabel!)
         
+        mSelectAllLabel?.font = UIFont(name: "SFUIText-Light", size: 10)
+        mSelectAllLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+        
         let actionButtonTrailingConstraint = NSLayoutConstraint(item: mSelectAllLabel!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: -8)
         let actionButtonTopConstraint = NSLayoutConstraint(item: mSelectAllLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 8)
         
@@ -101,6 +104,9 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         mTitleLabel?.translatesAutoresizingMaskIntoConstraints = false
         
         self.contentView.addSubview(mTitleLabel!)
+        
+        mTitleLabel?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         let titleLabelLeadingConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
         let titleLabelTopConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 8)
@@ -232,10 +238,14 @@ class CarouselCollectionCell : UICollectionViewCell {
     func initLabel(){
         mLabel = UILabel()
         //mLabel?.text = "TEST LABEL"
-        mLabel?.textColor = UIColor.red
+        mLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         mLabel?.translatesAutoresizingMaskIntoConstraints = false
         
         self.contentView.addSubview(mLabel!)
+        
+        mLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
+        mLabel?.lineBreakMode = .byWordWrapping
+        mLabel?.numberOfLines = 0
         
         let titleLabelTopConstraint = NSLayoutConstraint(item: mLabel!, attribute: .top, relatedBy: .equal, toItem: mImageView, attribute: .bottom, multiplier: 1, constant: 0)
         let titleLabelLeadingConstraint = NSLayoutConstraint(item: mLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 0)

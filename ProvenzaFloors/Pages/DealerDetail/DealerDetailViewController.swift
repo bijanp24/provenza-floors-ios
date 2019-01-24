@@ -51,6 +51,10 @@ class DealerDetailViewController : BaseViewController, DealerDetailView, UITable
             dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: false)
         }
         
+        dealerDetailCell.preservesSuperviewLayoutMargins = false
+        dealerDetailCell.separatorInset = UIEdgeInsets.zero
+        dealerDetailCell.layoutMargins = UIEdgeInsets.zero
+        
         return dealerDetailCell
     }
     

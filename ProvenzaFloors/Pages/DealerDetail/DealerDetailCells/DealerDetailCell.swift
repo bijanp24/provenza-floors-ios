@@ -17,12 +17,18 @@ class DealerDetailCell : UITableViewCell {
     var mDealerNameLabel: UILabel?
     var mAddressLabel: UILabel?
     var mPhoneLabel: UILabel?
+    var mNearbyRetailersLabel: UILabel?
+    var mDealerSelectedIcon: UIImageView?
     var mFacebookImageView: UIImageView?
     var mDirectionsImageView: UIImageView?
     var mPhoneImageView: UIImageView?
     var mWebsiteImageView: UIImageView?
     var mImageViewArray: [UIImageView]?
     var mConstraints: [NSLayoutConstraint]?
+    
+    var mDealerSelectedIconConstraints: [NSLayoutConstraint]?
+    var mNearbyRetailersLabelConstraints: [NSLayoutConstraint]?
+    var mCellBottomConstraint : NSLayoutConstraint?
     
     /*
     func bindCellModel(dealer: Dealer?) {
@@ -35,14 +41,16 @@ class DealerDetailCell : UITableViewCell {
     func bindCellModel(dealer: Dealer?, isSelected: Bool?) {
         mDealer = dealer
         mIsSelected = isSelected
-        if let dealerIsSelected = mIsSelected {
-            initBackgroundColor(isSelected: dealerIsSelected)
-        }
+        
         mDealerNameLabel?.text = dealer?.mBusinessName
         initAddress(dealer: dealer)
         mPhoneLabel?.text = dealer?.mPhone
         initImageViewArray()
         initImageViewConstraints()
+        if let dealerIsSelected = mIsSelected {
+            initSelectedIcon(isSelected: dealerIsSelected)
+            initNearbyRetailersLabel(isSelected: dealerIsSelected)
+        }
         initCellHeight()
     }
     
@@ -79,13 +87,12 @@ class DealerDetailCell : UITableViewCell {
         self.contentView.addSubview(mDealerNameLabel!)
         
         //let titleLabelLeadingConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
-        let titleLabelTopConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 8)
+        let titleLabelTopConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 12)
         let titleLabelCenterConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
-        guard let dealerNameFontName = mDealerNameLabel?.font?.fontName else {
-            return
-        }
-        mDealerNameLabel?.font = UIFont(name: dealerNameFontName, size: 14)
+        let dealerNameFont = UIFont(name: "SFUIText-Regular", size: 14)
+        mDealerNameLabel?.font = dealerNameFont
+        mDealerNameLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         self.contentView.addConstraints([titleLabelTopConstraint, titleLabelCenterConstraint])
         
@@ -95,13 +102,12 @@ class DealerDetailCell : UITableViewCell {
         self.contentView.addSubview(mAddressLabel!)
         
         //let addressLabelLeadingConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
-        let addressLabelTopConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .top, relatedBy: .equal, toItem: mDealerNameLabel, attribute: .bottom, multiplier: 1, constant: 8)
+        let addressLabelTopConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .top, relatedBy: .equal, toItem: mDealerNameLabel, attribute: .bottom, multiplier: 1, constant: 2)
         let addressLabelCenterConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
-        guard let addressFontName = mAddressLabel?.font?.fontName else {
-            return
-        }
-        mAddressLabel?.font = UIFont(name: addressFontName, size: 12)
+        let addressFont = UIFont(name: "SFUIText-Light", size: 12)
+        mAddressLabel?.font = addressFont
+        mAddressLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         self.contentView.addConstraints([addressLabelTopConstraint, addressLabelCenterConstraint])
         
@@ -114,10 +120,9 @@ class DealerDetailCell : UITableViewCell {
         let phoneLabelTopConstraint = NSLayoutConstraint(item: mPhoneLabel!, attribute: .top, relatedBy: .equal, toItem: mAddressLabel, attribute: .bottom, multiplier: 1, constant: 8)
         let phoneLabelCenterConstraint = NSLayoutConstraint(item: mPhoneLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
-        guard let phoneFontName = mPhoneLabel?.font?.fontName else {
-            return
-        }
-        mPhoneLabel?.font = UIFont(name: phoneFontName, size: 12)
+        let phoneFont = UIFont(name: "SFUIText-Regular", size: 12)
+        mPhoneLabel?.font = phoneFont
+        mPhoneLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         self.contentView.addConstraints([phoneLabelTopConstraint, phoneLabelCenterConstraint])
         
@@ -213,13 +218,13 @@ class DealerDetailCell : UITableViewCell {
         } else if (mImageViewArray?.count == 2) {
             
             let firstImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let firstImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .trailing, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .leading, multiplier: 1, constant: -4)
+            let firstImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .trailing, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .leading, multiplier: 1, constant: -10)
             self.contentView.addConstraints([firstImageTopConstraint, firstImageTrailingConstraint])
             mConstraints?.append(firstImageTopConstraint)
             mConstraints?.append(firstImageTrailingConstraint)
             
             let secondImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[1], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let secondImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[1], attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 4)
+            let secondImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[1], attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 5)
             self.contentView.addConstraints([secondImageTopConstraint, secondImageTrailingConstraint])
             mConstraints?.append(secondImageTopConstraint)
             mConstraints?.append(secondImageTrailingConstraint)
@@ -227,7 +232,7 @@ class DealerDetailCell : UITableViewCell {
         } else if (mImageViewArray?.count == 3) {
             
             let firstImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let firstImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .trailing, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .leading, multiplier: 1, constant: -4)
+            let firstImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .trailing, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .leading, multiplier: 1, constant: -10)
             self.contentView.addConstraints([firstImageTopConstraint, firstImageTrailingConstraint])
             mConstraints?.append(firstImageTopConstraint)
             mConstraints?.append(firstImageTrailingConstraint)
@@ -239,7 +244,7 @@ class DealerDetailCell : UITableViewCell {
             mConstraints?.append(secondImageTrailingConstraint)
             
             let thirdImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[2], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let thirdImageLeadingConstraint = NSLayoutConstraint(item: mImageViewArray?[2], attribute: .leading, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .trailing, multiplier: 1, constant: 8)
+            let thirdImageLeadingConstraint = NSLayoutConstraint(item: mImageViewArray?[2], attribute: .leading, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .trailing, multiplier: 1, constant: 10)
             self.contentView.addConstraints([thirdImageTopConstraint, thirdImageLeadingConstraint])
             mConstraints?.append(thirdImageTopConstraint)
             mConstraints?.append(thirdImageLeadingConstraint)
@@ -247,25 +252,25 @@ class DealerDetailCell : UITableViewCell {
         } else if (mImageViewArray?.count == 4) {
             
             let firstImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let firstImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .trailing, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .leading, multiplier: 1, constant: -4)
+            let firstImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[0], attribute: .trailing, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .leading, multiplier: 1, constant: -10)
             self.contentView.addConstraints([firstImageTopConstraint, firstImageTrailingConstraint])
             mConstraints?.append(firstImageTopConstraint)
             mConstraints?.append(firstImageTrailingConstraint)
             
             let secondImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[1], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let secondImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[1], attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: -4)
+            let secondImageTrailingConstraint = NSLayoutConstraint(item: mImageViewArray?[1], attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: -5)
             self.contentView.addConstraints([secondImageTopConstraint, secondImageTrailingConstraint])
             mConstraints?.append(secondImageTopConstraint)
             mConstraints?.append(secondImageTrailingConstraint)
             
             let thirdImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[2], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let thirdImageLeadingConstraint = NSLayoutConstraint(item: mImageViewArray?[2], attribute: .leading, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .trailing, multiplier: 1, constant: 8)
+            let thirdImageLeadingConstraint = NSLayoutConstraint(item: mImageViewArray?[2], attribute: .leading, relatedBy: .equal, toItem: mImageViewArray?[1], attribute: .trailing, multiplier: 1, constant: 10)
             self.contentView.addConstraints([thirdImageTopConstraint, thirdImageLeadingConstraint])
             mConstraints?.append(thirdImageTopConstraint)
             mConstraints?.append(thirdImageLeadingConstraint)
             
             let fourthImageTopConstraint = NSLayoutConstraint(item: mImageViewArray?[3], attribute: .top, relatedBy: .equal, toItem: mPhoneLabel, attribute: .bottom, multiplier: 1, constant: 8)
-            let fourthImageLeadingConstraint = NSLayoutConstraint(item: mImageViewArray?[3], attribute: .leading, relatedBy: .equal, toItem: mImageViewArray?[2], attribute: .trailing, multiplier: 1, constant: 8)
+            let fourthImageLeadingConstraint = NSLayoutConstraint(item: mImageViewArray?[3], attribute: .leading, relatedBy: .equal, toItem: mImageViewArray?[2], attribute: .trailing, multiplier: 1, constant: 10)
             self.contentView.addConstraints([fourthImageTopConstraint, fourthImageLeadingConstraint])
             mConstraints?.append(fourthImageTopConstraint)
             mConstraints?.append(fourthImageLeadingConstraint)
@@ -274,13 +279,106 @@ class DealerDetailCell : UITableViewCell {
     
     func initCellHeight() {
         
-        if (mImageViewArray?.count == 0) {
-            let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mPhoneLabel!, attribute: .bottom, multiplier: 1, constant: 8)
+        if let currentConstraint = mCellBottomConstraint {
+            self.contentView.removeConstraint(currentConstraint)
+        }
+        
+        if let isSelected = mIsSelected, isSelected == true {
+            let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mNearbyRetailersLabel!, attribute: .bottom, multiplier: 1, constant: 8)
+            mCellBottomConstraint = cellBottomEdgeConstraint
             self.contentView.addConstraint(cellBottomEdgeConstraint)
         } else {
-            let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mImageViewArray?[0], attribute: .bottom, multiplier: 1, constant: 8)
-            self.contentView.addConstraint(cellBottomEdgeConstraint)
+            if (mImageViewArray?.count == 0) {
+                let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mPhoneLabel!, attribute: .bottom, multiplier: 1, constant: 8)
+                mCellBottomConstraint = cellBottomEdgeConstraint
+                self.contentView.addConstraint(cellBottomEdgeConstraint)
+            } else {
+                let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mImageViewArray?[0], attribute: .bottom, multiplier: 1, constant: 8)
+                mCellBottomConstraint = cellBottomEdgeConstraint
+                self.contentView.addConstraint(cellBottomEdgeConstraint)
+            }
         }
+        
+    }
+    
+    func initSelectedIcon(isSelected: Bool) {
+        if (isSelected) {
+            
+            mDealerSelectedIcon = UIImageView()
+            mDealerSelectedIcon?.translatesAutoresizingMaskIntoConstraints = false
+            self.contentView.addSubview(mDealerSelectedIcon!)
+            mDealerSelectedIcon?.image = UIImage(named: "selectedretailer")
+            
+            let dealerSelectedIconTopConstraint = NSLayoutConstraint(item: mDealerSelectedIcon!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 4)
+            let dealerSelectedIconTrailingConstraint = NSLayoutConstraint(item: mDealerSelectedIcon!, attribute: .trailing, relatedBy: .equal, toItem: mDealerNameLabel!, attribute: .leading, multiplier: 1, constant: -10)
+            
+            self.contentView.addConstraints([dealerSelectedIconTopConstraint, dealerSelectedIconTrailingConstraint])
+            mDealerSelectedIconConstraints = [NSLayoutConstraint]()
+            mDealerSelectedIconConstraints?.append(dealerSelectedIconTopConstraint)
+            mDealerSelectedIconConstraints?.append(dealerSelectedIconTrailingConstraint)
+            
+        } else {
+            
+            mDealerSelectedIcon?.removeFromSuperview()
+            mDealerSelectedIcon = nil
+            
+            guard let constraints = mDealerSelectedIconConstraints else {
+                return
+            }
+            
+            for constraint in constraints {
+                self.contentView.removeConstraint(constraint)
+            }
+        }
+    }
+    
+    func initNearbyRetailersLabel(isSelected: Bool) {
+        
+        if (isSelected) {
+            
+            mNearbyRetailersLabel = UILabel()
+            mNearbyRetailersLabel?.translatesAutoresizingMaskIntoConstraints = false
+            
+            self.contentView.addSubview(mNearbyRetailersLabel!)
+            
+            mNearbyRetailersLabelConstraints = [NSLayoutConstraint]()
+            
+            if (mImageViewArray?.count == 0) {
+                let nearbyLabelTopConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .top, relatedBy: .equal, toItem: mPhoneLabel!, attribute: .bottom, multiplier: 1, constant: 8)
+                mNearbyRetailersLabelConstraints?.append(nearbyLabelTopConstraint)
+                self.contentView.addConstraint(nearbyLabelTopConstraint)
+            } else {
+                let nearbyLabelTopConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .top, relatedBy: .equal, toItem: mImageViewArray?[0], attribute: .bottom, multiplier: 1, constant: 8)
+                mNearbyRetailersLabelConstraints?.append(nearbyLabelTopConstraint)
+                self.contentView.addConstraint(nearbyLabelTopConstraint)
+            }
+            
+            //let titleLabelLeadingConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
+            let nearbyLabelCenterConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
+            
+            let nearbyRetailersFont = UIFont(name: "SFUIText-Light", size: 10)
+            mNearbyRetailersLabel?.font = nearbyRetailersFont
+            mNearbyRetailersLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+            mNearbyRetailersLabel?.text = "Other retailers nearby"
+            
+            self.contentView.addConstraint(nearbyLabelCenterConstraint)
+            mNearbyRetailersLabelConstraints?.append(nearbyLabelCenterConstraint)
+            
+        } else {
+            
+            mNearbyRetailersLabel?.removeFromSuperview()
+            mNearbyRetailersLabel = nil
+            
+            guard let constraints = mNearbyRetailersLabelConstraints else {
+                return
+            }
+            
+            for constraint in constraints {
+                self.contentView.removeConstraint(constraint)
+            }
+            
+        }
+
     }
     
     func initBackgroundColor(isSelected: Bool) {

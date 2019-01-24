@@ -19,7 +19,10 @@ class CollectionViewController : BaseViewController, UICollectionViewDelegate, U
             return
         }
         let flooringType = extras["flooringtype"] as? String
-        self.title = ""
+        guard let type = flooringType else {
+            return
+        }
+        self.title = "Showing All " + type + " Collections"
         
         mCollectionItems = HomepageManager.getInstance()?.getHomepageCellsByTitle(title: flooringType)
         
@@ -61,7 +64,7 @@ class CollectionViewController : BaseViewController, UICollectionViewDelegate, U
     func initCollectionView() {
         let collectionViewFlowLayout = UICollectionViewFlowLayout()
         collectionViewFlowLayout.scrollDirection = .vertical
-        collectionViewFlowLayout.itemSize = CGSize(width: 112, height: 160)
+        collectionViewFlowLayout.itemSize = CGSize(width: 112, height: 182)
         collectionViewFlowLayout.minimumInteritemSpacing = 9
         collectionViewFlowLayout.minimumLineSpacing = 9
        
@@ -77,7 +80,7 @@ class CollectionViewController : BaseViewController, UICollectionViewDelegate, U
         let collectionViewTrailingConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .trailing, relatedBy: .equal, toItem: self.view, attribute: .trailing, multiplier: 1, constant: -28)
         let collectionViewTopConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .top, relatedBy: .equal, toItem: self.topLayoutGuide, attribute: .bottom, multiplier: 1, constant: 28)
         //let collectionViewHeightConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 128)
-        let collectionViewBottomConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .bottom, relatedBy: .equal, toItem: self.bottomLayoutGuide, attribute: .top, multiplier: 1, constant: -28)
+        let collectionViewBottomConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .bottom, relatedBy: .equal, toItem: self.bottomLayoutGuide, attribute: .top, multiplier: 1, constant: 0)
         
         self.view.addConstraints([collectionViewLeadingConstraint, collectionViewTrailingConstraint, collectionViewTopConstraint, collectionViewBottomConstraint])
         
@@ -139,8 +142,12 @@ class CollectionViewController : BaseViewController, UICollectionViewDelegate, U
         func initLabel(){
             mLabel = UILabel()
             //mLabel?.text = "TEST LABEL"
-            mLabel?.textColor = UIColor.red
+            mLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
             mLabel?.translatesAutoresizingMaskIntoConstraints = false
+            
+            mLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
+            mLabel?.lineBreakMode = .byWordWrapping
+            mLabel?.numberOfLines = 0
             
             self.contentView.addSubview(mLabel!)
             

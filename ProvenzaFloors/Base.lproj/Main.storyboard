@@ -10,7 +10,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Dealer Map-->
+        <!--Retailers-->
         <scene sceneID="Y9z-1j-4wU">
             <objects>
                 <viewController id="YWa-pP-nJt" customClass="DealerViewController" customModule="ProvenzaFloors" customModuleProvider="target" sceneMemberID="viewController">
@@ -33,7 +33,7 @@
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="vOC-ac-UKO"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Dealer Map" id="Enn-XS-sK0">
+                    <navigationItem key="navigationItem" title="Retailers" id="Enn-XS-sK0">
                         <barButtonItem key="leftBarButtonItem" style="plain" id="sFR-Cy-P0I">
                             <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" borderStyle="roundedRect" textAlignment="center" minimumFontSize="17" id="ZiC-gQ-KUS">
                                 <rect key="frame" x="16" y="7" width="130" height="30"/>
@@ -253,11 +253,11 @@
             </objects>
             <point key="canvasLocation" x="173.59999999999999" y="-1135.6821589205399"/>
         </scene>
-        <!--Dealers-->
+        <!--Retailers-->
         <scene sceneID="a15-yx-diV">
             <objects>
                 <navigationController storyboardIdentifier="dealerViewController" automaticallyAdjustsScrollViewInsets="NO" id="Kui-34-zzJ" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Dealers" image="retailers" id="m0w-sm-zz3"/>
+                    <tabBarItem key="tabBarItem" title="Retailers" image="retailers" id="m0w-sm-zz3"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="IH3-bq-vqk">
                         <rect key="frame" x="0.0" y="20" width="375" height="44"/>
@@ -272,11 +272,11 @@
             </objects>
             <point key="canvasLocation" x="173.59999999999999" y="-393.55322338830587"/>
         </scene>
-        <!--Homepage-->
+        <!--Home-->
         <scene sceneID="3X5-Ee-RpM">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="lnD-8q-cqk" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Homepage" image="home" id="vVR-3U-NtC"/>
+                    <tabBarItem key="tabBarItem" title="Home" image="home" id="vVR-3U-NtC"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="y6r-RO-EvC">
                         <rect key="frame" x="0.0" y="20" width="375" height="44"/>

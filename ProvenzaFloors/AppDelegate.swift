@@ -20,6 +20,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Override point for customization after application launch.
         FirebaseApp.configure()
         GMSServices.provideAPIKey("AIzaSyCNyYX6If51MqqbwwDkNS5weAj5zVAvZa4")
+        
+        let navigationBarAttributes = [NSAttributedString.Key.font: UIFont(name: "SFUIText-Light", size: 14)!]
+        let barButtonItemAttributes = [NSAttributedString.Key.font: UIFont(name: "SFUIText-Regular", size: 14)!]
+        UINavigationBar.appearance().titleTextAttributes = navigationBarAttributes
+        
+        UIBarButtonItem.appearance().setTitleTextAttributes(barButtonItemAttributes, for: .normal)
+        
         return true
     }
 
@@ -51,3 +58,4 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 }
 
+//Family: SF UI Text Font names: ["SFUIText-Medium", "SFUIText-Light", "SFUIText-Regular", "SFUIText-Semibold"]

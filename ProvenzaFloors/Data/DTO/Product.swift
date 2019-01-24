@@ -33,6 +33,8 @@ class Product {
     let THICKNESS_JSON_NODE = "thickness"
     let INSTALL_TYPE_JSON_NODE = "installtype"
     let CONSTRUCTION_TYPE_JSON_NODE = "constructiontype"
+    let AVAILABILITY_JSON_NODE = "availability"
+    let WEAR_LAYER_JSON_NODE = "wearlayer"
 
     
     var mID: String?
@@ -58,6 +60,8 @@ class Product {
     var mThickness: String?
     var mInstallType: String?
     var mConstructionType: String?
+    var mAvailability: String?
+    var mWearLayer: String?
     
     init(jsonMapOptional: [String: Any]?){
         
@@ -88,6 +92,8 @@ class Product {
         mThickness = jsonMap[THICKNESS_JSON_NODE] as? String
         mInstallType = jsonMap[INSTALL_TYPE_JSON_NODE] as? String
         mConstructionType = jsonMap[CONSTRUCTION_TYPE_JSON_NODE] as? String
+        mAvailability = jsonMap[AVAILABILITY_JSON_NODE] as? String
+        mWearLayer = jsonMap[WEAR_LAYER_JSON_NODE] as? String
 
     }
     
@@ -115,7 +121,10 @@ class Product {
             DISPLAY_LENGTH_JSON_NODE : mDisplayLength as Any,
             THICKNESS_JSON_NODE : mThickness as Any,
             INSTALL_TYPE_JSON_NODE : mInstallType as Any,
-            CONSTRUCTION_TYPE_JSON_NODE : mConstructionType as Any
+            CONSTRUCTION_TYPE_JSON_NODE : mConstructionType as Any,
+            AVAILABILITY_JSON_NODE : mAvailability as Any,
+            WEAR_LAYER_JSON_NODE : mWearLayer as Any
+            
         ]
         return jsonMap
     }

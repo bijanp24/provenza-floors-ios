@@ -123,12 +123,16 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             guard let dealerLatString = dealer.mLatitude, let dealerLongString = dealer.mLongitude, let dealerLat = Double(dealerLatString), let dealerLong = Double(dealerLongString) else {
                 continue
             }
+            guard let city = dealer.mCity, let zip = dealer.mZip else {
+                return
+            }
             
             let dealerMarker = GMSMarker()
             dealerMarker.userData = dealer
             dealerMarker.position = CLLocationCoordinate2D(latitude: dealerLat, longitude: dealerLong)
             dealerMarker.title = dealer.mBusinessName
-            dealerMarker.snippet = dealer.mAddress
+            //dealerMarker.title
+            dealerMarker.snippet = city + ", " + zip
             dealerMarker.map = self.mMap
             mDealerMarkers.append(dealerMarker)
         }
@@ -142,11 +146,15 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             return
         }
         
+        guard let city = dealer.mCity, let zip = dealer.mZip else {
+            return
+        }
+        
         let dealerMarker = GMSMarker()
         dealerMarker.userData = dealer
         dealerMarker.position = CLLocationCoordinate2D(latitude: dealerLat, longitude: dealerLong)
         dealerMarker.title = dealer.mBusinessName
-        dealerMarker.snippet = dealer.mAddress
+        dealerMarker.snippet = city + ", " + zip
         dealerMarker.map = self.mMap
         mDealerMarkers.append(dealerMarker)
         mMap?.animate(with: GMSCameraUpdate.setTarget(dealerMarker.position, zoom: 10))
@@ -294,6 +302,53 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             handleSuggestionClick(suggestion: suggestions[indexPath.row])
         }
     }
+    
+    /*
+    func mapView(_ mapView: GMSMapView, markerInfoWindow marker: GMSMarker) -> UIView? {
+        
+        guard let dealer = marker.userData as? Dealer else {
+            return nil
+        }
+        
+        guard let city = dealer.mCity, let zip = dealer.mZip else {
+            return nil
+        }
+        
+        let view = UIView(frame: CGRect.init(x: 0, y: 0, width: 200, height: 70))
+        view.backgroundColor = UIColor.white
+        view.layer.cornerRadius = 6
+        
+        let dealerNameLabel = UILabel()
+        dealerNameLabel.text = dealer.mBusinessName
+        view.addSubview(dealerNameLabel)
+        
+        let dealerNameFont = UIFont(name: "SFUIText-Regular", size: 12)
+        dealerNameLabel.font = dealerNameFont
+        dealerNameLabel.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+        
+        let dealerNameLeadingConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .leading, relatedBy: .equal, toItem: view, attribute: .leading, multiplier: 1, constant: 4)
+        let dealerNameTopConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .top, relatedBy: .equal, toItem: view, attribute: .top, multiplier: 1, constant: 4)
+        
+        view.addConstraints([dealerNameLeadingConstraint, dealerNameTopConstraint])
+        
+        let cityZipLabel = UILabel()
+        cityZipLabel.text = city + ", " + zip
+        cityZipLabel.font = UIFont.systemFont(ofSize: 14, weight: .light)
+        view.addSubview(cityZipLabel)
+        
+        let cityZipLabelFont = UIFont(name: "SFUIText-Light", size: 12)
+        cityZipLabel.font = cityZipLabelFont
+        cityZipLabel.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+        
+        let cityZipLeadingConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .leading, relatedBy: .equal, toItem: view, attribute: .leading, multiplier: 1, constant: 4)
+        let cityZipTopConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .top, relatedBy: .equal, toItem: dealerNameLabel, attribute: .top, multiplier: 1, constant: 4)
+        
+        view.addConstraints([cityZipLeadingConstraint, cityZipTopConstraint])
+ 
+        
+        return view
+    }
+    */
     
     func mapView(_ mapView: GMSMapView, didTapInfoWindowOf marker: GMSMarker) {
         if let dealer = marker.userData as? Dealer {
