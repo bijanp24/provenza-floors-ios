@@ -94,10 +94,10 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         
         self.contentView.addSubview(mSelectAllLabel!)
         
-        mSelectAllLabel?.font = UIFont(name: "SFUIText-Light", size: 10)
+        mSelectAllLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
         mSelectAllLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
-        let actionButtonTrailingConstraint = NSLayoutConstraint(item: mSelectAllLabel!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: -8)
+        let actionButtonTrailingConstraint = NSLayoutConstraint(item: mSelectAllLabel!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: -14)
         let actionButtonTopConstraint = NSLayoutConstraint(item: mSelectAllLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 8)
         
         self.contentView.addConstraints([actionButtonTrailingConstraint, actionButtonTopConstraint])
