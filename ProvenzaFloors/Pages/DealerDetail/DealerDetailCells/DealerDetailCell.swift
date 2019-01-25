@@ -17,6 +17,7 @@ class DealerDetailCell : UITableViewCell {
     var mIsOnlySelected: Bool?
     var mDealerNameLabel: UILabel?
     var mAddressLabel: UILabel?
+    var mCityZipLabel: UILabel?
     var mPhoneLabel: UILabel?
     var mNearbyRetailersLabel: UILabel?
     var mDealerSelectedIcon: UIImageView?
@@ -76,10 +77,13 @@ class DealerDetailCell : UITableViewCell {
         if (!address2.isEmpty) {
             addressText += ", " + address2
         }
-        addressText += ", " + city
-        addressText += ", " + state
-        addressText += " " + zip
+        
+        var zityCipText = ""
+        zityCipText += city
+        zityCipText += ", " + state
+        zityCipText += " " + zip
         mAddressLabel?.text = addressText
+        mCityZipLabel?.text = zityCipText
     }
     
     func initLabels() {
@@ -113,13 +117,28 @@ class DealerDetailCell : UITableViewCell {
         
         self.contentView.addConstraints([addressLabelTopConstraint, addressLabelCenterConstraint])
         
+        mCityZipLabel = UILabel()
+        mCityZipLabel?.translatesAutoresizingMaskIntoConstraints = false
+        
+        self.contentView.addSubview(mCityZipLabel!)
+        
+        //let addressLabelLeadingConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
+        let cityZipLabelTopConstraint = NSLayoutConstraint(item: mCityZipLabel!, attribute: .top, relatedBy: .equal, toItem: mAddressLabel, attribute: .bottom, multiplier: 1, constant: 2)
+        let cityZipLabelCenterConstraint = NSLayoutConstraint(item: mCityZipLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
+        
+        let cityZipFont = UIFont(name: "SFUIText-Light", size: 12)
+        mCityZipLabel?.font = cityZipFont
+        mCityZipLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
+        
+        self.contentView.addConstraints([cityZipLabelTopConstraint, cityZipLabelCenterConstraint])
+        
         mPhoneLabel = UILabel()
         mPhoneLabel?.translatesAutoresizingMaskIntoConstraints = false
         
         self.contentView.addSubview(mPhoneLabel!)
         
         //let addressLabelLeadingConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
-        let phoneLabelTopConstraint = NSLayoutConstraint(item: mPhoneLabel!, attribute: .top, relatedBy: .equal, toItem: mAddressLabel, attribute: .bottom, multiplier: 1, constant: 8)
+        let phoneLabelTopConstraint = NSLayoutConstraint(item: mPhoneLabel!, attribute: .top, relatedBy: .equal, toItem: mCityZipLabel, attribute: .bottom, multiplier: 1, constant: 2)
         let phoneLabelCenterConstraint = NSLayoutConstraint(item: mPhoneLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
         let phoneFont = UIFont(name: "SFUIText-Regular", size: 12)
@@ -312,7 +331,7 @@ class DealerDetailCell : UITableViewCell {
             mDealerSelectedIcon?.image = UIImage(named: "selectedretailer")
             
             let dealerSelectedIconTopConstraint = NSLayoutConstraint(item: mDealerSelectedIcon!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 4)
-            let dealerSelectedIconTrailingConstraint = NSLayoutConstraint(item: mDealerSelectedIcon!, attribute: .trailing, relatedBy: .equal, toItem: mDealerNameLabel!, attribute: .leading, multiplier: 1, constant: -10)
+            let dealerSelectedIconTrailingConstraint = NSLayoutConstraint(item: mDealerSelectedIcon!, attribute: .trailing, relatedBy: .equal, toItem: mDealerNameLabel!, attribute: .leading, multiplier: 1, constant: -6)
             
             self.contentView.addConstraints([dealerSelectedIconTopConstraint, dealerSelectedIconTrailingConstraint])
             mDealerSelectedIconConstraints = [NSLayoutConstraint]()
