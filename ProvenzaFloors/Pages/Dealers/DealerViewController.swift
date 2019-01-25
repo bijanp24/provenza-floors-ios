@@ -13,7 +13,8 @@ import GoogleMaps
 class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, GMSMapViewDelegate, SearchTypePickerDelegate {
     
     @IBOutlet weak var viewAllResultsButton: UIButton!
-    @IBOutlet weak var mSearchTypeTextField: UITextField!
+    @IBOutlet weak var mSearchTypeTextField: PickerTextField!
+    
     
     
     var mMap: GMSMapView?

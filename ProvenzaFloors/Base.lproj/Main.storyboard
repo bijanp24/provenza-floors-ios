@@ -40,7 +40,7 @@
                     </view>
                     <navigationItem key="navigationItem" title="Retailers" id="Enn-XS-sK0">
                         <barButtonItem key="leftBarButtonItem" style="plain" id="sFR-Cy-P0I">
-                            <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" minimumFontSize="12" id="ZiC-gQ-KUS">
+                            <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" minimumFontSize="12" id="ZiC-gQ-KUS" customClass="PickerTextField" customModule="ProvenzaFloors" customModuleProvider="target">
                                 <rect key="frame" x="16" y="7" width="130" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="textColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -62,7 +62,7 @@
                     </navigationItem>
                     <connections>
                         <outlet property="mSearchTextField" destination="9tg-ny-3fq" id="uSJ-TH-qrs"/>
-                        <outlet property="mSearchTypeTextField" destination="ZiC-gQ-KUS" id="sqH-ga-G47"/>
+                        <outlet property="mSearchTypeTextField" destination="ZiC-gQ-KUS" id="hZn-J9-Vkv"/>
                         <outlet property="viewAllResultsButton" destination="9en-yG-grT" id="gPv-ZK-uy2"/>
                         <segue destination="UDu-uT-FhZ" kind="show" identifier="showDealerDetail" id="lan-4q-I4w"/>
                     </connections>
