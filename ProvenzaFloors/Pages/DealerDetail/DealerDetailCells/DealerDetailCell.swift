@@ -14,6 +14,7 @@ class DealerDetailCell : UITableViewCell {
     
     var mDealer: Dealer?
     var mIsSelected: Bool?
+    var mIsOnlySelected: Bool?
     var mDealerNameLabel: UILabel?
     var mAddressLabel: UILabel?
     var mPhoneLabel: UILabel?
@@ -38,18 +39,19 @@ class DealerDetailCell : UITableViewCell {
         mPhoneLabel?.text = dealer?.mPhone
     }
     */
-    func bindCellModel(dealer: Dealer?, isSelected: Bool?) {
+    func bindCellModel(dealer: Dealer?, isSelected: Bool?, isOnlySelected: Bool?) {
         mDealer = dealer
         mIsSelected = isSelected
+        mIsOnlySelected = isOnlySelected
         
         mDealerNameLabel?.text = dealer?.mBusinessName
         initAddress(dealer: dealer)
         mPhoneLabel?.text = dealer?.mPhone
         initImageViewArray()
         initImageViewConstraints()
-        if let dealerIsSelected = mIsSelected {
+        if let dealerIsSelected = mIsSelected, let dealerIsOnlySelected = mIsOnlySelected {
             initSelectedIcon(isSelected: dealerIsSelected)
-            initNearbyRetailersLabel(isSelected: dealerIsSelected)
+            initNearbyRetailersLabel(isSelected: dealerIsSelected, isOnlySelected: dealerIsOnlySelected)
         }
         initCellHeight()
     }
@@ -283,7 +285,7 @@ class DealerDetailCell : UITableViewCell {
             self.contentView.removeConstraint(currentConstraint)
         }
         
-        if let isSelected = mIsSelected, isSelected == true {
+        if let isSelected = mIsSelected, let isOnlySelected = mIsOnlySelected, isSelected == true, isOnlySelected == false {
             let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mNearbyRetailersLabel!, attribute: .bottom, multiplier: 1, constant: 8)
             mCellBottomConstraint = cellBottomEdgeConstraint
             self.contentView.addConstraint(cellBottomEdgeConstraint)
@@ -332,9 +334,9 @@ class DealerDetailCell : UITableViewCell {
         }
     }
     
-    func initNearbyRetailersLabel(isSelected: Bool) {
+    func initNearbyRetailersLabel(isSelected: Bool, isOnlySelected: Bool) {
         
-        if (isSelected) {
+        if (isSelected && !isOnlySelected) {
             
             mNearbyRetailersLabel = UILabel()
             mNearbyRetailersLabel?.translatesAutoresizingMaskIntoConstraints = false
@@ -344,11 +346,11 @@ class DealerDetailCell : UITableViewCell {
             mNearbyRetailersLabelConstraints = [NSLayoutConstraint]()
             
             if (mImageViewArray?.count == 0) {
-                let nearbyLabelTopConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .top, relatedBy: .equal, toItem: mPhoneLabel!, attribute: .bottom, multiplier: 1, constant: 8)
+                let nearbyLabelTopConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .top, relatedBy: .equal, toItem: mPhoneLabel!, attribute: .bottom, multiplier: 1, constant: 14)
                 mNearbyRetailersLabelConstraints?.append(nearbyLabelTopConstraint)
                 self.contentView.addConstraint(nearbyLabelTopConstraint)
             } else {
-                let nearbyLabelTopConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .top, relatedBy: .equal, toItem: mImageViewArray?[0], attribute: .bottom, multiplier: 1, constant: 8)
+                let nearbyLabelTopConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .top, relatedBy: .equal, toItem: mImageViewArray?[0], attribute: .bottom, multiplier: 1, constant: 14)
                 mNearbyRetailersLabelConstraints?.append(nearbyLabelTopConstraint)
                 self.contentView.addConstraint(nearbyLabelTopConstraint)
             }
@@ -356,7 +358,7 @@ class DealerDetailCell : UITableViewCell {
             //let titleLabelLeadingConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
             let nearbyLabelCenterConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
             
-            let nearbyRetailersFont = UIFont(name: "SFUIText-Light", size: 10)
+            let nearbyRetailersFont = UIFont(name: "SFUIText-Light", size: 11)
             mNearbyRetailersLabel?.font = nearbyRetailersFont
             mNearbyRetailersLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
             mNearbyRetailersLabel?.text = "Other retailers nearby"

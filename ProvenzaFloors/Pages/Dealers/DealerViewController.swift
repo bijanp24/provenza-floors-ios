@@ -43,8 +43,17 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     @IBOutlet weak var mSearchTextField: UITextField!
 
     override func viewDidLoad() {
+        
+        //mSearchTextField.textColor = mSearchTextField.textColor
+        
         self.title = mLaunchExtras?["title"] as? String
         viewAllResultsButton.isHidden = true
+        
+        
+        
+        mCurrentSearchTypeOption = SearchTypeOption(title: "Current Location", type: SearchType.CurrentLocation)
+        updateSearchTextFieldPlaceholder(searchType: SearchType.CurrentLocation)
+        
         initPresenter()
         initMap()
         initView()
@@ -113,7 +122,13 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             mFoundDealers = foundDealers
             loadDealerMapMarkers(dealers: foundDealers)
         }
-        viewAllResultsButton.isHidden = false
+        
+        if let searchType = mCurrentSearchTypeOption?.mType, searchType != SearchType.RetailerName {
+            viewAllResultsButton.isHidden = false
+        } else {
+            viewAllResultsButton.isHidden = true
+        }
+
     }
     
     func loadDealerMapMarkers(dealers: [Dealer]) {
@@ -421,6 +436,11 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             manualSetSearchText(text: dealerName)
             closeAutoSuggestionView()
             closeKeyboard()
+            
+            var dealerArray = [Dealer]()
+            dealerArray.append(clickedDealer)
+            mFoundDealers = dealerArray
+            viewAllResultsButton.isHidden = true
             loadSelectedDealerMapMarker(dealer: clickedDealer)
             //loadDealerMapMarkers(dealers: [clickedDealer])
         }
@@ -476,7 +496,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         
         switch (initialSearchType) {
         case SearchType.State,
-             SearchType.DealerName:
+             SearchType.RetailerName:
             updateSearchTextFieldState(enable: true)
             Logger.log("Disabling radius picker and enabling search text field.")
             break
@@ -506,11 +526,28 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     func updateSearchTextFieldState(enable: Bool) {
         mSearchTextField.isUserInteractionEnabled = enable
         mSearchTextField.isEnabled = enable
+        manualSetSearchText(text: "")
         
         if (!enable) {
-            manualSetSearchText(text: "")
+            //manualSetSearchText(text: "")
         } else {
             mSearchTextField.becomeFirstResponder()
+        }
+    }
+    
+    func updateSearchTextFieldPlaceholder(searchType: SearchType) {
+        
+        switch (searchType) {
+        case .RetailerName:
+            mSearchTextField.placeholder = "Search by Retailer Name"
+        case .State:
+            mSearchTextField.placeholder = "Search by State"
+        case .City:
+            mSearchTextField.placeholder = "Search by City"
+        case .ZipCode:
+            mSearchTextField.placeholder = "Search by Zip Code"
+        case .CurrentLocation:
+            mSearchTextField.placeholder = "Using Current Location"
         }
     }
     
@@ -533,7 +570,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
         
         switch (searchType) {
         case SearchType.State,
-             SearchType.DealerName:
+             SearchType.RetailerName:
             updateSearchTextFieldState(enable: true)
             Logger.log("Disabling radius picker and enabling search text field.")
             break
@@ -548,6 +585,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             break
         }
         
+        updateSearchTextFieldPlaceholder(searchType: searchType)
         closeAutoSuggestionView()
     }
     

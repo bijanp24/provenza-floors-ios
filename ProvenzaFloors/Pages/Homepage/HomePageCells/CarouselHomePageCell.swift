@@ -39,7 +39,12 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
     override func bindCellModel(cellModel: HomePageCellModel) {
         var carousel = Carousel(cellData: cellModel.mCellData)
         mCarousel = carousel
-        mTitleLabel?.text = carousel.mTitle
+        
+        guard let title = carousel.mTitle else {
+            return
+        }
+        
+        mTitleLabel?.text = title + " Collections"
         mSelectAllLabel?.text = carousel.mSelectAllText
     }
     
@@ -108,7 +113,7 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         mTitleLabel?.font = UIFont(name: "SFUIText-Regular", size: 14)
         mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
-        let titleLabelLeadingConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
+        let titleLabelLeadingConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 14)
         let titleLabelTopConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 8)
         
         

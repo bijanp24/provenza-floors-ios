@@ -34,7 +34,7 @@ class DealerPresenter : DealerActions, LocationObserver {
             case .State:
                 searchByState(query: query)
                 break
-            case .DealerName:
+            case .RetailerName:
                 Logger.log("Currently don't support pressing search while searching by dealer name")
                 break
             case .City:
@@ -59,7 +59,7 @@ class DealerPresenter : DealerActions, LocationObserver {
             case .State:
                 autoSuggestStateName(state: query)
                 break
-            case .DealerName:
+            case .RetailerName:
                 autoSuggestDealerName(dealerName: query)
                 break
             

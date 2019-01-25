@@ -46,11 +46,11 @@ class DataManager : WorkObserverManager {
             notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading config from server", isDone: false, shouldRender: false))
         }
         if (observerName == "downloadHomepageZipObserver") {
-            notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading Homepage", isDone: false, shouldRender: true))
+            notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading Collections", isDone: false, shouldRender: true))
         }
  
         if (observerName == "downloadImagesZipObserver") {
-            notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading Images", isDone: false, shouldRender: true))
+            notify(update: DataProgressUpdate(value: managedObserver.mProgress, description: "Loading Products", isDone: false, shouldRender: true))
         }
     }
     
@@ -79,13 +79,13 @@ class DataManager : WorkObserverManager {
     func onConfigLoaded(config: Config?) -> Void {
         mConfig = config
         if let dealersVersion = config?.mDealerVersion {
-            notify(update: DataProgressUpdate(value: 0.0, description: "Loading Provenza Dealers", isDone: false, shouldRender: false))
+            notify(update: DataProgressUpdate(value: 0.0, description: "Loading Provenza Retailers", isDone: false, shouldRender: false))
             loadDealers(version: dealersVersion, onLoaded: onDealersLoaded)
         }
     }
     
     func loadHomePage(onLoaded: @escaping () -> Void) {
-        notify(update: DataProgressUpdate(value: 0.0, description: "Loading Homepage", isDone: false, shouldRender: false))
+        //notify(update: DataProgressUpdate(value: 0.0, description: "Loading Collections", isDone: false, shouldRender: false))
         guard let homePageVersion = mConfig?.mHomePageVersion, let homePageImageVersion = mConfig?.mHomePageImagesVersion else {
             notifyError(error: "Config error")
             return
@@ -111,7 +111,7 @@ class DataManager : WorkObserverManager {
             self.mHomePageRepository?.downloadAndSaveZippedHomepageImages(filePath: homePageImagesPath, downloadHomepageZipObserver: ManagedObserver(name: "downloadHomepageZipObserver", manager: self)) { (downloadAndSaveResult) in
                 guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
                     Logger.log("DownloadAndSaveZippedHomepageImages failed!")
-                    self.notifyError(error: "Error downloading HomePage images")
+                    self.notifyError(error: "Error downloading Collection images")
                     return
                 }
                 
@@ -122,7 +122,7 @@ class DataManager : WorkObserverManager {
                         return
                     }
                     
-                    self.notifyError(error: "Error downloading HomePage images")
+                    self.notifyError(error: "Error downloading Collection images")
                 })
             }
             
@@ -130,12 +130,12 @@ class DataManager : WorkObserverManager {
     }
     
     func onDealersLoaded() -> Void {
-        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Provenza Dealers", isDone: true, shouldRender: false))
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Provenza Retailers", isDone: true, shouldRender: false))
         loadHomePage(onLoaded: onHomePageLoaded)
     }
     
     func onHomePageLoaded() {
-        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Homepage", isDone: true, shouldRender: false))
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Collections", isDone: true, shouldRender: false))
         verifyInitialImagesAreLoaded(onLoaded: onInitialImagesVerified)
     }
     
@@ -161,7 +161,7 @@ class DataManager : WorkObserverManager {
     }
     
     func onImagesLoaded() {
-        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Images", isDone: true, shouldRender: false))
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Products", isDone: true, shouldRender: false))
         guard let version = mConfig?.mCollectionsVersion else {
             notifyError(error: "Config error")
             return
@@ -175,7 +175,7 @@ class DataManager : WorkObserverManager {
     }
     
     func onFavoritesLoaded() {
-        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loaded Favorites", isDone: true, shouldRender: false))
+        notify(update: DataProgressUpdate(value: 100.0, description: "Finished loading Favorites", isDone: true, shouldRender: false))
         notifyComplete()
     }
     
@@ -245,7 +245,7 @@ class DataManager : WorkObserverManager {
     }
     
     func loadImages(version: String, onLoaded: @escaping () -> Void) {
-        notify(update: DataProgressUpdate(value: 0.0, description: "Loading Images", isDone: false, shouldRender: false))
+        //notify(update: DataProgressUpdate(value: 0.0, description: "Loading Images", isDone: false, shouldRender: false))
         Logger.log("loadImages with version \(version)")
         let savedImagesVersionOptional = CacheManager.getSavedImagesVersion()
         if let savedImagesVersion = savedImagesVersionOptional, savedImagesVersion == version {

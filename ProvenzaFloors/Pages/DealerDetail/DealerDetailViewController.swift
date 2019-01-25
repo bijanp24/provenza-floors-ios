@@ -23,7 +23,7 @@ class DealerDetailViewController : BaseViewController, DealerDetailView, UITable
         mDealerDetailView.dataSource = self
     }
     
-    
+    //mHomePageView?.separatorStyle = .none
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableView.automaticDimension
     }
@@ -31,6 +31,10 @@ class DealerDetailViewController : BaseViewController, DealerDetailView, UITable
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         guard let dealers = mFoundDealers else {
             return 0
+        }
+        
+        if(dealers.count == 1) {
+            mDealerDetailView.separatorStyle = .none
         }
         
         return dealers.count
@@ -46,9 +50,13 @@ class DealerDetailViewController : BaseViewController, DealerDetailView, UITable
         }
         
         if (dealers[indexPath.row].mID == mSelectedDealer?.mID) {
-            dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: true)
+            if (dealers.count == 1) {
+                dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: true, isOnlySelected: true)
+            } else {
+                dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: true, isOnlySelected: false)
+            }
         } else {
-            dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: false)
+            dealerDetailCell.bindCellModel(dealer: dealers[indexPath.row], isSelected: false, isOnlySelected: false)
         }
         
         dealerDetailCell.preservesSuperviewLayoutMargins = false

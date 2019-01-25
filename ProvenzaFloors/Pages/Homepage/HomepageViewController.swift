@@ -18,7 +18,7 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
     
     override func viewDidLoad() {
         initHomePage()
-        let logo = UIImage(named: "provenza-logo_74x25")
+        let logo = UIImage(named: "provenza-company-logo_142x48")
         let imageView = UIImageView(image:logo)
         self.navigationItem.titleView = imageView
     }
@@ -27,6 +27,12 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
         self.navigationController?.setNavigationBarHidden(false, animated: true)
     }
  
+    override func willAnimateRotation(to toInterfaceOrientation: UIInterfaceOrientation, duration: TimeInterval) {
+        //let sliderCell = mHomePageView?.cellForRow(at: IndexPath(row: 0, section: 0)) as? SliderHomePageCell
+        //sliderCell?.updateSliderHeightConstraint()
+        
+    }
+    
     func initHomePage() {
         mHomePageView?.separatorStyle = .none
         mHomePageView.delegate = self

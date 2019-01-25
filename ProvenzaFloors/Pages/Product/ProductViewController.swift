@@ -169,8 +169,8 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
     
         let scale = UIScreen.main.scale
         let topConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .top, relatedBy: .equal, toItem: mSKUTextView, attribute: .bottom, multiplier: 1, constant: 8)
-        let heightConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let widthConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
+        let heightConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 375 )
+        let widthConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 300)
         let centerConstraint = NSLayoutConstraint(item: mImageScrollView!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
     
         mContentView.addConstraints([topConstraint, heightConstraint, widthConstraint, centerConstraint])
@@ -847,7 +847,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         guard let title = carousel.mTitle else {
             return
         }
-        mTitleLabel?.text = "Other colors in " + title
+        mTitleLabel?.text = "Other Colors in " + title
     }
     
     func initCollectionView() {
@@ -893,7 +893,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         
         self.addSubview(mTitleLabel!)
         
-        let titleLabelLeadingConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .leading, relatedBy: .equal, toItem: self, attribute: .leading, multiplier: 1, constant: 8)
+        let titleLabelLeadingConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .leading, relatedBy: .equal, toItem: self, attribute: .leading, multiplier: 1, constant: 14)
         let titleLabelTopConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .top, relatedBy: .equal, toItem: self, attribute: .top, multiplier: 1, constant: 8)
         
         

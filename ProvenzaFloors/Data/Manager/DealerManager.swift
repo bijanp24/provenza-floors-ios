@@ -110,7 +110,7 @@ class DealerManager : DealerFetcher, SuggestionFetcher {
         
         var dealerSuggestions = [SearchSuggestion<Dealer>]()
         for dealer in dealers {
-            if let dealerName = dealer.mBusinessName, dealerName.range(of: dealerNameQuery) != nil {
+            if let dealerName = dealer.mBusinessName, dealerName.uppercased().range(of: dealerNameQuery.uppercased()) != nil {
                 dealerSuggestions.append(SearchSuggestion(data: dealer, name: dealer.mBusinessName, type: SuggestionType.Dealer))
             }
         }

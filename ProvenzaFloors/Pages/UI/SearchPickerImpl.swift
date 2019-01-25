@@ -15,7 +15,7 @@ class SearchTypePickerImpl : NSObject, UIPickerViewDelegate, UIPickerViewDataSou
     var searchTypePickerDelegate: SearchTypePickerDelegate?
     
     var mSearchTypes: [SearchTypeOption] = [
-            SearchTypeOption(title: "Dealer Name", type: SearchType.DealerName),
+            SearchTypeOption(title: "Retailer Name", type: SearchType.RetailerName),
             SearchTypeOption(title: "State", type: SearchType.State),
             SearchTypeOption(title: "City", type: SearchType.City),
             SearchTypeOption(title: "Zip Code", type: SearchType.ZipCode),
@@ -104,7 +104,7 @@ class SearchTypeOption {
 }
 
 enum SearchType {
-    case DealerName
+    case RetailerName
     case State
     case City
     case ZipCode

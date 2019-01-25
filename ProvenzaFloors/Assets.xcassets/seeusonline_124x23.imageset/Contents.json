@@ -2,17 +2,17 @@
   "images" : [
     {
       "idiom" : "universal",
-      "filename" : "provenza-logo_74x25.png",
+      "filename" : "seeusonline_124x23.png",
       "scale" : "1x"
     },
     {
       "idiom" : "universal",
-      "filename" : "provenza-logo_148x50.png",
+      "filename" : "seeusonline_248x46.png",
       "scale" : "2x"
     },
     {
       "idiom" : "universal",
-      "filename" : "provenza-logo_222x75.png",
+      "filename" : "seeusonline_372x69.png",
       "scale" : "3x"
     }
   ],

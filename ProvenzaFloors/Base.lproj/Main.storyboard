@@ -9,6 +9,11 @@
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="SF-UI-Text-Regular.otf">
+            <string>SFUIText-Regular</string>
+        </array>
+    </customFonts>
     <scenes>
         <!--Retailers-->
         <scene sceneID="Y9z-1j-4wU">
@@ -35,11 +40,11 @@
                     </view>
                     <navigationItem key="navigationItem" title="Retailers" id="Enn-XS-sK0">
                         <barButtonItem key="leftBarButtonItem" style="plain" id="sFR-Cy-P0I">
-                            <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" borderStyle="roundedRect" textAlignment="center" minimumFontSize="17" id="ZiC-gQ-KUS">
+                            <textField key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Current Location" minimumFontSize="12" id="ZiC-gQ-KUS">
                                 <rect key="frame" x="16" y="7" width="130" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <nil key="textColor"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="textColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <fontDescription key="fontDescription" name="SFUIText-Regular" family="SF UI Text" pointSize="12"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
                         </barButtonItem>
@@ -47,6 +52,7 @@
                             <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="9en-yG-grT">
                                 <rect key="frame" x="250" y="7" width="109" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="SFUIText-Regular" family="SF UI Text" pointSize="12"/>
                                 <state key="normal" title="View All Results"/>
                                 <connections>
                                     <action selector="onViewAllResultsClicked:" destination="YWa-pP-nJt" eventType="touchUpInside" id="DPN-gC-kU3"/>
@@ -64,6 +70,51 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7hR-3G-Sso" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1112.8" y="-393.55322338830587"/>
+        </scene>
+        <!--More View Controller-->
+        <scene sceneID="RBX-Li-x61">
+            <objects>
+                <viewController id="FQv-06-hxa" customClass="MoreViewController" customModule="ProvenzaFloors" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="g6M-9K-lcr">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ohI-js-iYD">
+                                <rect key="frame" x="0.0" y="64" width="375" height="554"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wvp-gC-bdT">
+                                        <rect key="frame" x="0.0" y="0.0" width="375" height="554"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="Wvp-gC-bdT" secondAttribute="bottom" priority="250" id="64J-va-lGd"/>
+                                    <constraint firstItem="Wvp-gC-bdT" firstAttribute="centerY" secondItem="ohI-js-iYD" secondAttribute="centerY" priority="250" id="6TE-xS-TxB"/>
+                                    <constraint firstItem="Wvp-gC-bdT" firstAttribute="leading" secondItem="ohI-js-iYD" secondAttribute="leading" id="99h-7I-hi2"/>
+                                    <constraint firstItem="Wvp-gC-bdT" firstAttribute="centerX" secondItem="ohI-js-iYD" secondAttribute="centerX" id="HkI-aj-gef"/>
+                                    <constraint firstItem="Wvp-gC-bdT" firstAttribute="top" secondItem="ohI-js-iYD" secondAttribute="top" id="hfq-mx-OAY"/>
+                                    <constraint firstAttribute="trailing" secondItem="Wvp-gC-bdT" secondAttribute="trailing" id="pEc-lr-aN7"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="biL-8R-BVo" firstAttribute="bottom" secondItem="ohI-js-iYD" secondAttribute="bottom" id="A86-Uz-y1T"/>
+                            <constraint firstItem="ohI-js-iYD" firstAttribute="top" secondItem="biL-8R-BVo" secondAttribute="top" id="lnS-Ev-R51"/>
+                            <constraint firstItem="ohI-js-iYD" firstAttribute="leading" secondItem="biL-8R-BVo" secondAttribute="leading" id="twv-DA-Vxf"/>
+                            <constraint firstItem="biL-8R-BVo" firstAttribute="trailing" secondItem="ohI-js-iYD" secondAttribute="trailing" id="vxn-xg-Prk"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="biL-8R-BVo"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="pob-vM-Lgf"/>
+                    <connections>
+                        <outlet property="mContentView" destination="Wvp-gC-bdT" id="8QL-qw-yj6"/>
+                        <outlet property="mScrollView" destination="ohI-js-iYD" id="vzr-4A-wmo"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="aeq-ZW-bgA" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2032.8" y="-1135.6821589205399"/>
         </scene>
         <!--Dealer Detail View Controller-->
         <scene sceneID="Q5L-eF-jjg">
@@ -216,6 +267,7 @@
                         <segue destination="lnD-8q-cqk" kind="relationship" relationship="viewControllers" id="e94-NL-IKh"/>
                         <segue destination="Kui-34-zzJ" kind="relationship" relationship="viewControllers" id="Mhv-E1-WlV"/>
                         <segue destination="QfJ-1f-rgL" kind="relationship" relationship="viewControllers" id="g70-ek-eWz"/>
+                        <segue destination="c4W-qr-tdQ" kind="relationship" relationship="viewControllers" id="ecC-Qq-9Wa"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="563-GR-RPD" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -310,10 +362,30 @@
             </objects>
             <point key="canvasLocation" x="-978" y="-1135"/>
         </scene>
+        <!--More-->
+        <scene sceneID="mlR-iB-6o5">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="c4W-qr-tdQ" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="More" image="more" id="xtP-s0-8RM"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="rs3-GY-DL7">
+                        <rect key="frame" x="0.0" y="20" width="375" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="FQv-06-hxa" kind="relationship" relationship="rootViewController" id="VzG-mn-suN"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fHB-LE-O5i" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1113" y="-1136"/>
+        </scene>
     </scenes>
     <resources>
         <image name="favorite" width="25" height="25"/>
         <image name="home" width="25" height="25"/>
+        <image name="more" width="25" height="25"/>
         <image name="retailers" width="25" height="25"/>
     </resources>
 </document>

@@ -22,7 +22,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         GMSServices.provideAPIKey("AIzaSyCNyYX6If51MqqbwwDkNS5weAj5zVAvZa4")
         
         let navigationBarAttributes = [NSAttributedString.Key.font: UIFont(name: "SFUIText-Light", size: 14)!]
-        let barButtonItemAttributes = [NSAttributedString.Key.font: UIFont(name: "SFUIText-Regular", size: 14)!]
+        let barButtonItemAttributes = [NSAttributedString.Key.font: UIFont(name: "SFUIText-Regular", size: 12)!]
         UINavigationBar.appearance().titleTextAttributes = navigationBarAttributes
         
         UIBarButtonItem.appearance().setTitleTextAttributes(barButtonItemAttributes, for: .normal)
