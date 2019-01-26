@@ -14,11 +14,16 @@ class ConfigRepository {
     func getConfigFromServer(onSuccess: @escaping (Config?) -> Void, onError: @escaping () -> Void, getConfigObserver: WorkObserver?) {
         Logger.log("Getting config!")
         
-        let storage = Storage.storage()
+        let storage = StorageFactory.getFirebaseStorage()
         let storageReference = storage.reference()
         let configsJsonReference = storageReference.child(Constants.CONFIG_REMOTE_PATH)
         
         let getConfigDownloadTask:StorageDownloadTask = configsJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
+            if let error = fetchErrorOptional {
+                Logger.log("Error occurred during getData with description \(error)")
+                onError()
+            }
+            
             guard let jsonRawData = jsonRawDataOptional else {
                 Logger.log("Error unwrapping raw json data. Nothing to do!")
                 onError()
@@ -31,6 +36,10 @@ class ConfigRepository {
         
         guard let configObserver = getConfigObserver else {
             return
+        }
+        
+        getConfigDownloadTask.observe(.failure) { (failureSnapshot) in
+            Logger.log("Failure")
         }
         
         getConfigDownloadTask.observe(.progress) { downloadSnaphot in

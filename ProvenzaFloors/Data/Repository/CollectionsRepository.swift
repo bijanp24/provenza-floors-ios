@@ -20,11 +20,16 @@ class CollectionsRepository {
         
         Logger.log("fetching collections from server using the remote path \(filePath)")
         
-        let storage = Storage.storage()
+        let storage = StorageFactory.getFirebaseStorage()
         let storageReference = storage.reference()
         let collectionsJsonReference = storageReference.child(filePath)
         
         collectionsJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
+            if let error = fetchErrorOptional {
+                Logger.log("Error occurred during getData with description \(error)")
+                onResult(DataResult(data: nil, isSuccess: false))
+            }
+            
             guard let jsonRawData = jsonRawDataOptional else {
                 Logger.log("Error unwrapping raw json data. Nothing to do!")
                 onResult(DataResult(data: nil, isSuccess: false))

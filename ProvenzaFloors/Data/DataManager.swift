@@ -35,6 +35,56 @@ class DataManager : WorkObserverManager {
         mFavoritesRepository = FavoriteRepository()
     }
     
+    func hasStableLocalData() -> Bool {
+        return (CacheManager.getSavedImagesVersion() != nil
+            && CacheManager.getSavedDealersVersion() != nil
+            && CacheManager.getSavedCollectionsVersion() != nil
+            && CacheManager.getSavedHomepageVersion() != nil
+            && CacheManager.getSavedHomepageImagesVersion() != nil)
+    }
+    
+    func loadAllLocalDataIntoMemory(onLoaded: @escaping () -> Void, onError: @escaping () -> Void) {
+        mDealerRepository?.getDealerDataFromLocalData(onResult: { (dealerDataResult) in
+            guard let dealerData = dealerDataResult.mData else {
+                onError()
+                return
+            }
+            
+            let serializedDealerData = self.mDealerRepository?.serializeDealersData(data: dealerData)
+            DealerManager.getInstance()?.setDealers(dealers: serializedDealerData?.mDealers)
+            
+            self.mCollectionsRepository?.getProductDataFromLocalData(onResult: {(productDataResult) in
+                guard let productData = productDataResult.mData else {
+                    onError()
+                    return
+                }
+                
+                let serializedProductData = self.mCollectionsRepository?.serializeProductsData(data: productData)
+                ProductManager.getInstance()?.setProducts(products: serializedProductData?.mProducts)
+                
+                self.mHomePageRepository?.getHomepageDataFromLocalData(onResult: {(homePageDataResult) in
+                    guard let homePageData = homePageDataResult.mData else {
+                        onError()
+                        return
+                    }
+                    
+                    let homePageObject = self.mHomePageRepository?.serializeHomepageToMemory(data: homePageData)
+                    HomepageManager.getInstance()?.setHomepage(homepage: homePageObject)
+                    
+                    self.mFavoritesRepository?.getFavoriteDataFromLocalData(onResult: { (favoriteDataResult) in
+                        guard let favoritesData = favoriteDataResult.mData else {
+                            onError()
+                            return
+                        }
+                        let serializedFavoriteData = self.mFavoritesRepository?.serializeFavoritesData(data: favoritesData)
+                        FavoriteManager.getInstance()?.setFavorites(products: serializedFavoriteData?.mFavorites)
+                        onLoaded()
+                    })
+                })
+            })
+        })
+    }
+    
     func onObserverNotified(managedObserver: ManagedObserver) {
         guard let observerName = managedObserver.mName else {
             return
@@ -73,7 +123,10 @@ class DataManager : WorkObserverManager {
     
     func onAuthVerified() -> Void {
         notify(update: DataProgressUpdate(value: 0.0, description: "Loading app data", isDone: false, shouldRender: false))
-        self.mConfigRepository?.getConfigFromServer(onSuccess: onConfigLoaded, onError: { Logger.log("Failed to get config from server!") }, getConfigObserver: ManagedObserver(name: "getConfigFromServer", manager: self))
+        self.mConfigRepository?.getConfigFromServer(onSuccess: onConfigLoaded, onError: {
+            Logger.log("Failed to get config from server!")
+            self.notifyError(error: "Failed to get config from server!")
+        }, getConfigObserver: ManagedObserver(name: "getConfigFromServer", manager: self))
     }
     
     func onConfigLoaded(config: Config?) -> Void {
@@ -305,6 +358,7 @@ class DataManager : WorkObserverManager {
         mImagesRepository?.downloadAndSaveZippedImages(filePath: imagesPath, downloadImagesZipObserver: ManagedObserver(name: "downloadImagesZipObserver", manager: self), onResult: { (downloadAndSaveResult) in
             guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
                 Logger.log("DownloadAndSaveZippedImages failed!")
+                self.notifyError(error: "Error downloading and saving images!")
                 return
             }
             
@@ -337,6 +391,7 @@ class DataManager : WorkObserverManager {
         mCollectionsRepository?.getCollectionsFromServer(filePath: collectionsPath, onResult: { (getCollectionsResult) in
             guard let isSuccessful = getCollectionsResult.mIsSuccess, isSuccessful == true, let resultData = getCollectionsResult.mData else{
                 Logger.log("Get collections from server failed")
+                self.notifyError(error: "Error getting collections from server")
                 return
             }
             self.mCollectionsRepository?.saveProductsDataToJsonFile(data: resultData, onResult: { (saveResult) in

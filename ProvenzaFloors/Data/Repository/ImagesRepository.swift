@@ -19,7 +19,7 @@ class ImageRepository {
             return
         }
         
-        let storage = Storage.storage()
+        let storage = StorageFactory.getFirebaseStorage()
         let storageReference = storage.reference()
         let imagesZipReference = storageReference.child(filePath)
         
@@ -27,6 +27,11 @@ class ImageRepository {
         let localURL = documentsURL.appendingPathComponent(Constants.LOCAL_ZIP_IMAGES_FILE_NAME)
         
         let downloadZipTask = imagesZipReference.write(toFile: localURL) { (urlOptional, errorOptional) in
+            if let error = errorOptional {
+                Logger.log("Error occurred during getData with description \(error)")
+                onResult(DataResult(data: nil, isSuccess: false))
+            }
+            
             if let error = errorOptional {
                 Logger.log("Error downloadingAndSaving zipped images \(error)")
                 onResult(DataResult(data: nil, isSuccess: false))

@@ -83,6 +83,7 @@
 		30E1F04521AB532600F6D9C8 /* HomepageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E1F04421AB532600F6D9C8 /* HomepageViewController.swift */; };
 		30F239EC21FA6A820016E2F5 /* MoreViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30F239EB21FA6A810016E2F5 /* MoreViewController.swift */; };
 		3E1A3C0121FAC847006348B4 /* PickerTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E1A3C0021FAC847006348B4 /* PickerTextField.swift */; };
+		3E93A7BE21FCEC0C00B6B183 /* StorageFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E93A7BD21FCEC0C00B6B183 /* StorageFactory.swift */; };
 		B26066FEB672B34D54AF7071 /* Pods_ProvenzaFloors.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C11E696003553C3809AD86AE /* Pods_ProvenzaFloors.framework */; };
 /* End PBXBuildFile section */
 
@@ -165,6 +166,7 @@
 		30E1F04421AB532600F6D9C8 /* HomepageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomepageViewController.swift; sourceTree = "<group>"; };
 		30F239EB21FA6A810016E2F5 /* MoreViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreViewController.swift; sourceTree = "<group>"; };
 		3E1A3C0021FAC847006348B4 /* PickerTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerTextField.swift; sourceTree = "<group>"; };
+		3E93A7BD21FCEC0C00B6B183 /* StorageFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageFactory.swift; sourceTree = "<group>"; };
 		599AF209E944670AE581B95C /* Pods-ProvenzaFloors.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ProvenzaFloors.release.xcconfig"; path = "Pods/Target Support Files/Pods-ProvenzaFloors/Pods-ProvenzaFloors.release.xcconfig"; sourceTree = "<group>"; };
 		AC424A102771ABFA1CB9D012 /* Pods-ProvenzaFloors.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ProvenzaFloors.debug.xcconfig"; path = "Pods/Target Support Files/Pods-ProvenzaFloors/Pods-ProvenzaFloors.debug.xcconfig"; sourceTree = "<group>"; };
 		C11E696003553C3809AD86AE /* Pods_ProvenzaFloors.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ProvenzaFloors.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -233,6 +235,7 @@
 			isa = PBXGroup;
 			children = (
 				302E100121D98D2800A437CE /* HomePageCellFactory.swift */,
+				3E93A7BD21FCEC0C00B6B183 /* StorageFactory.swift */,
 			);
 			path = Factory;
 			sourceTree = "<group>";
@@ -702,6 +705,7 @@
 				30133D2C21D592E700AB4D3F /* WorkObserver.swift in Sources */,
 				30BF48C421F2A4290066F335 /* FavoriteRepository.swift in Sources */,
 				30E1F03E21AB516D00F6D9C8 /* HomepageManager.swift in Sources */,
+				3E93A7BE21FCEC0C00B6B183 /* StorageFactory.swift in Sources */,
 				302E102B21E45BF700A437CE /* ProductManager.swift in Sources */,
 				30E1F03A21AB49C700F6D9C8 /* HomepageRepository.swift in Sources */,
 				302E0FEB21D7127F00A437CE /* AlertUtil.swift in Sources */,

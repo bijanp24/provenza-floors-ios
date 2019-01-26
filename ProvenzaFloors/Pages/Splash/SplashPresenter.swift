@@ -46,7 +46,22 @@ class SplashPresenter : SplashActions, DataProgressUpdateListener {
     }
     
     func onDataProgressError(error: String) {
-        self.mView?.renderLoadError(error: error)
+        Logger.log("Data progress error! \(error)")
+        guard let dataManager = DataManager.getInstance() else {
+            return
+        }
+        
+        if (dataManager.hasStableLocalData()) {
+            dataManager.loadAllLocalDataIntoMemory(onLoaded: {
+                self.mView?.onDataLoaded()
+            }, onError: {
+                Logger.log("Encountered error while trying to load all local data into memory")
+                self.mView?.onDataErrorNeedToBlockUser()
+            })
+            
+        } else {
+            self.mView?.onDataErrorNeedToBlockUser()
+        }
     }
     
     func initData() {

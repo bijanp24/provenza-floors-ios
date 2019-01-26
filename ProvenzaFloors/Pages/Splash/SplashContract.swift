@@ -16,6 +16,8 @@ protocol SplashView {
     func renderLoadError(error: String)
     
     func onDataLoaded()
+    
+    func onDataErrorNeedToBlockUser()
 }
 
 protocol SplashActions {

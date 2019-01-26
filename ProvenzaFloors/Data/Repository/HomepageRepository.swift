@@ -21,11 +21,16 @@ class HomepageRepository {
         
         Logger.log("fetching homepage from server using the remote path \(filePath)")
         
-        let storage = Storage.storage()
+        let storage = StorageFactory.getFirebaseStorage()
         let storageReference = storage.reference()
         let homePageJsonReference = storageReference.child(filePath)
         
         homePageJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
+            if let error = fetchErrorOptional {
+                Logger.log("Error occurred during getData with description \(error)")
+                onResult(DataResult(data: nil, isSuccess: false))
+            }
+            
             guard let jsonRawData = jsonRawDataOptional else {
                 Logger.log("Error unwrapping raw json data. Nothing to do!")
                 onResult(DataResult(data: nil, isSuccess: false))
@@ -43,7 +48,7 @@ class HomepageRepository {
             return
         }
         
-        let storage = Storage.storage()
+        let storage = StorageFactory.getFirebaseStorage()
         let storageReference = storage.reference()
         let homePageImagesZipReference = storageReference.child(filePath)
         

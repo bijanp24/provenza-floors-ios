@@ -76,6 +76,13 @@ class SplashViewController : BaseViewController, SplashView {
         mLogo?.image = UIImage(named: "splash-logo_300x120")
     }
     
+    func onDataErrorNeedToBlockUser() {
+        Logger.log("onDataErrorNeedToBlockUser")
+        AlertUtil.showRetryAlert(parent: self, title: "Network Issue", message: "It seems you are having network issues. Please check your network connection and try again.") {
+            self.mPresenter?.initData()
+        }
+    }
+    
     func initDescriptionLabel() {
         
         mDescriptionLabel = UILabel()
