@@ -10,7 +10,7 @@ import Foundation
 
 class Logger {
     
-    static let DEBUG_MODE = true
+    static let DEBUG_MODE = false
     
     static func log(_ msg: String) {
         if (DEBUG_MODE) {
