@@ -46,6 +46,7 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         
         mTitleLabel?.text = title + " Collections"
         mSelectAllLabel?.text = carousel.mSelectAllText
+        mCollectionView?.reloadData()
     }
     
     func initCollectionView(){

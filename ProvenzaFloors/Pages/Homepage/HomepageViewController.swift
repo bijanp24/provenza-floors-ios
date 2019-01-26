@@ -27,10 +27,18 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
         self.navigationController?.setNavigationBarHidden(false, animated: true)
     }
  
+    override func didRotate(from fromInterfaceOrientation: UIInterfaceOrientation) {
+        //var rows = [IndexPath]()
+        //rows.append(IndexPath(row: 0, section: 0))
+        //rows.append(IndexPath(row: 1, section: 0))
+        //mHomePageView?.reloadRows(at: rows, with: .none)
+        //mHomePageView?.reloadData()
+    }
+    
     override func willAnimateRotation(to toInterfaceOrientation: UIInterfaceOrientation, duration: TimeInterval) {
-        //let sliderCell = mHomePageView?.cellForRow(at: IndexPath(row: 0, section: 0)) as? SliderHomePageCell
-        //sliderCell?.updateSliderHeightConstraint()
-        
+        let sliderCell = mHomePageView?.cellForRow(at: IndexPath(row: 0, section: 0)) as? SliderHomePageCell
+        sliderCell?.updateSliderHeightConstraint()
+        mHomePageView?.reloadData()
     }
     
     func initHomePage() {
@@ -54,6 +62,8 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let row = indexPath.row
+        Logger.log("Current Row: \(row)")
         guard let homePageCellModels = HomepageManager.getInstance()?.mHomepage?.mHomePageCellModels, let cellModelType = homePageCellModels[indexPath.row].getCellType() else {
             return UITableViewCell()
         }

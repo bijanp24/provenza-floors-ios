@@ -18,6 +18,7 @@ class SliderHomePageCell : HomePageCell {
     var mSliderHeightConstraint = NSLayoutConstraint()
     var mCellBottomEdgeConstraint = NSLayoutConstraint()
     var mCellHeightConstraint = NSLayoutConstraint()
+    var mSelfHeightConstraint = NSLayoutConstraint()
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -45,7 +46,10 @@ class SliderHomePageCell : HomePageCell {
     func updateSliderHeightConstraint() {
         let height = ImageViewUtil.getSliderHeight()
         mSliderHeightConstraint.constant = height
-        mCellHeightConstraint.constant = height
+        //self.contentView.layoutIfNeeded()
+        
+        //mCellHeightConstraint.constant = height
+        //mSelfHeightConstraint.constant = height
 
         //self.contentView.removeConstraint(mCellBottomEdgeConstraint)
         //mCellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mSlider!, attribute: .bottom, multiplier: 1, constant: 0)
@@ -65,14 +69,18 @@ class SliderHomePageCell : HomePageCell {
         let trailingEdgeConstraint = NSLayoutConstraint(item: mSlider!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: 0)
         let topEdgeConstraint = NSLayoutConstraint(item: mSlider!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 0)
         let heightConstraint = NSLayoutConstraint(item: mSlider!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: height.rounded())
-        //let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mSlider!, attribute: .bottom, multiplier: 1, constant: 0)
-        let cellHeightConstraint = NSLayoutConstraint(item: self.contentView, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: height.rounded())
+        let cellBottomEdgeConstraint = NSLayoutConstraint(item: self.contentView, attribute: .bottom, relatedBy: .equal, toItem: mSlider!, attribute: .bottom, multiplier: 1, constant: 0)
+        //let selfHeightConstraint = NSLayoutConstraint(item: self, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: height.rounded())
+        //let cellHeightConstraint = NSLayoutConstraint(item: self.contentView, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: height.rounded())
         
         mSliderHeightConstraint = heightConstraint
-        //mCellBottomEdgeConstraint = cellBottomEdgeConstraint
-        mCellHeightConstraint = cellHeightConstraint
+        mCellBottomEdgeConstraint = cellBottomEdgeConstraint
+        //mCellHeightConstraint = cellHeightConstraint
         
-        self.contentView.addConstraints([leadingEdgeConstraint, trailingEdgeConstraint, topEdgeConstraint, mSliderHeightConstraint, mCellHeightConstraint])
+        //mSelfHeightConstraint = selfHeightConstraint
+        
+        self.contentView.addConstraints([leadingEdgeConstraint, trailingEdgeConstraint, topEdgeConstraint, mSliderHeightConstraint, mCellBottomEdgeConstraint])
+        //self.addConstraint(mSelfHeightConstraint)
         
         let gestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(onSliderTapped))
         mSlider?.addGestureRecognizer(gestureRecognizer)
