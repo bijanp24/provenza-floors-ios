@@ -64,6 +64,7 @@ class FavoritesViewController : BaseViewController, UITableViewDelegate, UITable
     
     func removeNoFavoritesLabel() {
         mNoFavoritesLabel?.removeFromSuperview()
+        mNoFavoritesLabel = nil
         guard let constraints = mNoFavoritesLabelConstraints else {
             return
         }
