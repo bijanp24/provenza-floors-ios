@@ -90,6 +90,44 @@ class DataManager : WorkObserverManager {
             notifyError(error: "Config error")
             return
         }
+        let savedHomepageVersionOptional = CacheManager.getSavedHomepageVersion()
+        if let savedHomepageVersion = savedHomepageVersionOptional, savedHomepageVersion == homePageVersion {
+            Logger.log("We already have this saved homepage version SAVED = \(savedHomepageVersion) SERVER CONFIG = \(homePageVersion)")
+            mHomePageRepository?.getHomepageDataFromLocalData(onResult: { (localDataResult) in
+                guard let localReadResult = localDataResult.mIsSuccess, localReadResult == true, let resultData = localDataResult.mData else {
+                    self.notifyError(error: "Error loading homepage json from local database")
+                    return
+                }
+                let homePageObject = self.mHomePageRepository?.serializeHomepageToMemory(data: resultData)
+                HomepageManager.getInstance()?.setHomepage(homepage: homePageObject)
+                
+                let savedHomepageImagesVersionOptional = CacheManager.getSavedHomepageImagesVersion()
+                if let savedHomepageImagesVersion = savedHomepageImagesVersionOptional, savedHomepageImagesVersion == homePageImageVersion {
+                    onLoaded()
+                    return
+                }
+                
+                let homePageImagesPath = ServerMappingUtil.getHomepageImagesServerPath(versionNumber: homePageImageVersion)
+                self.mHomePageRepository?.downloadAndSaveZippedHomepageImages(filePath: homePageImagesPath, downloadHomepageZipObserver: ManagedObserver(name: "downloadHomepageZipObserver", manager: self)) { (downloadAndSaveResult) in
+                    guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
+                        Logger.log("DownloadAndSaveZippedHomepageImages failed!")
+                        self.notifyError(error: "Error downloading Collection images")
+                        return
+                    }
+                    
+                    self.mHomePageRepository?.processDownloadedHomepageImages(onResult: { (processHomePageImagesResult) in
+                        if let isSuccess = processHomePageImagesResult.mIsSuccess, isSuccess == true {
+                            CacheManager.setSavedHomepageImagesVersion(version: homePageImageVersion)
+                            onLoaded()
+                            return
+                        }
+                        
+                        self.notifyError(error: "Error downloading Collection images")
+                    })
+                }
+            })
+            return
+        }
         
         let homePagePath = ServerMappingUtil.getHomepageServerPath(versionNumber: homePageVersion)
         mHomePageRepository?.getHomepageFromServer(filePath: homePagePath, onResult: { (homePageResult) in
@@ -101,31 +139,40 @@ class DataManager : WorkObserverManager {
             let homePageObject = self.mHomePageRepository?.serializeHomepageToMemory(data: homePageData)
             HomepageManager.getInstance()?.setHomepage(homepage: homePageObject)
             
-            let savedHomepageImagesVersionOptional = CacheManager.getSavedHomepageImagesVersion()
-            if let savedHomepageImagesVersion = savedHomepageImagesVersionOptional, savedHomepageImagesVersion == homePageImageVersion {
-                onLoaded()
-                return
-            }
-            
-            let homePageImagesPath = ServerMappingUtil.getHomepageImagesServerPath(versionNumber: homePageImageVersion)
-            self.mHomePageRepository?.downloadAndSaveZippedHomepageImages(filePath: homePageImagesPath, downloadHomepageZipObserver: ManagedObserver(name: "downloadHomepageZipObserver", manager: self)) { (downloadAndSaveResult) in
-                guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
-                    Logger.log("DownloadAndSaveZippedHomepageImages failed!")
-                    self.notifyError(error: "Error downloading Collection images")
+            self.mHomePageRepository?.saveHomepageDataToJsonFile(data: homePageData, onResult: {(saveResult) in
+                guard let saveSuccess = saveResult.mIsSuccess, saveSuccess == true else {
+                    self.notifyError(error: "Error saving dealers to local database")
                     return
                 }
                 
-                self.mHomePageRepository?.processDownloadedHomepageImages(onResult: { (processHomePageImagesResult) in
-                    if let isSuccess = processHomePageImagesResult.mIsSuccess, isSuccess == true {
-                        CacheManager.setSavedHomepageImagesVersion(version: homePageImageVersion)
-                        onLoaded()
+                CacheManager.setSavedHomepageVersion(version: homePageVersion)
+                let savedHomepageImagesVersionOptional = CacheManager.getSavedHomepageImagesVersion()
+                if let savedHomepageImagesVersion = savedHomepageImagesVersionOptional, savedHomepageImagesVersion == homePageImageVersion {
+                    onLoaded()
+                    return
+                }
+                
+                let homePageImagesPath = ServerMappingUtil.getHomepageImagesServerPath(versionNumber: homePageImageVersion)
+                self.mHomePageRepository?.downloadAndSaveZippedHomepageImages(filePath: homePageImagesPath, downloadHomepageZipObserver: ManagedObserver(name: "downloadHomepageZipObserver", manager: self)) { (downloadAndSaveResult) in
+                    guard let isDownloadAndSaveSuccess = downloadAndSaveResult.mIsSuccess, isDownloadAndSaveSuccess == true else {
+                        Logger.log("DownloadAndSaveZippedHomepageImages failed!")
+                        self.notifyError(error: "Error downloading Collection images")
                         return
                     }
                     
-                    self.notifyError(error: "Error downloading Collection images")
-                })
-            }
-            
+                    self.mHomePageRepository?.processDownloadedHomepageImages(onResult: { (processHomePageImagesResult) in
+                        if let isSuccess = processHomePageImagesResult.mIsSuccess, isSuccess == true {
+                            CacheManager.setSavedHomepageImagesVersion(version: homePageImageVersion)
+                            onLoaded()
+                            return
+                        }
+                        
+                        self.notifyError(error: "Error downloading Collection images")
+                    })
+                }
+                
+            })
+
         })
     }
     

@@ -426,6 +426,8 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         
         //mExpandLabel?.text = "Show More"
         
+        
+        
         mIsFavorited = FavoriteManager.getInstance()?.isFavorited(product: mSelectedProduct)
         
         if let isFavorited = mIsFavorited, isFavorited == true {
@@ -433,6 +435,9 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         } else {
             mFavoriteIcon?.image = UIImage(named: "favorite")
         }
+        
+        mExpandIcon?.image = UIImage(named: "showmore")
+        mExpandLabel?.text = "Show More"
         
     }
     

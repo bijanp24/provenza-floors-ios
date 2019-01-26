@@ -33,6 +33,7 @@ class Constants {
     static let HOMEPAGE_IMAGES_ROOT_REMOTE_PATH = HOMEPAGE_ROOT_REMOTE_PATH + "Images/"
     static let HOMEPAGE_FILE_PREFIX = "Homepage_"
     static let HOMEPAGE_IMAGES_FILE_PREFIX = "HomepageImages_"
+    static let HOMEPAGE_LOCAL_DATA_NAME = "homepage"
     
     static let FAVORITES_LOCAL_DATA_NAME = "favorites"
     

@@ -75,6 +75,32 @@ class HomepageRepository {
         }
     }
     
+    func saveHomepageDataToJsonFile(data: Data, onResult: @escaping (DataResult<Data>) -> Void) {
+        let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let homepageDataURL = documentsURL.appendingPathComponent(Constants.HOMEPAGE_LOCAL_DATA_NAME + Constants.JSON_POSTFIX)
+        
+        do {
+            try data.write(to: homepageDataURL)
+            onResult(DataResult(data: data, isSuccess: true))
+        } catch {
+            onResult(DataResult(data: data, isSuccess: false))
+            Logger.log("Failed to saveHomepageDataToJsonFile with error \(error)")
+        }
+    }
+    
+    func getHomepageDataFromLocalData(onResult: @escaping (DataResult<Data>) -> Void) {
+        let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let homepageDataURL = documentsURL.appendingPathComponent(Constants.HOMEPAGE_LOCAL_DATA_NAME + Constants.JSON_POSTFIX)
+        
+        do {
+            let data = try Data(contentsOf: homepageDataURL)
+            onResult(DataResult(data: data, isSuccess: true))
+        } catch {
+            onResult(DataResult(data: nil, isSuccess: false))
+            Logger.log("Failed to getHomepageDataFromLocalData with error \(error)")
+        }
+    }
+    
     func processDownloadedHomepageImages(onResult: @escaping (DataResult<Void>) -> Void) {
         let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
         let destinationPath = documentsURL.appendingPathComponent(Constants.LOCAL_DOCUMENTS_IMAGES_FOLDER)
