@@ -39,6 +39,10 @@ class FavoritesViewController : BaseViewController, UITableViewDelegate, UITable
     
     func initNoFavoritesLabel() {
         
+        if let favoritesLabel = mNoFavoritesLabel {
+            return
+        }
+        
         mNoFavoritesLabel = UILabel()
         mNoFavoritesLabel?.translatesAutoresizingMaskIntoConstraints = false
         self.view.addSubview(mNoFavoritesLabel!)
