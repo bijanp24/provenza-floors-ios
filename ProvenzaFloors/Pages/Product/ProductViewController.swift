@@ -413,7 +413,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
             return
         }
         mImageScrollView?.display(image: image)
-        
+        mProductImage = image
         
         mSelectedProduct = product
         
