@@ -21,7 +21,6 @@ class PickerTextField : UITextField {
     
     override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
         UIMenuController.shared.isMenuVisible = false
-        self.resignFirstResponder()
         return false
     }
     
