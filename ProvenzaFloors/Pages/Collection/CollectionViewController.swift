@@ -145,7 +145,7 @@ class CollectionViewController : BaseViewController, UICollectionViewDelegate, U
             mLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
             mLabel?.translatesAutoresizingMaskIntoConstraints = false
             
-            mLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
+            mLabel?.font = UIFont(name: "SFUIText-Regular", size: 13)
             mLabel?.lineBreakMode = .byWordWrapping
             mLabel?.numberOfLines = 0
             

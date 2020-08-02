@@ -44,7 +44,11 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
     
     var mFavoriteIcon: UIImageView?
     var mShareIcon: UIImageView?
+    var mVideoIcon: UIImageView?
     var mExpandIcon: UIImageView?
+    
+    var mTrailingFavoriteConstraint: NSLayoutConstraint?
+    var mLeadingShareConstraint: NSLayoutConstraint?
     
     var mProductImage : UIImage?
     
@@ -70,15 +74,18 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mIsFavorited = FavoriteManager.getInstance()?.isFavorited(product: mSelectedProduct)
         
         initTitleTextFields()
-        initImageScrollView()
+        //initImageScrollView()
+        initImage()
         initFavoriteAndShareIcons()
-        //initFavoritesAndShare()
-        //initImage()
         initSpecifications()
         initExpandLabel()
         initExpandIcon()
         initProductCarousel()
         initContentViewHeight()
+        
+        
+        //initFavoritesAndShare()
+        //initImage()
         //initSpecs()
         //let scrollHeight = mScrollViewHeight
         //mScrollView.contentSize = CGSize(width: self.view.bounds.width, height: mScrollViewHeight)
@@ -106,7 +113,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mColorNameTextView?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mColorNameTextView!)
         
-        let colorNameFont = UIFont(name: "SFUIText-Regular", size: 16)
+        let colorNameFont = UIFont(name: "SFUIText-Semibold", size: 16)
         mColorNameTextView?.font = colorNameFont
         //mColorNameTextView?.font = UIFont(name: font, size: 16)
         guard let colorNameFontSize = colorNameFont?.lineHeight else {
@@ -137,7 +144,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         guard let skuFontName = mSKUTextView?.font?.fontName else {
             return
         }
-        let skuFont = UIFont(name: "SFUIText-Light", size: 12)
+        let skuFont = UIFont(name: "SFUIText-Regular", size: 14)
         mSKUTextView?.font = skuFont
         guard let skuFontSize = skuFont?.lineHeight else {
             return
@@ -204,9 +211,9 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mContentView.addSubview(mImageView!)
         
         let scale = UIScreen.main.scale
-        let topConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: mSKUTextView, attribute: .bottom, multiplier: 1, constant: 0)
-        let heightConstraint = NSLayoutConstraint(item: mImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 126 * scale)
-        let widthConstraint = NSLayoutConstraint(item: mImageView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 101 * scale)
+        let topConstraint = NSLayoutConstraint(item: mImageView!, attribute: .top, relatedBy: .equal, toItem: mSKUTextView, attribute: .bottom, multiplier: 1, constant: 8)
+        let heightConstraint = NSLayoutConstraint(item: mImageView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 375)
+        let widthConstraint = NSLayoutConstraint(item: mImageView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 300)
         let centerConstraint = NSLayoutConstraint(item: mImageView!, attribute: .centerX, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 0)
         
         mContentView.addConstraints([topConstraint, heightConstraint, widthConstraint, centerConstraint])
@@ -225,7 +232,13 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         guard let imageData = loadItemData(fileName: productFileNameJPG) else {
             return
         }
-        mImageView?.image = UIImage(data: imageData)
+        mProductImage = UIImage(data: imageData)
+        mImageView?.image = mProductImage
+        
+        mImageView?.isUserInteractionEnabled = true
+        
+        let imageViewGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onImageClicked))
+        mImageView?.addGestureRecognizer(imageViewGestureTapRecognizer)
         
     }
     /*
@@ -271,14 +284,23 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
     */
     
     func initFavoriteAndShareIcons() {
+        
+        var trailingFavoriteConstant = -8
+        var leadingShareConstant = 8
+        var leadingVideoConstant = 30
+        if (mSelectedProduct?.mB2BVideo) != nil {
+            trailingFavoriteConstant = -30
+            leadingShareConstant = -12
+        }
+        
         mFavoriteIcon = UIImageView()
         mFavoriteIcon?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mFavoriteIcon!)
         
-        let topFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
-        let trailingFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -8)
+        let topFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .top, relatedBy: .equal, toItem: mImageView!, attribute: .bottom, multiplier: 1, constant: 8)
+        mTrailingFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: CGFloat(trailingFavoriteConstant))
         
-        mContentView.addConstraints([topFavoriteConstraint, trailingFavoriteConstraint])
+        mContentView.addConstraints([topFavoriteConstraint, mTrailingFavoriteConstraint!])
         
         if let isFavorited = mIsFavorited, isFavorited == true {
             mFavoriteIcon?.image = UIImage(named: "favoriteselected")
@@ -295,16 +317,59 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mShareIcon?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mShareIcon!)
         
-        let topShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .top, relatedBy: .equal, toItem: mImageScrollView!, attribute: .bottom, multiplier: 1, constant: 8)
-        let leadingShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 8)
         
-        mContentView.addConstraints([topShareConstraint, leadingShareConstraint])
+        
+        let topShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .top, relatedBy: .equal, toItem: mImageView!, attribute: .bottom, multiplier: 1, constant: 8)
+        mLeadingShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: CGFloat(leadingShareConstant))
+        
+        mContentView.addConstraints([topShareConstraint, mLeadingShareConstraint!])
         
         mShareIcon?.image = UIImage(named: "share")
         mShareIcon?.isUserInteractionEnabled = true
         
         let shareGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onShareClicked))
         mShareIcon?.addGestureRecognizer(shareGestureTapRecognizer)
+
+        
+        mVideoIcon = UIImageView()
+        mVideoIcon?.translatesAutoresizingMaskIntoConstraints = false
+        mContentView.addSubview(mVideoIcon!)
+            
+        let topVideoConstraint = NSLayoutConstraint(item: mVideoIcon!, attribute: .top, relatedBy: .equal, toItem: mImageView!, attribute: .bottom, multiplier: 1, constant: 8)
+        let leadingVideoConstraint = NSLayoutConstraint(item: mVideoIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: CGFloat(leadingVideoConstant))
+            
+        mContentView.addConstraints([topVideoConstraint, leadingVideoConstraint])
+        
+        mVideoIcon?.image = UIImage(named: "video")
+        mVideoIcon?.isUserInteractionEnabled = true
+            
+        let videoGestureTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.onVideoClicked))
+        mVideoIcon?.addGestureRecognizer(videoGestureTapRecognizer)
+        
+        //if (mSelectedProduct?.mB2BVideo == nil || mSelectedProduct?.mB2BVideo == "") {
+        //    mVideoIcon?.isHidden = true
+        //}
+        checkIfShowVideoIcon()
+
+    }
+    
+    func checkIfShowVideoIcon() {
+        if (mSelectedProduct?.mB2BVideo != nil && mSelectedProduct?.mB2BVideo != "") {
+            mVideoIcon?.isHidden = false
+            mContentView.removeConstraint(mTrailingFavoriteConstraint!)
+            mContentView.removeConstraint(mLeadingShareConstraint!)
+            mTrailingFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -30)
+            mLeadingShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -12)
+            mContentView.addConstraints([mTrailingFavoriteConstraint!, mLeadingShareConstraint!])
+        }
+        else {
+            mVideoIcon?.isHidden = true
+            mContentView.removeConstraint(mTrailingFavoriteConstraint!)
+            mContentView.removeConstraint(mLeadingShareConstraint!)
+            mTrailingFavoriteConstraint = NSLayoutConstraint(item: mFavoriteIcon!, attribute: .trailing, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: -8)
+            mLeadingShareConstraint = NSLayoutConstraint(item: mShareIcon!, attribute: .leading, relatedBy: .equal, toItem: mContentView, attribute: .centerX, multiplier: 1, constant: 8)
+            mContentView.addConstraints([mTrailingFavoriteConstraint!, mLeadingShareConstraint!])
+        }
     }
     
     func initSpecifications() {
@@ -408,11 +473,11 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         guard let imageData = loadItemData(fileName: productFileNameJPG) else {
             return
         }
-        //mImageView?.image = UIImage(data: imageData)
+        mImageView?.image = UIImage(data: imageData)
         guard let image = UIImage(data: imageData) else {
             return
         }
-        mImageScrollView?.display(image: image)
+        //mImageScrollView?.display(image: image)
         mProductImage = image
         
         mSelectedProduct = product
@@ -438,6 +503,8 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         
         mExpandIcon?.image = UIImage(named: "showmore")
         mExpandLabel?.text = "Show More"
+        
+        checkIfShowVideoIcon()
         
     }
     
@@ -510,6 +577,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         }
         let controller = UIActivityViewController(activityItems: [image], applicationActivities: nil)
         controller.popoverPresentationController?.sourceView = self.view
+        controller.popoverPresentationController?.sourceRect = CGRect(x: UIScreen.main.bounds.width / 2, y: UIScreen.main.bounds.height / 2, width: 0, height: 0)
         self.present(controller, animated: true, completion: nil)
         
         /*
@@ -519,6 +587,50 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         */
     }
     
+    @objc func onVideoClicked(sender: UITapGestureRecognizer) {
+        
+        guard let b2bUrl = mSelectedProduct?.mB2BVideo else {
+            return
+        }
+        
+        let stringUrl = "https://provenzafloors.com/" + b2bUrl
+        
+        guard let url = URL(string: stringUrl) else {
+            return
+        }
+        
+        if UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        }
+    }
+    
+    @objc func onImageClicked(sender: UITapGestureRecognizer) {
+        //let imageView = sender.view as! UIImageView
+        guard let productFileName = mSelectedProduct?.mFileName else {
+            return
+        }
+        let productFileNameJPG = productFileName + "_lb.jpg"
+        guard let imageData = loadItemData(fileName: productFileNameJPG) else {
+            return
+        }
+        //mImageView?.image = UIImage(data: imageData)
+        let newImageView = UIImageView(image: UIImage(data: imageData))
+        newImageView.frame = UIScreen.main.bounds
+        newImageView.backgroundColor = UIColor(red: 0, green: 0, blue: 0, alpha: 0.7)
+        newImageView.contentMode = .scaleAspectFit
+        newImageView.isUserInteractionEnabled = true
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissFullscreenImage))
+        newImageView.addGestureRecognizer(tap)
+        self.view.addSubview(newImageView)
+        self.navigationController?.isNavigationBarHidden = true
+        self.tabBarController?.tabBar.isHidden = true
+    }
+    
+    @objc func dismissFullscreenImage(_ sender: UITapGestureRecognizer) {
+        self.navigationController?.isNavigationBarHidden = false
+        self.tabBarController?.tabBar.isHidden = false
+        sender.view?.removeFromSuperview()
+    }
     
 }
 
@@ -566,7 +678,7 @@ class Specifications : UIView {
         if let style = product.mDescription, !style.isEmpty {
             mSpecs?.append((title: "STYLE", line1: style.uppercased(), line2: nil))
         }
-        if let width = product.mDisplayWidth, let length = product.mDisplayLength, let thickness = product.mThickness, !width.isEmpty, !length.isEmpty, !thickness.isEmpty {
+        if let width = product.mDisplayWidth, let length = product.mDisplayLength, let thickness = product.mDisplayThickness, !width.isEmpty, !length.isEmpty, !thickness.isEmpty {
             let dimensions = width + " (W) \u{00D7} " + length + " (L) \u{00D7} " + thickness + " (TH)"
             mSpecs?.append((title: "DIMENSIONS", line1: dimensions.uppercased(), line2: nil))
         }
@@ -694,7 +806,7 @@ class Specifications : UIView {
                 titleLabel.translatesAutoresizingMaskIntoConstraints = false
                 self.addSubview(titleLabel)
                 
-                let titleFont = UIFont(name: "SFUIText-Regular", size: 12)
+                let titleFont = UIFont(name: "SFUIText-Semibold", size: 14)
                 titleLabel.font = titleFont
                 guard let titleLabelFontSize = titleFont?.lineHeight else {
                     return
@@ -740,7 +852,7 @@ class Specifications : UIView {
                 
                 dataLine1Label.textAlignment = .center
                 
-                let dataLine1Font = UIFont(name: "SFUIText-Light", size: 12)
+                let dataLine1Font = UIFont(name: "SFUIText-Regular", size: 14)
                 dataLine1Label.font = dataLine1Font
                 guard let dataLine1LabelFontSize = dataLine1Font?.lineHeight else {
                     return
@@ -772,7 +884,7 @@ class Specifications : UIView {
                     
                     dataLine2Label.textAlignment = .center
                     
-                    let dataLine2Font = UIFont(name: "SFUIText-Light", size: 12)
+                    let dataLine2Font = UIFont(name: "SFUIText-Regular", size: 14)
                     dataLine2Label.font = dataLine2Font
                     guard let dataLine2LabelFontSize = dataLine2Font?.lineHeight else {
                         return
@@ -893,7 +1005,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         mTitleLabel = UILabel()
         mTitleLabel?.translatesAutoresizingMaskIntoConstraints = false
         
-        mTitleLabel?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mTitleLabel?.font = UIFont(name: "SFUIText-Semibold", size: 14)
         mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         self.addSubview(mTitleLabel!)
@@ -996,7 +1108,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
             
             self.contentView.addSubview(mLabel!)
             
-            mLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
+            mLabel?.font = UIFont(name: "SFUIText-Regular", size: 13)
             mLabel?.lineBreakMode = .byWordWrapping
             mLabel?.numberOfLines = 0
             

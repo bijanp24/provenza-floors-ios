@@ -120,7 +120,13 @@ class FavoritesViewController : BaseViewController, UITableViewDelegate, UITable
         }
         let controller = UIActivityViewController(activityItems: [shareImage], applicationActivities: nil)
         controller.popoverPresentationController?.sourceView = self.view
+        controller.popoverPresentationController?.sourceRect = CGRect(x: UIScreen.main.bounds.width / 2, y: UIScreen.main.bounds.height / 2, width: 0, height: 0)
         self.present(controller, animated: true, completion: nil)
+
+        
+        
+        
+        
     }
     
     func onRemoveClicked(product: Product?) {
