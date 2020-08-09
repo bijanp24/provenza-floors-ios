@@ -373,9 +373,11 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
     }
     
     func initSpecifications() {
-        let width = mContentView.bounds.width
+        let width = UIScreen.main.bounds.size.width
+        //let width = mContentView.bounds.width
         mSpecsView = Specifications(frame: CGRect(x: 0, y: 0, width: width, height: 0))
         
+        //mSpecsView?.backgroundColor = UIColor.yellow
         
         mContentView.addSubview(mSpecsView!)
         mSpecsView?.translatesAutoresizingMaskIntoConstraints = false
@@ -644,12 +646,15 @@ class Specifications : UIView {
     var mLabelHeights : [CGFloat]?
     var mHeightToExpand : CGFloat = 0
     var mHeight : CGFloat = 0
+    var mWidth : CGFloat = 0
     var mIsExpanded : Bool?
     var mBottomConstraint : NSLayoutConstraint?
     
+    //mSpecsView = Specifications(frame: CGRect(x: 0, y: 0, width: width, height: 0))
     
     override init(frame: CGRect) {
         super.init(frame: frame)
+        mWidth = frame.width
     }
     
     required init?(coder aDecoder: NSCoder) {
@@ -680,7 +685,7 @@ class Specifications : UIView {
         }
         if let width = product.mDisplayWidth, let length = product.mDisplayLength, let thickness = product.mDisplayThickness, !width.isEmpty, !length.isEmpty, !thickness.isEmpty {
             let dimensions = width + " (W) \u{00D7} " + length + " (L) \u{00D7} " + thickness + " (TH)"
-            mSpecs?.append((title: "DIMENSIONS", line1: dimensions.uppercased(), line2: nil))
+            mSpecs?.append((title: "DIMENSIONS", line1: dimensions, line2: nil))
         }
         if let wearLayer = product.mWearLayer, !wearLayer.isEmpty {
             mSpecs?.append((title: "WEAR LAYER", line1: wearLayer.uppercased(), line2: nil))
@@ -803,6 +808,7 @@ class Specifications : UIView {
             if let title = spec.title, let line1 = spec.line1 {
                 
                 let titleLabel = UILabel()
+                //titleLabel.backgroundColor = UIColor.yellow
                 titleLabel.translatesAutoresizingMaskIntoConstraints = false
                 self.addSubview(titleLabel)
                 
@@ -830,7 +836,7 @@ class Specifications : UIView {
                 let width = self.frame.width
                 
                 let titleHeightConstraint = NSLayoutConstraint(item: titleLabel, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: titleLabelFontSize)
-                let titleWidthConstraint = NSLayoutConstraint(item: titleLabel, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: width)
+                let titleWidthConstraint = NSLayoutConstraint(item: titleLabel, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mWidth)
                 let titleCenterConstraint = NSLayoutConstraint(item: titleLabel, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
                 
                 
@@ -847,6 +853,7 @@ class Specifications : UIView {
                 //DataLine1Label
                 
                 let dataLine1Label = UILabel()
+                //dataLine1Label.backgroundColor = UIColor.yellow
                 dataLine1Label.translatesAutoresizingMaskIntoConstraints = false
                 self.addSubview(dataLine1Label)
                 
@@ -862,7 +869,7 @@ class Specifications : UIView {
                 
                 let dataLine1TopConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .top, relatedBy: .equal, toItem: titleLabel, attribute: .bottom, multiplier: 1, constant: 2)
                 let dataLine1HeightConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: dataLine1LabelFontSize)
-                let dataLine1WidthConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: width)
+                let dataLine1WidthConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mWidth)
                 let dataLine1CenterConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
                 
                 
@@ -880,6 +887,7 @@ class Specifications : UIView {
                 if let line2 = spec.line2 {
                     
                     let dataLine2Label = UILabel()
+                    //dataLine2Label.backgroundColor = UIColor.yellow
                     dataLine2Label.translatesAutoresizingMaskIntoConstraints = false
                     
                     dataLine2Label.textAlignment = .center
@@ -894,7 +902,7 @@ class Specifications : UIView {
                     
                     let dataLine2TopConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .top, relatedBy: .equal, toItem: dataLine1Label, attribute: .bottom, multiplier: 1, constant: 2)
                     let dataLine2HeightConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: dataLine2LabelFontSize)
-                    let dataLine2WidthConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: width)
+                    let dataLine2WidthConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mWidth)
                     let dataLine2CenterConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
                     
                     self.addSubview(dataLine2Label)
