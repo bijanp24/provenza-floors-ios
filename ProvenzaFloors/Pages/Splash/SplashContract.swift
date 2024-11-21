@@ -9,7 +9,15 @@
 import Foundation
 
 protocol SplashView {
+    func renderProgressDescription(description: String)
+    
+    func renderProgressValue(value: Double)
+    
+    func renderLoadError(error: String)
+    
     func onDataLoaded()
+    
+    func onDataErrorNeedToBlockUser()
 }
 
 protocol SplashActions {

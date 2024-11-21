@@ -25,6 +25,9 @@ class Dealer{
     let LATITUDE_JSON_NODE = "latitude"
     let LONGITUDE_JSON_NODE = "longitude"
     let ENABLE_JSON_NODE = "enable"
+    //TODO will be added in JSON
+    let IS_BLACKLISTED_JSON_NODE = "isBlacklisted"
+    let FACEBOOK_JSON_NODE = "facebook"
     
     var mID : String?
     var mBusinessName : String?
@@ -41,6 +44,9 @@ class Dealer{
     var mLatitude : String?
     var mLongitude : String?
     var mEnable : String?
+    var mIsBlackListed: Bool?
+    
+    var mFacebook : String?
     
     init(jsonMapOptional: [String: Any]?){
         
@@ -63,7 +69,9 @@ class Dealer{
         mLatitude = jsonMap[LATITUDE_JSON_NODE] as? String
         mLongitude = jsonMap[LONGITUDE_JSON_NODE] as? String
         mEnable = jsonMap[ENABLE_JSON_NODE] as? String
-        
+        //TODO mIsBlackListed = jsonMap[IS_BLACKLISTED_JSON_NODE] as? Bool
+        mIsBlackListed = false
+        mFacebook = jsonMap[FACEBOOK_JSON_NODE] as? String
     }
-    
+
 }
