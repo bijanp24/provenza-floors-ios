@@ -37,6 +37,11 @@ class Product {
     let CONSTRUCTION_TYPE_JSON_NODE = "constructiontype"
     let AVAILABILITY_JSON_NODE = "availability"
     let WEAR_LAYER_JSON_NODE = "wearlayer"
+    let WEARRATING_STYLE_JSON_NODE = "wearrating"
+    let EDGE_STYLE_JSON_NODE = "edgestyle"
+    let SURFACE_STYLE_JSON_NODE = "surfacestyle"
+    let LOCKING_SYSTEM_JSON_NODE = "lockingsystem"
+    let CERTIFICATIONS_JSON_NODE = "certifications"
 
     
     var mID: String?
@@ -66,6 +71,11 @@ class Product {
     var mConstructionType: String?
     var mAvailability: String?
     var mWearLayer: String?
+    var mWearRating: String?
+    var mEdgeStyle: String?
+    var mSurfaceStyle: String?
+    var mLockingSystem: String?
+    var mCertifications: String?
     
     init(jsonMapOptional: [String: Any]?){
         
@@ -100,6 +110,12 @@ class Product {
         mConstructionType = jsonMap[CONSTRUCTION_TYPE_JSON_NODE] as? String
         mAvailability = jsonMap[AVAILABILITY_JSON_NODE] as? String
         mWearLayer = jsonMap[WEAR_LAYER_JSON_NODE] as? String
+        mWearRating = jsonMap[WEARRATING_STYLE_JSON_NODE] as? String
+        mEdgeStyle = jsonMap[EDGE_STYLE_JSON_NODE] as? String
+        mSurfaceStyle = jsonMap[SURFACE_STYLE_JSON_NODE] as? String
+        mLockingSystem = jsonMap[LOCKING_SYSTEM_JSON_NODE] as? String
+        mCertifications = jsonMap[CERTIFICATIONS_JSON_NODE] as? String
+        
 
     }
     
@@ -131,7 +147,13 @@ class Product {
             INSTALL_TYPE_JSON_NODE : mInstallType as Any,
             CONSTRUCTION_TYPE_JSON_NODE : mConstructionType as Any,
             AVAILABILITY_JSON_NODE : mAvailability as Any,
-            WEAR_LAYER_JSON_NODE : mWearLayer as Any
+            WEAR_LAYER_JSON_NODE : mWearLayer as Any,
+            WEARRATING_STYLE_JSON_NODE : mWearRating as Any,
+            EDGE_STYLE_JSON_NODE : mEdgeStyle as Any,
+            SURFACE_STYLE_JSON_NODE : mSurfaceStyle as Any,
+            LOCKING_SYSTEM_JSON_NODE : mLockingSystem as Any,
+            CERTIFICATIONS_JSON_NODE : mCertifications as Any
+            
             
         ]
         return jsonMap

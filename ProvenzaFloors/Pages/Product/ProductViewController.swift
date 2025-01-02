@@ -373,7 +373,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
     }
     
     func initSpecifications() {
-        let width = UIScreen.main.bounds.size.width
+        let width = UIScreen.main.bounds.size.width - 6;
         //let width = mContentView.bounds.width
         mSpecsView = Specifications(frame: CGRect(x: 0, y: 0, width: width, height: 0))
         
@@ -616,6 +616,7 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
             return
         }
         //mImageView?.image = UIImage(data: imageData)
+        
         let newImageView = UIImageView(image: UIImage(data: imageData))
         newImageView.frame = UIScreen.main.bounds
         newImageView.backgroundColor = UIColor(red: 0, green: 0, blue: 0, alpha: 0.7)
@@ -678,42 +679,57 @@ class Specifications : UIView {
             return
         }
         if let species = product.mSpecie, !species.isEmpty {
-            mSpecs?.append((title: "SPECIES", line1: species.uppercased(), line2: nil))
+            mSpecs?.append((title: "SPECIES", line1: species, line2: nil))
         }
         if let style = product.mDescription, !style.isEmpty {
-            mSpecs?.append((title: "STYLE", line1: style.uppercased(), line2: nil))
+            mSpecs?.append((title: "STYLE", line1: style, line2: nil))
         }
         if let width = product.mDisplayWidth, let length = product.mDisplayLength, let thickness = product.mDisplayThickness, !width.isEmpty, !length.isEmpty, !thickness.isEmpty {
             let dimensions = width + " (W) \u{00D7} " + length + " (L) \u{00D7} " + thickness + " (TH)"
             mSpecs?.append((title: "DIMENSIONS", line1: dimensions, line2: nil))
         }
+        if let wearRating = product.mWearRating, !wearRating.isEmpty {
+            mSpecs?.append((title: "WEAR RATING", line1: wearRating, line2: nil))
+        }
+        if let edgeStyle = product.mEdgeStyle, !edgeStyle.isEmpty {
+            mSpecs?.append((title: "EDGE STYLE", line1: edgeStyle, line2: nil))
+        }
+        if let surfaceStyle = product.mSurfaceStyle, !surfaceStyle.isEmpty {
+            mSpecs?.append((title: "SURFACE STYLE", line1: surfaceStyle, line2: nil))
+        }
+        if let lockingSystem = product.mLockingSystem, !lockingSystem.isEmpty {
+            mSpecs?.append((title: "WEAR RATING", line1: lockingSystem, line2: nil))
+        }
+        if let certifications = product.mCertifications, !certifications.isEmpty {
+            mSpecs?.append((title: "CERTIFICATIONS", line1: certifications, line2: nil))
+        }
         if let wearLayer = product.mWearLayer, !wearLayer.isEmpty {
-            mSpecs?.append((title: "WEAR LAYER", line1: wearLayer.uppercased(), line2: nil))
+            mSpecs?.append((title: "WEAR LAYER", line1: wearLayer, line2: nil))
         }
         if let availability = product.mAvailability, !availability.isEmpty {
-            mSpecs?.append((title: "AVAILABILITY", line1: availability.uppercased(), line2: nil))
+            mSpecs?.append((title: "AVAILABILITY", line1: availability, line2: nil))
         }
         if let finish = product.mFinishType, !finish.isEmpty {
-            mSpecs?.append((title: "FINISH", line1: finish.uppercased(), line2: nil))
+            mSpecs?.append((title: "FINISH", line1: finish, line2: nil))
         }
         if let grade = product.mGrade, !grade.isEmpty {
-            mSpecs?.append((title: "GRADE", line1: grade.uppercased(), line2: nil))
+            mSpecs?.append((title: "GRADE", line1: grade, line2: nil))
         }
         if let construction = product.mConstructionType, !construction.isEmpty {
-            mSpecs?.append((title: "CONSTRUCTION", line1: construction.uppercased(), line2: nil))
+            mSpecs?.append((title: "CONSTRUCTION", line1: construction, line2: nil))
         }
         if let installation = product.mInstallType, !installation.isEmpty {
-            mSpecs?.append((title: "INSTALLATION", line1: installation.uppercased(), line2: nil))
+            mSpecs?.append((title: "INSTALLATION", line1: installation, line2: nil))
         }
         if let residentialWarranty = product.mResidentialWarranty, !residentialWarranty.isEmpty {
             if let commercialWarranty = product.mCommercialWarranty, !commercialWarranty.isEmpty {
-                    mSpecs?.append((title: "WARRANTY", line1: residentialWarranty.uppercased(), line2: commercialWarranty.uppercased()))
+                    mSpecs?.append((title: "WARRANTY", line1: residentialWarranty, line2: commercialWarranty))
             } else {
-                mSpecs?.append((title: "WARRANTY", line1: residentialWarranty.uppercased(), line2: nil))
+                mSpecs?.append((title: "WARRANTY", line1: residentialWarranty, line2: nil))
             }
         }
         if let coverage = product.mCoverage, !coverage.isEmpty {
-            mSpecs?.append((title: "COVERAGE", line1: coverage.uppercased(), line2: nil))
+            mSpecs?.append((title: "COVERAGE", line1: coverage, line2: nil))
         }
         
     }
@@ -859,6 +875,7 @@ class Specifications : UIView {
                 
                 dataLine1Label.textAlignment = .center
                 
+                
                 let dataLine1Font = UIFont(name: "SFUIText-Regular", size: 14)
                 dataLine1Label.font = dataLine1Font
                 guard let dataLine1LabelFontSize = dataLine1Font?.lineHeight else {
@@ -868,7 +885,11 @@ class Specifications : UIView {
                 dataLine1Label.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
                 
                 let dataLine1TopConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .top, relatedBy: .equal, toItem: titleLabel, attribute: .bottom, multiplier: 1, constant: 2)
-                let dataLine1HeightConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: dataLine1LabelFontSize)
+                
+                
+                let dataLine1HeightConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .height, relatedBy: .greaterThanOrEqual, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: dataLine1LabelFontSize)
+                
+                
                 let dataLine1WidthConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mWidth)
                 let dataLine1CenterConstraint = NSLayoutConstraint(item: dataLine1Label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
                 
@@ -876,6 +897,9 @@ class Specifications : UIView {
                 self.addConstraints([dataLine1TopConstraint, dataLine1HeightConstraint, dataLine1WidthConstraint, dataLine1CenterConstraint])
                 
                 dataLine1Label.text = line1
+                dataLine1Label.lineBreakMode = .byWordWrapping
+                dataLine1Label.numberOfLines = 0
+                dataLine1Label.heightAnchor.constraint(greaterThanOrEqualToConstant: 20).isActive = true
                 mLabels?.append(dataLine1Label)
                 mHeight += dataLine1LabelFontSize + 8
                 mLabelHeights?.append(dataLine1LabelFontSize + 8)
@@ -901,14 +925,19 @@ class Specifications : UIView {
                     dataLine2Label.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
                     
                     let dataLine2TopConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .top, relatedBy: .equal, toItem: dataLine1Label, attribute: .bottom, multiplier: 1, constant: 2)
+                    
                     let dataLine2HeightConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: dataLine2LabelFontSize)
-                    let dataLine2WidthConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mWidth)
+                     
+                    let dataLine2WidthConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .width, relatedBy: .greaterThanOrEqual, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mWidth)
                     let dataLine2CenterConstraint = NSLayoutConstraint(item: dataLine2Label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0)
                     
                     self.addSubview(dataLine2Label)
                     self.addConstraints([dataLine2TopConstraint, dataLine2HeightConstraint, dataLine2WidthConstraint, dataLine2CenterConstraint])
                     
                     dataLine2Label.text = line2
+                    dataLine2Label.lineBreakMode = .byWordWrapping
+                    dataLine2Label.numberOfLines = 0
+                    dataLine2Label.heightAnchor.constraint(greaterThanOrEqualToConstant: 20).isActive = true
                     mHeight += dataLine2LabelFontSize + 8
                     mLabelHeights?.append(dataLine2LabelFontSize + 8)
                     mLabels?.append(dataLine2Label)
