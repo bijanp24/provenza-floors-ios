@@ -67,20 +67,11 @@ class CollectionsRepository {
     }
     
     func serializeProductsData(data: Data) -> ProductResponse {
-        return ProductResponse(jsonMapOptional: JsonUtil.getJsonMap(rawData: data))
+        do {
+            return try JSONDecoder().decode(ProductResponse.self, from: data)
+        } catch {
+            Logger.log("Failed to decode ProductResponse: \(error)")
+            return ProductResponse()
+        }
     }
-    
-    func getCollectionsFromFile(filePath: String, onResult: @escaping (DataResult<Data>) -> Void) {
-        
-    }
-    
-    func saveCollectionsToFile(fileData: Data, onResult: @escaping (DataResult<Void>) -> Void) {
-        
-    }
-    
-    func serializeCollectionsToMemory(fileData: Data, onResult: @escaping (DataResult<Void>) -> Void) {
-        
-    }
-    
-    
 }

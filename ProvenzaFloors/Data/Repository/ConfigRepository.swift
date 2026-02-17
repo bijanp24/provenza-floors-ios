@@ -30,8 +30,13 @@ class ConfigRepository {
                 return
             }
             
-            let config = Config(jsonMapOptional: JsonUtil.getJsonMap(rawData: jsonRawData))
-            onSuccess(config)
+            do {
+                let config = try JSONDecoder().decode(Config.self, from: jsonRawData)
+                onSuccess(config)
+            } catch {
+                Logger.log("Failed to decode Config: \(error)")
+                onError()
+            }
         }
         
         guard let configObserver = getConfigObserver else {

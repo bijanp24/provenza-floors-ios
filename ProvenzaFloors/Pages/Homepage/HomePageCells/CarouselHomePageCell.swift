@@ -95,7 +95,7 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         
         self.contentView.addSubview(mSelectAllLabel!)
         
-        mSelectAllLabel?.font = UIFont(name: "SFUIText-Semibold", size: 13)
+        mSelectAllLabel?.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
         mSelectAllLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         let actionButtonTrailingConstraint = NSLayoutConstraint(item: mSelectAllLabel!, attribute: .trailing, relatedBy: .equal, toItem: self.contentView, attribute: .trailing, multiplier: 1, constant: -14)
@@ -111,7 +111,7 @@ class CarouselHomePageCell : HomePageCell, UICollectionViewDelegate, UICollectio
         
         self.contentView.addSubview(mTitleLabel!)
         
-        mTitleLabel?.font = UIFont(name: "SFUIText-Semibold", size: 14)
+        mTitleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
         mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         let titleLabelLeadingConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 14)
@@ -249,7 +249,7 @@ class CarouselCollectionCell : UICollectionViewCell {
         
         self.contentView.addSubview(mLabel!)
         
-        mLabel?.font = UIFont(name: "SFUIText-Regular", size: 13)
+        mLabel?.font = UIFont.systemFont(ofSize: 13, weight: .regular)
         mLabel?.lineBreakMode = .byWordWrapping
         mLabel?.numberOfLines = 0
         

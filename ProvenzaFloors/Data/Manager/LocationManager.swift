@@ -34,52 +34,33 @@ class LocationManager : NSObject, CLLocationManagerDelegate{
     
     func startLocationService() {
         mLocationManager.delegate = self
-        switch CLLocationManager.authorizationStatus() {
-            
+        switch mLocationManager.authorizationStatus {
         case .notDetermined:
             mLocationManager.requestWhenInUseAuthorization()
+        case .restricted, .denied:
             break
-        case .restricted:
-            //TODO
-            break
-        case .denied:
-            //publishPermissionDenied()
-            break
-        case .authorizedAlways:
+        case .authorizedAlways, .authorizedWhenInUse:
             mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
             mLocationManager.startUpdatingLocation()
-            break
-        case .authorizedWhenInUse:
-            mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
-            mLocationManager.startUpdatingLocation()
+        @unknown default:
             break
         }
-        
-        
     }
-    
-    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-        switch status {
-            
-            case .notDetermined:
-                break
-            case .restricted:
-                break
-            case .denied:
-                break
-            case .authorizedAlways,
-                 .authorizedWhenInUse:
-                 mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
-                 mLocationManager.startUpdatingLocation()
-                 guard let observers = mObservers else {
-                     return
-                 }
-                 for observer in observers {
-                     observer.onLocationPermissionChanged()
-                 }
-                 break
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        switch manager.authorizationStatus {
+        case .notDetermined, .restricted, .denied:
+            break
+        case .authorizedAlways, .authorizedWhenInUse:
+            mLocationManager.desiredAccuracy = kCLLocationAccuracyBest
+            mLocationManager.startUpdatingLocation()
+            guard let observers = mObservers else { return }
+            for observer in observers {
+                observer.onLocationPermissionChanged()
+            }
+        @unknown default:
+            break
         }
-        
     }
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {

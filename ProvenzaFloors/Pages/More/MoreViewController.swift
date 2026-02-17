@@ -61,7 +61,7 @@ class MoreViewController : BaseViewController {
         mHeadquartersTitle?.translatesAutoresizingMaskIntoConstraints = false
         mHeadquartersTitle?.text = "Corporate Headquarters:"
         mHeadquartersTitle?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mHeadquartersTitle?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mHeadquartersTitle?.font = UIFont.systemFont(ofSize: 14, weight: .regular)
         
         mContentView.addSubview(mHeadquartersTitle!)
         //mLabel?.lineBreakMode = .byWordWrapping
@@ -77,7 +77,7 @@ class MoreViewController : BaseViewController {
         mHeadquartersText?.translatesAutoresizingMaskIntoConstraints = false
         mHeadquartersText?.text = "15541 Mosher Avenue, Tustin, California 92780 United States\n\nNot Open to the Public \u{2014} Please use our \"Retailer Locator\" to find an authorized Provenza retailer near you."
         mHeadquartersText?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mHeadquartersText?.font = UIFont(name: "SFUIText-Light", size: 11)
+        mHeadquartersText?.font = UIFont.systemFont(ofSize: 11, weight: .light)
         
         mHeadquartersText?.lineBreakMode = .byWordWrapping
         mHeadquartersText?.numberOfLines = 0
@@ -96,7 +96,7 @@ class MoreViewController : BaseViewController {
         mContactTitle?.translatesAutoresizingMaskIntoConstraints = false
         mContactTitle?.text = "Contact Information:"
         mContactTitle?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mContactTitle?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mContactTitle?.font = UIFont.systemFont(ofSize: 14, weight: .regular)
         
         mContentView.addSubview(mContactTitle!)
         //mLabel?.lineBreakMode = .byWordWrapping
@@ -112,7 +112,7 @@ class MoreViewController : BaseViewController {
         mContactText?.translatesAutoresizingMaskIntoConstraints = false
         mContactText?.text = "Toll Free: +1 (877) 455-7890\nDirect: +1 (949) 788-0900\nFax: +1 (949) 788-0515\nEmail: support@provenzafloors.com"
         mContactText?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mContactText?.font = UIFont(name: "SFUIText-Light", size: 11)
+        mContactText?.font = UIFont.systemFont(ofSize: 11, weight: .light)
         
         mContactText?.lineBreakMode = .byWordWrapping
         mContactText?.numberOfLines = 0
@@ -131,7 +131,7 @@ class MoreViewController : BaseViewController {
         mPrivacyTitle?.translatesAutoresizingMaskIntoConstraints = false
         mPrivacyTitle?.text = "Your Privacy:"
         mPrivacyTitle?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mPrivacyTitle?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mPrivacyTitle?.font = UIFont.systemFont(ofSize: 14, weight: .regular)
         
         mContentView.addSubview(mPrivacyTitle!)
         //mLabel?.lineBreakMode = .byWordWrapping
@@ -147,7 +147,7 @@ class MoreViewController : BaseViewController {
         mPrivacyText?.translatesAutoresizingMaskIntoConstraints = false
         mPrivacyText?.text = "In using this APP, we may ask for permission to use your current location to find a retailer nearby, and/or request permission to access your device to \"share\" a product photo to it. We do not collect and/or store any data from your device. We do not use \"cookies.\" We value your privacy."
         mPrivacyText?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mPrivacyText?.font = UIFont(name: "SFUIText-Light", size: 11)
+        mPrivacyText?.font = UIFont.systemFont(ofSize: 11, weight: .light)
         
         mPrivacyText?.lineBreakMode = .byWordWrapping
         mPrivacyText?.numberOfLines = 0
@@ -166,7 +166,7 @@ class MoreViewController : BaseViewController {
         mTermsTitle?.translatesAutoresizingMaskIntoConstraints = false
         mTermsTitle?.text = "Terms of Use:"
         mTermsTitle?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mTermsTitle?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mTermsTitle?.font = UIFont.systemFont(ofSize: 14, weight: .regular)
         
         mContentView.addSubview(mTermsTitle!)
         //mLabel?.lineBreakMode = .byWordWrapping
@@ -182,7 +182,7 @@ class MoreViewController : BaseViewController {
         mTermsText?.translatesAutoresizingMaskIntoConstraints = false
         mTermsText?.text = "Product images, including but not limited to, floor samples and room scene photos shown here may vary in color, detail, and/or appearance to the actual products they represent due to variations in lighting, product samples, and/or variation in graphics settings among viewing devices. No warranty is made on product photography displayed here.\n\nProducts and product information shown here is subject to change without notice or obligation.\n\nOnce you have narrowed your product search using this app, please use our \"Retailer Locator\" to find an authorized Provenza retailer nearby to see the actual showroom sample before making your final selection and purchase.\n\n\u{00A9}2019 Provenza Floors, Inc. All Rights Reserved."
         mTermsText?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        mTermsText?.font = UIFont(name: "SFUIText-Light", size: 11)
+        mTermsText?.font = UIFont.systemFont(ofSize: 11, weight: .light)
         
         mTermsText?.lineBreakMode = .byWordWrapping
         mTermsText?.numberOfLines = 0

@@ -78,9 +78,9 @@ class CollectionViewController : BaseViewController, UICollectionViewDelegate, U
         
         let collectionViewLeadingConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .leading, relatedBy: .equal, toItem: self.view, attribute: .leading, multiplier: 1, constant: 28)
         let collectionViewTrailingConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .trailing, relatedBy: .equal, toItem: self.view, attribute: .trailing, multiplier: 1, constant: -28)
-        let collectionViewTopConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .top, relatedBy: .equal, toItem: self.topLayoutGuide, attribute: .bottom, multiplier: 1, constant: 28)
+        let collectionViewTopConstraint = mCollectionView!.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor, constant: 28)
         //let collectionViewHeightConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 128)
-        let collectionViewBottomConstraint = NSLayoutConstraint(item: mCollectionView!, attribute: .bottom, relatedBy: .equal, toItem: self.bottomLayoutGuide, attribute: .top, multiplier: 1, constant: 0)
+        let collectionViewBottomConstraint = mCollectionView!.bottomAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.bottomAnchor)
         
         self.view.addConstraints([collectionViewLeadingConstraint, collectionViewTrailingConstraint, collectionViewTopConstraint, collectionViewBottomConstraint])
         
@@ -145,7 +145,7 @@ class CollectionViewController : BaseViewController, UICollectionViewDelegate, U
             mLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
             mLabel?.translatesAutoresizingMaskIntoConstraints = false
             
-            mLabel?.font = UIFont(name: "SFUIText-Regular", size: 13)
+            mLabel?.font = UIFont.systemFont(ofSize: 13, weight: .regular)
             mLabel?.lineBreakMode = .byWordWrapping
             mLabel?.numberOfLines = 0
             

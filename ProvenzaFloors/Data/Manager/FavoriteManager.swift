@@ -32,22 +32,13 @@ class FavoriteManager {
         guard let favorites = mFavorites else {
             return
         }
-        var favoritesJsonMaps = [[String: Any]]()
-        
-        for favorite in favorites {
-            favoritesJsonMaps.append(favorite.getJsonMap())
+        let response = FavoriteResponse(mFavorites: favorites)
+        do {
+            let jsonData = try JSONEncoder().encode(response)
+            mFavoritesRepository?.saveFavoriteDataToJsonFile(data: jsonData, onResult: { _ in })
+        } catch {
+            Logger.log("Failed to encode favorites: \(error)")
         }
-        let favoritesJsonMapToSave : [String : Any] = [
-            "favorites" : favoritesJsonMaps
-        ]
-        guard let jsonData = JsonUtil.getDataFromJsonMap(jsonMap: favoritesJsonMapToSave) else {
-            return
-        }
-        
-        mFavoritesRepository?.saveFavoriteDataToJsonFile(data: jsonData, onResult: {(resultData) in
-            //not sure what do
-        })
-        
     }
     
     func setFavorites(products: [Product]?) {

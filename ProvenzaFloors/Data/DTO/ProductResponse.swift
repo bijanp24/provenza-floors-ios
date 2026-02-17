@@ -8,33 +8,11 @@
 
 import Foundation
 
-class ProductResponse {
+struct ProductResponse: Codable {
 
-    let PRODUCTS_JSON_NODE = "products"
-    
     var mProducts: [Product]?
-    
-    init(jsonMapOptional: [String: Any]?){
-        guard let jsonMap = jsonMapOptional else {
-            return
-        }
-        
-        let productDictionariesOptional = jsonMap[PRODUCTS_JSON_NODE] as? [[String: Any]]
-        guard let productDictionaries = productDictionariesOptional else {
-            return
-        }
-        
-        loadProductDictionaries(dictionaries: productDictionaries)
+
+    enum CodingKeys: String, CodingKey {
+        case mProducts = "products"
     }
-    
-    func loadProductDictionaries(dictionaries: [[String : Any]]) {
-        mProducts = [Product]()
-        for dictionary in dictionaries {
-            let product = Product(jsonMapOptional: dictionary)
-            mProducts?.append(product)
-        }
-    }
-    
 }
-
-

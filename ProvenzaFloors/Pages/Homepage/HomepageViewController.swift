@@ -27,18 +27,13 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
         self.navigationController?.setNavigationBarHidden(false, animated: true)
     }
  
-    override func didRotate(from fromInterfaceOrientation: UIInterfaceOrientation) {
-        //var rows = [IndexPath]()
-        //rows.append(IndexPath(row: 0, section: 0))
-        //rows.append(IndexPath(row: 1, section: 0))
-        //mHomePageView?.reloadRows(at: rows, with: .none)
-        //mHomePageView?.reloadData()
-    }
-    
-    override func willAnimateRotation(to toInterfaceOrientation: UIInterfaceOrientation, duration: TimeInterval) {
-        let sliderCell = mHomePageView?.cellForRow(at: IndexPath(row: 0, section: 0)) as? SliderHomePageCell
-        sliderCell?.updateSliderHeightConstraint()
-        mHomePageView?.reloadData()
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: { _ in
+            let sliderCell = self.mHomePageView?.cellForRow(at: IndexPath(row: 0, section: 0)) as? SliderHomePageCell
+            sliderCell?.updateSliderHeightConstraint()
+            self.mHomePageView?.reloadData()
+        })
     }
     
     func initHomePage() {
@@ -84,31 +79,5 @@ class HomepageViewController : BaseViewController, HomepageView, UITableViewDele
         return self.navigationController
     }
     
-    /*override func viewDidLoad() {
-        initPresenter()
-        initSlider()
-        
-        if let dealers = DealerManager.getInstance()?.mDealers {
-            Logger.log("Dealer manager has \(dealers.count) dealers loaded")
-        }
-    }
-    
-    func initPresenter() {
-        mPresenter = HomepagePresenter(view: self)
-    }
-    
-    func initSlider() {
-        mSlider.slideshowInterval = 5.0
-        mPresenter?.loadHomepage()
-    }
-    
-    func onSliderImagesLoaded(images: [InputSource]?) {
-        guard let sliderImages = images else {
-            Logger.log("Unable to unwrap slider image sources")
-            return
-        }
-        
-        mSlider.setImageInputs(sliderImages)
-    }*/
     
 }

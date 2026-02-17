@@ -38,7 +38,11 @@ class FavoriteRepository {
 
     
     func serializeFavoritesData(data: Data) -> FavoriteResponse {
-        return FavoriteResponse(jsonMapOptional: JsonUtil.getJsonMap(rawData: data))
+        do {
+            return try JSONDecoder().decode(FavoriteResponse.self, from: data)
+        } catch {
+            Logger.log("Failed to decode FavoriteResponse: \(error)")
+            return FavoriteResponse()
+        }
     }
-    
 }

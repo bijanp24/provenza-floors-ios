@@ -8,31 +8,11 @@
 
 import Foundation
 
-class DealerResponse {
-    
-    let DEALERS_JSON_NODE = "dealers"
-    
+struct DealerResponse: Codable {
+
     var mDealers: [Dealer]?
-    
-    init(jsonMapOptional: [String: Any]?){
-        guard let jsonMap = jsonMapOptional else {
-            return
-        }
-        
-        let dealerDictionariesOptional = jsonMap[DEALERS_JSON_NODE] as? [[String: Any]]
-        guard let dealerDictionaries = dealerDictionariesOptional else {
-            return
-        }
-        
-        loadDealerDictionaries(dictionaries: dealerDictionaries)
+
+    enum CodingKeys: String, CodingKey {
+        case mDealers = "dealers"
     }
-    
-    func loadDealerDictionaries(dictionaries: [[String : Any]]) {
-        mDealers = [Dealer]()
-        for dictionary in dictionaries {
-            let dealer = Dealer(jsonMapOptional: dictionary)
-            mDealers?.append(dealer)
-        }
-    }
-    
 }

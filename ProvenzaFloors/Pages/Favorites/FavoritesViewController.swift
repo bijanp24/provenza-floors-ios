@@ -47,7 +47,7 @@ class FavoritesViewController : BaseViewController, UITableViewDelegate, UITable
         mNoFavoritesLabel?.translatesAutoresizingMaskIntoConstraints = false
         self.view.addSubview(mNoFavoritesLabel!)
         
-        mNoFavoritesLabel?.font = UIFont(name: "SFUIText-Regular", size: 12)
+        mNoFavoritesLabel?.font = UIFont.systemFont(ofSize: 12, weight: .regular)
         mNoFavoritesLabel?.text = "You haven't saved any favorites yet."
         mNoFavoritesLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
@@ -268,7 +268,7 @@ class FavoritesCell : UITableViewCell {
         mTitleLabel?.translatesAutoresizingMaskIntoConstraints = false
         self.contentView.addSubview(mTitleLabel!)
         
-        mTitleLabel?.font = UIFont(name: "SFUIText-Regular", size: 14)
+        mTitleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .regular)
         mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         let titleLabelCenterYConstraint = NSLayoutConstraint(item: mTitleLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .centerY, multiplier: 1, constant: -4)
@@ -280,7 +280,7 @@ class FavoritesCell : UITableViewCell {
         mCollectionLabel?.translatesAutoresizingMaskIntoConstraints = false
         self.contentView.addSubview(mCollectionLabel!)
         
-        mCollectionLabel?.font = UIFont(name: "SFUIText-Light", size: 11)
+        mCollectionLabel?.font = UIFont.systemFont(ofSize: 11, weight: .light)
         mCollectionLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         let collectionLabelTopConstraint = NSLayoutConstraint(item: mCollectionLabel!, attribute: .top, relatedBy: .equal, toItem: mTitleLabel!, attribute: .bottom, multiplier: 1, constant: 2)

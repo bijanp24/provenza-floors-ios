@@ -95,7 +95,7 @@ class SplashViewController : BaseViewController, SplashView {
         
         self.view.addConstraints([descriptionTopConstraint, descriptionCenterConstraint])
         mDescriptionLabel?.textColor = UIColor.white
-        mDescriptionLabel?.font = UIFont(name: "SFUIText-Regular", size: 10)
+        mDescriptionLabel?.font = UIFont.systemFont(ofSize: 10, weight: .regular)
         
     }
     

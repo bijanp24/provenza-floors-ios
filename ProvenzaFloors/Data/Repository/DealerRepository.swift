@@ -67,35 +67,11 @@ class DealerRepository {
     }
     
     func serializeDealersData(data: Data) -> DealerResponse {
-        return DealerResponse(jsonMapOptional: JsonUtil.getJsonMap(rawData: data))
+        do {
+            return try JSONDecoder().decode(DealerResponse.self, from: data)
+        } catch {
+            Logger.log("Failed to decode DealerResponse: \(error)")
+            return DealerResponse()
+        }
     }
-    
-    /*func getDealersFromServer(filePath: String, onResult: @escaping (DataResult<DealerResponse>) -> Void) {
-        guard let isLoggedIn = AuthManager.getInstance()?.isLoggedIn(), isLoggedIn == true else {
-            Logger.log("Not logged in! Cannot get dealers")
-            onResult(DataResult(data: nil, isSuccess: false))
-            return
-        }
-        
-        Logger.log("fetching dealers from server using the remote path \(filePath)")
-        
-        let storage = Storage.storage()
-        let storageReference = storage.reference()
-        let dealerJsonReference = storageReference.child(filePath)
-        
-        dealerJsonReference.getData(maxSize: Constants.MAX_JSON_DATA_SIZE) { (jsonRawDataOptional, fetchErrorOptional) in
-            guard let jsonRawData = jsonRawDataOptional else {
-                Logger.log("Error unwrapping raw json data. Nothing to do!")
-                onResult(DataResult(data: nil, isSuccess: false))
-                return
-            }
-        
-            let dealerResponse = DealerResponse(jsonMapOptional: JsonUtil.getJsonMap(rawData: jsonRawData))
-            onResult(DataResult(data: dealerResponse, isSuccess: true))
-        }
-        
-    }*/
-    
-    
-    
 }

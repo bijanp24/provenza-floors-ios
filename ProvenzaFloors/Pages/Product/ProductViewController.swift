@@ -106,22 +106,17 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         }
         
     }
-    //"SFUIText-Light", "SFUIText-Regular",
-    
     func initTitleTextFields() {
         mColorNameTextView = UILabel()
         mColorNameTextView?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mColorNameTextView!)
         
-        let colorNameFont = UIFont(name: "SFUIText-Semibold", size: 16)
+        let colorNameFont = UIFont.systemFont(ofSize: 16, weight: .semibold)
         mColorNameTextView?.font = colorNameFont
         //mColorNameTextView?.font = UIFont(name: font, size: 16)
-        guard let colorNameFontSize = colorNameFont?.lineHeight else {
-            return
-        }
+        let colorNameFontSize = colorNameFont.lineHeight
         mColorNameTextView?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
-        //let scale = UIScreen.main.scale
         let colorTopConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .top, relatedBy: .equal, toItem: mContentView, attribute: .top, multiplier: 1, constant: 12)
         let colorHeightConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: colorNameFontSize)
         let colorWidthConstraint = NSLayoutConstraint(item: mColorNameTextView!, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: mContentView.bounds.width)
@@ -141,14 +136,9 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mSKUTextView?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mSKUTextView!)
         
-        guard let skuFontName = mSKUTextView?.font?.fontName else {
-            return
-        }
-        let skuFont = UIFont(name: "SFUIText-Regular", size: 14)
+        let skuFont = UIFont.systemFont(ofSize: 14, weight: .regular)
         mSKUTextView?.font = skuFont
-        guard let skuFontSize = skuFont?.lineHeight else {
-            return
-        }
+        let skuFontSize = skuFont.lineHeight
         mSKUTextView?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         let skuTopConstraint = NSLayoutConstraint(item: mSKUTextView!, attribute: .top, relatedBy: .equal, toItem: mColorNameTextView, attribute: .bottom, multiplier: 1, constant: 0)
@@ -419,13 +409,11 @@ class ProductViewController : BaseViewController, CarouselImageClickListener {
         mExpandLabel?.translatesAutoresizingMaskIntoConstraints = false
         mContentView.addSubview(mExpandLabel!)
         
-        let expandLabelFont = UIFont(name: "SFUIText-Light", size: 12)
+        let expandLabelFont = UIFont.systemFont(ofSize: 12, weight: .light)
         mExpandLabel?.font = expandLabelFont
         mExpandLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        
-        guard let expandFontSize = expandLabelFont?.lineHeight else {
-            return
-        }
+
+        let expandFontSize = expandLabelFont.lineHeight
         
         let topConstraint = NSLayoutConstraint(item: mExpandLabel!, attribute: .top, relatedBy: .equal, toItem: mSpecsView!, attribute: .bottom, multiplier: 1, constant: 8)
         let heightConstraint = NSLayoutConstraint(item: mExpandLabel!, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: expandFontSize)
@@ -831,11 +819,9 @@ class Specifications : UIView {
                 titleLabel.translatesAutoresizingMaskIntoConstraints = false
                 self.addSubview(titleLabel)
                 
-                let titleFont = UIFont(name: "SFUIText-Semibold", size: 14)
+                let titleFont = UIFont.systemFont(ofSize: 14, weight: .semibold)
                 titleLabel.font = titleFont
-                guard let titleLabelFontSize = titleFont?.lineHeight else {
-                    return
-                }
+                let titleLabelFontSize = titleFont.lineHeight
                 titleLabel.textAlignment = .center
                 
                 titleLabel.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
@@ -879,11 +865,9 @@ class Specifications : UIView {
                 dataLine1Label.textAlignment = .center
                 
                 
-                let dataLine1Font = UIFont(name: "SFUIText-Regular", size: 14)
+                let dataLine1Font = UIFont.systemFont(ofSize: 14, weight: .regular)
                 dataLine1Label.font = dataLine1Font
-                guard let dataLine1LabelFontSize = dataLine1Font?.lineHeight else {
-                    return
-                }
+                let dataLine1LabelFontSize = dataLine1Font.lineHeight
                 
                 dataLine1Label.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
                 
@@ -919,11 +903,9 @@ class Specifications : UIView {
                     
                     dataLine2Label.textAlignment = .center
                     
-                    let dataLine2Font = UIFont(name: "SFUIText-Regular", size: 14)
+                    let dataLine2Font = UIFont.systemFont(ofSize: 14, weight: .regular)
                     dataLine2Label.font = dataLine2Font
-                    guard let dataLine2LabelFontSize = dataLine2Font?.lineHeight else {
-                        return
-                    }
+                    let dataLine2LabelFontSize = dataLine2Font.lineHeight
                     
                     dataLine2Label.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
                     
@@ -1045,7 +1027,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
         mTitleLabel = UILabel()
         mTitleLabel?.translatesAutoresizingMaskIntoConstraints = false
         
-        mTitleLabel?.font = UIFont(name: "SFUIText-Semibold", size: 14)
+        mTitleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
         mTitleLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
         self.addSubview(mTitleLabel!)
@@ -1148,7 +1130,7 @@ class ProductCarouselView : UIView, UICollectionViewDelegate, UICollectionViewDa
             
             self.contentView.addSubview(mLabel!)
             
-            mLabel?.font = UIFont(name: "SFUIText-Regular", size: 13)
+            mLabel?.font = UIFont.systemFont(ofSize: 13, weight: .regular)
             mLabel?.lineBreakMode = .byWordWrapping
             mLabel?.numberOfLines = 0
             

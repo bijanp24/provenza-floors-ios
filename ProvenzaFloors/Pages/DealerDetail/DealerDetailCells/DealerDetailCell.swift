@@ -96,7 +96,7 @@ class DealerDetailCell : UITableViewCell {
         let titleLabelTopConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .top, relatedBy: .equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: 12)
         let titleLabelCenterConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
-        let dealerNameFont = UIFont(name: "SFUIText-Regular", size: 14)
+        let dealerNameFont = UIFont.systemFont(ofSize: 14, weight: .regular)
         mDealerNameLabel?.font = dealerNameFont
         mDealerNameLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
@@ -111,7 +111,7 @@ class DealerDetailCell : UITableViewCell {
         let addressLabelTopConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .top, relatedBy: .equal, toItem: mDealerNameLabel, attribute: .bottom, multiplier: 1, constant: 2)
         let addressLabelCenterConstraint = NSLayoutConstraint(item: mAddressLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
-        let addressFont = UIFont(name: "SFUIText-Light", size: 12)
+        let addressFont = UIFont.systemFont(ofSize: 12, weight: .light)
         mAddressLabel?.font = addressFont
         mAddressLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
@@ -126,7 +126,7 @@ class DealerDetailCell : UITableViewCell {
         let cityZipLabelTopConstraint = NSLayoutConstraint(item: mCityZipLabel!, attribute: .top, relatedBy: .equal, toItem: mAddressLabel, attribute: .bottom, multiplier: 1, constant: 2)
         let cityZipLabelCenterConstraint = NSLayoutConstraint(item: mCityZipLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
-        let cityZipFont = UIFont(name: "SFUIText-Light", size: 12)
+        let cityZipFont = UIFont.systemFont(ofSize: 12, weight: .light)
         mCityZipLabel?.font = cityZipFont
         mCityZipLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
@@ -141,7 +141,7 @@ class DealerDetailCell : UITableViewCell {
         let phoneLabelTopConstraint = NSLayoutConstraint(item: mPhoneLabel!, attribute: .top, relatedBy: .equal, toItem: mCityZipLabel, attribute: .bottom, multiplier: 1, constant: 2)
         let phoneLabelCenterConstraint = NSLayoutConstraint(item: mPhoneLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
         
-        let phoneFont = UIFont(name: "SFUIText-Regular", size: 12)
+        let phoneFont = UIFont.systemFont(ofSize: 12, weight: .regular)
         mPhoneLabel?.font = phoneFont
         mPhoneLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
         
@@ -377,7 +377,7 @@ class DealerDetailCell : UITableViewCell {
             //let titleLabelLeadingConstraint = NSLayoutConstraint(item: mDealerNameLabel!, attribute: .leading, relatedBy: .equal, toItem: self.contentView, attribute: .leading, multiplier: 1, constant: 8)
             let nearbyLabelCenterConstraint = NSLayoutConstraint(item: mNearbyRetailersLabel!, attribute: .centerX, relatedBy: .equal, toItem: self.contentView, attribute: .centerX, multiplier: 1, constant: 0)
             
-            let nearbyRetailersFont = UIFont(name: "SFUIText-Light", size: 11)
+            let nearbyRetailersFont = UIFont.systemFont(ofSize: 11, weight: .light)
             mNearbyRetailersLabel?.font = nearbyRetailersFont
             mNearbyRetailersLabel?.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
             mNearbyRetailersLabel?.text = "Other retailers nearby"
@@ -445,11 +445,7 @@ class DealerDetailCell : UITableViewCell {
         }
         //let phone = "949-510-5263"
         if let url = URL(string: "tel://\(dealerPhoneFormattedForUrl)"), UIApplication.shared.canOpenURL(url) {
-            if #available(iOS 10, *) {
-                UIApplication.shared.open(url)
-            } else {
-                UIApplication.shared.openURL(url)
-            }
+            UIApplication.shared.open(url)
         }
         
     }

@@ -138,7 +138,6 @@ class DataManager : WorkObserverManager {
     }
     
     func loadHomePage(onLoaded: @escaping () -> Void) {
-        //notify(update: DataProgressUpdate(value: 0.0, description: "Loading Collections", isDone: false, shouldRender: false))
         guard let homePageVersion = mConfig?.mHomePageVersion, let homePageImageVersion = mConfig?.mHomePageImagesVersion else {
             notifyError(error: "Config error")
             return
@@ -332,20 +331,9 @@ class DataManager : WorkObserverManager {
         })
         
         
-        /*mDealerRepository?.getDealersFromServer(filePath: dealersPath, onResult: { (result) in
-            guard let resultSuccess = result.mIsSuccess, let resultData = result.mData else {
-                return
-            }
-            
-            
-            CacheManager.setSavedDealersVersion(version: version)
-            DealerManager.getInstance()?.setDealers(dealers: resultData.mDealers)
-            onLoaded()
-        })*/
     }
     
     func loadImages(version: String, onLoaded: @escaping () -> Void) {
-        //notify(update: DataProgressUpdate(value: 0.0, description: "Loading Images", isDone: false, shouldRender: false))
         Logger.log("loadImages with version \(version)")
         let savedImagesVersionOptional = CacheManager.getSavedImagesVersion()
         if let savedImagesVersion = savedImagesVersionOptional, savedImagesVersion == version {

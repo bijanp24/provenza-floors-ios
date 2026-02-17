@@ -246,23 +246,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
     }
     
     func initPickers() {
-        /*
-        self.view.bringSubviewToFront(mSearchRadiusPicker)
-        mSearchRadiusPicker.delegate = mRadiusImpl
-        mSearchRadiusPicker.dataSource = mRadiusImpl
-        self.view.bringSubviewToFront(mSearchRadiusLabel)
-        
-        self.view.bringSubviewToFront(mSearchTypePicker)
-        mTypeImpl.searchTypePickerDelegate = self
-        mSearchTypePicker.delegate = mTypeImpl
-        mSearchTypePicker.dataSource = mTypeImpl
-        
-        self.view.bringSubviewToFront(mSearchTypeLabel)
-        
-        let initialSearchType = mTypeImpl.mSearchTypes[0].mType
-        handleInitPickerStates(searchType: initialSearchType)
-         */
-        
+
     }
     
     func initSearchBar() {
@@ -318,54 +302,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             handleSuggestionClick(suggestion: suggestions[indexPath.row])
         }
     }
-    
-    /*
-    func mapView(_ mapView: GMSMapView, markerInfoWindow marker: GMSMarker) -> UIView? {
-        
-        guard let dealer = marker.userData as? Dealer else {
-            return nil
-        }
-        
-        guard let city = dealer.mCity, let zip = dealer.mZip else {
-            return nil
-        }
-        
-        let view = UIView(frame: CGRect.init(x: 0, y: 0, width: 200, height: 70))
-        view.backgroundColor = UIColor.white
-        view.layer.cornerRadius = 6
-        
-        let dealerNameLabel = UILabel()
-        dealerNameLabel.text = dealer.mBusinessName
-        view.addSubview(dealerNameLabel)
-        
-        let dealerNameFont = UIFont(name: "SFUIText-Regular", size: 12)
-        dealerNameLabel.font = dealerNameFont
-        dealerNameLabel.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        
-        let dealerNameLeadingConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .leading, relatedBy: .equal, toItem: view, attribute: .leading, multiplier: 1, constant: 4)
-        let dealerNameTopConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .top, relatedBy: .equal, toItem: view, attribute: .top, multiplier: 1, constant: 4)
-        
-        view.addConstraints([dealerNameLeadingConstraint, dealerNameTopConstraint])
-        
-        let cityZipLabel = UILabel()
-        cityZipLabel.text = city + ", " + zip
-        cityZipLabel.font = UIFont.systemFont(ofSize: 14, weight: .light)
-        view.addSubview(cityZipLabel)
-        
-        let cityZipLabelFont = UIFont(name: "SFUIText-Light", size: 12)
-        cityZipLabel.font = cityZipLabelFont
-        cityZipLabel.textColor = UIColor(red: 80/255, green: 81/255, blue: 83/255, alpha: 1.0)
-        
-        let cityZipLeadingConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .leading, relatedBy: .equal, toItem: view, attribute: .leading, multiplier: 1, constant: 4)
-        let cityZipTopConstraint = NSLayoutConstraint(item: dealerNameLabel, attribute: .top, relatedBy: .equal, toItem: dealerNameLabel, attribute: .top, multiplier: 1, constant: 4)
-        
-        view.addConstraints([cityZipLeadingConstraint, cityZipTopConstraint])
- 
-        
-        return view
-    }
-    */
-    
+
     func mapView(_ mapView: GMSMapView, didTapInfoWindowOf marker: GMSMarker) {
         if let dealer = marker.userData as? Dealer {
             onDealerMarkerClicked(dealer: dealer)
@@ -512,18 +449,7 @@ class DealerViewController : BaseViewController, DealerView, UITextFieldDelegate
             break
         }
     }
-    /*
-    func updateRadiusPickerState(enable: Bool) {
-        mSearchRadiusPicker.isUserInteractionEnabled = enable
-        
-        if (enable) {
-            mSearchRadiusPicker.alpha = 1
-        } else {
-            mSearchRadiusPicker.alpha = 0.5
-        }
 
-    }
-    */
     func updateSearchTextFieldState(enable: Bool) {
         mSearchTextField.isUserInteractionEnabled = enable
         mSearchTextField.isEnabled = enable

@@ -8,31 +8,11 @@
 
 import Foundation
 
-class FavoriteResponse {
-    
-    let FAVORITES_JSON_NODE = "favorites"
-    
+struct FavoriteResponse: Codable {
+
     var mFavorites: [Product]?
-    
-    init(jsonMapOptional: [String: Any]?){
-        guard let jsonMap = jsonMapOptional else {
-            return
-        }
-        
-        let favoriteDictionariesOptional = jsonMap[FAVORITES_JSON_NODE] as? [[String: Any]]
-        guard let favoriteDictionaries = favoriteDictionariesOptional else {
-            return
-        }
-        
-        loadFavoriteDictionaries(dictionaries: favoriteDictionaries)
+
+    enum CodingKeys: String, CodingKey {
+        case mFavorites = "favorites"
     }
-    
-    func loadFavoriteDictionaries(dictionaries: [[String : Any]]) {
-        mFavorites = [Product]()
-        for dictionary in dictionaries {
-            let product = Product(jsonMapOptional: dictionary)
-            mFavorites?.append(product)
-        }
-    }
-    
 }
