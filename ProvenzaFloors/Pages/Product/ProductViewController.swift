@@ -678,45 +678,45 @@ class Specifications : UIView {
         guard let product = mProduct else {
             return
         }
+        if let availability = product.mAvailability, !availability.isEmpty {
+            mSpecs?.append((title: "AVAILABILITY", line1: availability, line2: nil))
+        }
         if let species = product.mSpecie, !species.isEmpty {
             mSpecs?.append((title: "SPECIES", line1: species, line2: nil))
         }
         if let style = product.mDescription, !style.isEmpty {
             mSpecs?.append((title: "STYLE", line1: style, line2: nil))
         }
+        if let grade = product.mGrade, !grade.isEmpty {
+            mSpecs?.append((title: "GRADE", line1: grade, line2: nil))
+        }
         if let width = product.mDisplayWidth, let length = product.mDisplayLength, let thickness = product.mDisplayThickness, !width.isEmpty, !length.isEmpty, !thickness.isEmpty {
             let dimensions = width + " (W) \u{00D7} " + length + " (L) \u{00D7} " + thickness + " (TH)"
             mSpecs?.append((title: "DIMENSIONS", line1: dimensions, line2: nil))
         }
+        if let wearLayer = product.mWearLayer, !wearLayer.isEmpty {
+            mSpecs?.append((title: "WEAR LAYER", line1: wearLayer, line2: nil))
+        }
         if let wearRating = product.mWearRating, !wearRating.isEmpty {
             mSpecs?.append((title: "WEAR RATING", line1: wearRating, line2: nil))
-        }
-        if let edgeStyle = product.mEdgeStyle, !edgeStyle.isEmpty {
-            mSpecs?.append((title: "EDGE STYLE", line1: edgeStyle, line2: nil))
         }
         if let surfaceStyle = product.mSurfaceStyle, !surfaceStyle.isEmpty {
             mSpecs?.append((title: "SURFACE STYLE", line1: surfaceStyle, line2: nil))
         }
-        if let lockingSystem = product.mLockingSystem, !lockingSystem.isEmpty {
-            mSpecs?.append((title: "WEAR RATING", line1: lockingSystem, line2: nil))
-        }
-        if let certifications = product.mCertifications, !certifications.isEmpty {
-            mSpecs?.append((title: "CERTIFICATIONS", line1: certifications, line2: nil))
-        }
-        if let wearLayer = product.mWearLayer, !wearLayer.isEmpty {
-            mSpecs?.append((title: "WEAR LAYER", line1: wearLayer, line2: nil))
-        }
-        if let availability = product.mAvailability, !availability.isEmpty {
-            mSpecs?.append((title: "AVAILABILITY", line1: availability, line2: nil))
-        }
         if let finish = product.mFinishType, !finish.isEmpty {
             mSpecs?.append((title: "FINISH", line1: finish, line2: nil))
         }
-        if let grade = product.mGrade, !grade.isEmpty {
-            mSpecs?.append((title: "GRADE", line1: grade, line2: nil))
+        if let edgeStyle = product.mEdgeStyle, !edgeStyle.isEmpty {
+            mSpecs?.append((title: "EDGE STYLE", line1: edgeStyle, line2: nil))
+        }
+        if let underlayment = product.mUnderlayment, !underlayment.isEmpty {
+            mSpecs?.append((title: "UNDERLAYMENT", line1: underlayment, line2: nil))
         }
         if let construction = product.mConstructionType, !construction.isEmpty {
             mSpecs?.append((title: "CONSTRUCTION", line1: construction, line2: nil))
+        }
+        if let lockingSystem = product.mLockingSystem, !lockingSystem.isEmpty {
+            mSpecs?.append((title: "LOCKING SYSTEM", line1: lockingSystem, line2: nil))
         }
         if let installation = product.mInstallType, !installation.isEmpty {
             mSpecs?.append((title: "INSTALLATION", line1: installation, line2: nil))
@@ -727,6 +727,9 @@ class Specifications : UIView {
             } else {
                 mSpecs?.append((title: "WARRANTY", line1: residentialWarranty, line2: nil))
             }
+        }
+        if let certifications = product.mCertifications, !certifications.isEmpty {
+            mSpecs?.append((title: "CERTIFICATIONS", line1: certifications, line2: nil))
         }
         if let coverage = product.mCoverage, !coverage.isEmpty {
             mSpecs?.append((title: "COVERAGE", line1: coverage, line2: nil))

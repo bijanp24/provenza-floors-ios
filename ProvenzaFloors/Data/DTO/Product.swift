@@ -42,6 +42,7 @@ class Product {
     let SURFACE_STYLE_JSON_NODE = "surfacestyle"
     let LOCKING_SYSTEM_JSON_NODE = "lockingsystem"
     let CERTIFICATIONS_JSON_NODE = "certifications"
+    let UNDERLAYMENT_JSON_NODE = "underlayment"
 
     
     var mID: String?
@@ -76,6 +77,7 @@ class Product {
     var mSurfaceStyle: String?
     var mLockingSystem: String?
     var mCertifications: String?
+    var mUnderlayment: String?
     
     init(jsonMapOptional: [String: Any]?){
         
@@ -115,6 +117,7 @@ class Product {
         mSurfaceStyle = jsonMap[SURFACE_STYLE_JSON_NODE] as? String
         mLockingSystem = jsonMap[LOCKING_SYSTEM_JSON_NODE] as? String
         mCertifications = jsonMap[CERTIFICATIONS_JSON_NODE] as? String
+        mUnderlayment = jsonMap[UNDERLAYMENT_JSON_NODE] as? String
         
 
     }
@@ -152,7 +155,8 @@ class Product {
             EDGE_STYLE_JSON_NODE : mEdgeStyle as Any,
             SURFACE_STYLE_JSON_NODE : mSurfaceStyle as Any,
             LOCKING_SYSTEM_JSON_NODE : mLockingSystem as Any,
-            CERTIFICATIONS_JSON_NODE : mCertifications as Any
+            CERTIFICATIONS_JSON_NODE : mCertifications as Any,
+            UNDERLAYMENT_JSON_NODE : mUnderlayment as Any
             
             
         ]
